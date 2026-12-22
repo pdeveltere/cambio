@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cambio card game</title>
-<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Two themes to switch between: a retro arcade look with pixel cards and a swirling background, or a classic deck of playing cards on green felt. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
+<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Two themes to switch between: a Balatro theme with the game's card art and a retro arcade look, or a classic deck of playing cards on green felt. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@500;700&family=Jersey+10&display=swap">
 <style>
@@ -173,7 +173,6 @@ dialog h2{font-size:34px}#rules h3{font-size:18px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="back" viewBox="0 0 50 70"></symbol></svg>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="app">
@@ -335,60 +334,6 @@ let lang=store.get('lang',null);
 if(!TEXT[lang])lang=(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>TEXT[l])||'en';
 const t=(k,...a)=>{const x=TEXT[lang][k];return typeof x==='function'?x(...a):x};
 
-/* ---------- card drawing ---------- */
-/* Pixel art on a 50 by 70 grid. Each letter is a colour, a dot is empty. */
-const INK={k:'#28323a',s:'#f2c49b',g:'#f5b02e',w:'#fffdf5',h:'#8a4b2c',r:'#e5394f',b:'#5a4fc0'};
-const px=(rows,x,y,k,ink)=>{
-  const d={};
-  rows.forEach((row,j)=>{for(const m of row.matchAll(/([^.])\1*/g))d[m[1]]=(d[m[1]]||'')+`M${x+m.index*k} ${y+j*k}h${m[0].length*k}v${k}h-${m[0].length*k}z`});
-  return Object.entries(d).map(([c,p])=>`<path fill="${ink[c]}" d="${p}"/>`).join('');
-};
-/* portraits are drawn as a left half and mirrored */
-const both=t=>t.split(' ').map(r=>r+[...r].reverse().join(''));
-const twice=g=>g+`<g transform="rotate(180 25 35)">${g}</g>`;
-const SUIT=['...c... ..ccc.. .ccccc. ccccccc ccccccc .c.c.c. ..ccc..','.cc.cc. ccccccc ccccccc ccccccc .ccccc. ..ccc.. ...c...','..ccc.. ..ccc.. ccccccc ccccccc cc.c.cc ...c... ..ccc..','...c... ..ccc.. .ccccc. ccccccc .ccccc. ..ccc.. ...c...'].map(t=>t.split(' '));
-const GLYPH=Object.fromEntries(Object.entries({
-  A:'.ccc. cc.cc cc.cc ccccc cc.cc cc.cc cc.cc',2:'cccc. ...cc ...cc .ccc. cc... cc... ccccc',3:'cccc. ...cc ...cc .ccc. ...cc ...cc cccc.',
-  4:'cc.cc cc.cc cc.cc ccccc ...cc ...cc ...cc',5:'ccccc cc... cc... cccc. ...cc ...cc cccc.',6:'.ccc. cc... cc... cccc. cc.cc cc.cc .ccc.',
-  7:'ccccc ...cc ...cc ..cc. ..cc. .cc.. .cc..',8:'.ccc. cc.cc cc.cc .ccc. cc.cc cc.cc .ccc.',9:'.ccc. cc.cc cc.cc .cccc ...cc ...cc .ccc.',
-  10:'cccc..ccccccc. cccc.ccccccccc cccc.ccccccccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccc...ccc .ccc.ccccccccc .ccc.ccccccccc .ccc..ccccccc.',J:'...cc ...cc ...cc ...cc cc.cc cc.cc .ccc.',Q:'.ccc. cc.cc cc.cc cc.cc cc.cc cc.c. .cc.c',
-  K:'cc.cc cc.cc cccc. ccc.. cccc. cc.cc cc.cc',B:'cccc. cc.cc cc.cc cccc. cc.cc cc.cc cccc.',V:'cc.cc cc.cc cc.cc cc.cc cc.cc .ccc. ..c..',H:'cc.cc cc.cc cc.cc ccccc cc.cc cc.cc cc.cc',
-  O:'.ccc. cc.cc cc.cc cc.cc cc.cc cc.cc .ccc.',E:'ccccc cc... cc... cccc. cc... cc... ccccc',R:'cccc. cc.cc cc.cc cccc. ccc.. cc.cc cc.cc'}).map(([k,t])=>[k,t.split(' ')]));
-const COURT={
-  11:both('.......... ......kkkk ....kkcccc ...kcccccc ..kccccccc ..kggggggg ..kkkkkkkk ..khhhhhhh ..khhhssss ..khhsssss ..khhskkss ..khhswkss ..khhsssss ..khhsssss ...khsssrr ...khhssss ....kkssss .....kksss ..kkkwwkss .kcccwwwkk kcgcccwwww kccgcccwwc kcccgcccgc kccccgccgc kkkkkkkkkk'),
-  12:both('.........k ....k..kkg ....kgkkgg ....kggggg ....kgcggc ...kkkkkkk ..khhhhhhh .khhhhssss .khhhsssss .khhsskkss .khhsswkss .khhssssss .khhsrssss .khhssssrr .khhhsssss .khhhkssss ..khhkksss ..kkckksss .kccwwkgsg kccccwwkgg kcgcccwwkw kccccccwww kcgccgcccw kccccccccg kkkkkkkkkk'),
-  13:both('.....k...k ....kgk.kg ....kggkgg ....kgcggg ....kggggg ....kkkkkk ...khhhhhh ...khsssss ...khskkss ...khswkss ...khsssss ...khsssss ...khhsshh ...khhhhkk ....khhhhh ....kkhhhh ..kkwwkhhh .kwwwwwkhh kcwwkwwwkh kccwwwwwwk kcccwwkwwg kcgcccwwwg kccccccccg kcgccgcccg kkkkkkkkkk')};
-const JOKER=both('..............k .............kg .............kg ..............k .....kkkk....kr ...kkbbbbkk..kr ..kbbbbbbbbkkrr .kbbbbbbbbbbkrr .kbbbkkkbbbbbkr kbbbk...kbbbbkr kbbk.....kbbbbk .kk......kbbbbk kggk.....kkkkkk kggk....kwwwwww .kk.....kwwwwww .......kwwkkwww .......kwwbkwww .......kwwwwwwr .......kwrrwwwr .......kwrrwwww .......kwwkwwww ........kwwkkkk ........kwwwwrr .........kwwwww ..........kkkkk ......kkkggkggk .....kggkggkggk .....kkkkkkkkkk ....kbbbbkrrrrr ...kbbbbbkrrrrg ...kbbbbbkrrrrr ..kbbkbbbkrrrrr ..kbbkbbbkrrrrg ..kkkkbbbkrrrrr ..kwwkkkkkkkkkk ...kk..........');
-/* pip places for 2 to 10; the lower half is drawn upside down */
-const L=17,M=21.5,R=26;
-const PIPS={2:[[M,6],[M,57]],3:[[M,6],[M,31.5],[M,57]],4:[[L,6],[R,6],[L,57],[R,57]]};
-PIPS[5]=[...PIPS[4],[M,31.5]];PIPS[6]=[...PIPS[4],[L,31.5],[R,31.5]];PIPS[7]=[...PIPS[6],[M,18.75]];PIPS[8]=[[L,6],[R,6],[L,23],[R,23],[L,40],[R,40],[L,57],[R,57]];
-PIPS[9]=[...PIPS[8],[M,31.5]];PIPS[10]=[...PIPS[8],[M,14.5],[M,48.5]];
-const frontSVG=c=>{
-  const ink={...INK,c:`var(--s${c.s})`},suit=(x,y,k=1)=>px(SUIT[c.s],x,y,k,ink);
-  let art;
-  if(!c.r)art=twice([...'JOKER'].map((l,i)=>px(GLYPH[l],3,4+i*8,1,{c:c.s?INK.r:INK.k})).join(''))+px(JOKER,10,17,1,ink);
-  else{
-    art=twice(px(GLYPH[RANK[lang][c.r]],c.r===10?2:3,4,c.r===10?1:2,ink)+suit(4.5,20));
-    if(c.r===1)art+=suit(14.5,24.5,3);
-    else if(c.r<11)art+=PIPS[c.r].map(([x,y])=>y>32?`<g transform="rotate(180 ${x+3.5} ${y+3.5})">${suit(x,y)}</g>`:suit(x,y)).join('');
-    else art+=`<path fill="${ink.c}" d="M14 9h22v52H14z"/><path fill="#f3e3bd" d="M15 10h20v50H15z"/>`+twice(px(COURT[c.r],15,10,1,ink));
-  }
-  return `<svg viewBox="0 0 50 70" shape-rendering="crispEdges">${art}</svg>`;
-};
-/* card back: a red lattice with a gold diamond, drawn once and reused */
-$('back').innerHTML=(()=>{
-  const rows=Array.from({length:62},(_,y)=>Array.from({length:42},(_,x)=>{
-    const u=Math.abs(x-20.5),v=Math.abs(y-30.5),m=u+v*.8;
-    if(u>19.5||v>29.5)return'd';
-    if(m<4)return'a';if(m<8)return'g';if(m<10)return'd';if(m<13)return'w';if(m<15)return'd';
-    const q=(u+v)%10,z=Math.abs(u-v)%10;
-    return q<1||z<1?'d':(q===5&&z===5)||(q===5&&z===0)?'g':'a';
-  }).join(''));
-  return `<path fill="var(--b2)" d="M0 0h50v70H0z"/>`+px(rows,4,4,1,{a:'var(--b1)',d:'var(--b4)',g:'var(--b3)',w:'var(--b2)'});
-})();
-const backSVG='<svg viewBox="0 0 50 70" shape-rendering="crispEdges"><use href="#back"/></svg>';
-
 /* ---------- themes ---------- */
 /* A deck gives front(card) and back as HTML. fileDeck makes one from a folder with one picture per card, named rank then
    suit: AS, 2H, TD (ten), KC, the jokers 1J (red) and 2J (black), and 1B for the back. */
@@ -401,10 +346,10 @@ const fileDeck=(dir,ext='svg')=>{
 };
 /* To add a theme, add a line here. `table` is the look around the cards: a [data-table] block in the style sheet. */
 const THEMES={
-  arcade:{name:{en:'Arcade',nl:'Arcade'},table:'arcade',deck:{front:frontSVG,back:backSVG}},
+  balatro:{name:{en:'Balatro',nl:'Balatro'},table:'arcade',deck:fileDeck('balatro','png')},
   classic:{name:{en:'Classic cards',nl:'Klassieke kaarten'},table:'felt',deck:fileDeck('classic')},
 };
-let theme=store.get('theme','arcade');if(!Object.hasOwn(THEMES,theme))theme='arcade';
+let theme=store.get('theme','balatro');if(!Object.hasOwn(THEMES,theme))theme='balatro';
 const cardHTML=c=>{const d=THEMES[theme].deck;return `<span class="f back">${d.back}</span><span class="f front">${d.front(c)}</span>`};
 const els=new Map();
 const elOf=c=>{

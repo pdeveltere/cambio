@@ -10,13 +10,13 @@ the only external resource.
 
 ## Layout of the script
 
-Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, card drawing, themes,
-state, render, moves, human turn, computer players, round, background and card effects, setup.
+Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, themes, state, render,
+moves, human turn, computer players, round, background and card effects, setup.
 
 - `G` is the current round, or `null` on the start screen.
 - `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `lang` and
   `theme`.
-- There are two themes, `arcade` (default) and `classic`, and two languages, English and Dutch.
+- There are two themes, `balatro` (default) and `classic`, and two languages, English and Dutch.
 - Player 0 is the human. The others are computer players, named in `BOTS`.
 - A card is `{r, s, id, know}`: `r` 0 is the joker and 1 to 13 are ace to king, odd suits are red, and `know` is the set
   of players who have seen it. `val()` gives its points and `power()` its power.
@@ -39,8 +39,9 @@ To add a deck:
 To add a table look, copy the `[data-table=felt]` block in the style sheet and give it a new name. Keep every variable
 it sets. `--r` is the corner radius as a share of the card width.
 
-`decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the corner letters bigger,
-changed the colours, and added the word "Joker". Its corner letters are J, Q and K in Dutch too.
+`decks/balatro` is the card art from the game Balatro, taken from the [Balatro Wiki](https://balatrowiki.org/), with
+the red deck back. `decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the
+corner letters bigger, changed the colours, and added the word "Joker". Its corner letters are J, Q and K in Dutch too.
 
 ## Rules to keep
 
