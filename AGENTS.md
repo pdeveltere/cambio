@@ -14,7 +14,7 @@ Sections in `index.html` are marked with `/* ---------- name ---------- */` comm
 state, render, moves, human turn, computer players, round, background and card effects, setup.
 
 - `G` is the current round, or `null` on the start screen.
-- `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `tally` (wins), `lang` and
+- `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `lang` and
   `theme`.
 - There are two themes, `arcade` (default) and `classic`, and two languages, English and Dutch.
 - Player 0 is the human. The others are computer players, named in `BOTS`.

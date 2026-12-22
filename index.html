@@ -21,7 +21,6 @@ select.b{padding:0 8px;min-width:58px}
 #app{min-height:100%;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--deep)}
 header h1{margin-right:auto}
-#tally{text-align:right}
 
 #start{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;gap:24px 56px;width:100%;max-width:1080px;margin:auto;padding:24px 16px 40px}
 #start p{max-width:42ch;margin:12px 0 20px}
@@ -81,7 +80,7 @@ dialog h2{margin-bottom:12px}
 .vals div{background:var(--blue);color:#fff;border-radius:10px;padding:8px 10px;line-height:1.25}
 .vals b{display:block;font:400 26px/1.1 var(--disp)}
 .x{position:sticky;top:0;float:right;margin:12px}
-@media(max-width:480px){header{padding:6px 10px}header{gap:4px}header h1{font-size:19px}header .b.quiet{padding:0 8px}#tally{display:none}}
+@media(max-width:480px){header{padding:6px 10px}header{gap:4px}header h1{font-size:19px}header .b.quiet{padding:0 8px}}
 
 /* Each table look is one block. A theme picks its look with `table` in THEMES. */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;display:none}
@@ -104,7 +103,6 @@ button,select{font:400 22px/1 var(--disp)}
 .b:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
 header{border-bottom:4px solid #17211f;padding-block:8px 10px}
 header h1{font-size:34px}
-#tally{font-size:19px}
 #start h1{font-size:clamp(56px,9vw,76px);line-height:.85;text-shadow:0 5px 0 #0008}
 #start p{font-size:23px}
 #start form{background:var(--panel);border:4px solid #17211f;border-radius:14px;padding:16px;box-shadow:0 7px 0 #0006}
@@ -149,7 +147,6 @@ button,select{font:700 16px/1.1 Figtree,system-ui,sans-serif}
 .b:hover{filter:brightness(1.08)}
 .b:active{transform:translateY(1px)}
 header h1{font-size:28px}
-#tally{font-size:15px}
 #start h1{font-size:clamp(44px,7vw,64px)}
 #start p{font-size:18px}
 legend{font-weight:700}
@@ -180,7 +177,7 @@ dialog h2{font-size:34px}#rules h3{font-size:18px}
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="app">
-<header><h1>Cambio</h1><span id="tally"></span><button class="b quiet" id="rulesBtn" data-t="rules">Rules</button><button class="b quiet" id="newBtn" data-t="newGame" hidden>New game</button><button class="b quiet" id="setBtn" data-ta="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></header>
+<header><h1>Cambio</h1><button class="b quiet" id="rulesBtn" data-t="rules">Rules</button><button class="b quiet" id="newBtn" data-t="newGame" hidden>New game</button><button class="b quiet" id="setBtn" data-ta="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></header>
 
 <main id="start">
   <div>
@@ -280,7 +277,6 @@ en:{
  headline:'Fewest points wins',intro:'Four cards, face down. You get one look at two of them. Swap, spy and remember your way to the lowest total, then call Cambio.',
  opponents:'Opponents',level:'Difficulty',lvl0:'Easy',lvl1:'Medium',lvl2:'Hard',deal:'Deal the cards',
  drawn:'Drawn',discard:'Discard',timer:'Time left to stick a match',deck:n=>`Deck, ${n}`,deckBtn:'Draw from the deck',you:'You',
- tally:(w,n)=>`${w} won of ${n}`,
  cardOf:(p,i)=>`${p?bot(p)+'’s':'Your'} card ${i+1}`,discardPile:'Discard pile',drawnCard:'Drawn card',faceDown:'face down',
  near:'These are your two nearest cards. Remember them: this is your only free look.',remember:'I’ll remember',
  yourTurn:'Your turn. Draw a card, or call Cambio if you think you are lowest.',lastTurn:p=>`${bot(p)} called Cambio. This is your last turn.`,draw:'Draw a card',call:'Call Cambio',
@@ -310,7 +306,6 @@ nl:{
  headline:'De minste punten wint',intro:'Vier kaarten, gesloten op tafel. Je mag er twee één keer bekijken. Ruil, spiek en onthoud tot je het laagste totaal hebt en roep dan Cambio.',
  opponents:'Tegenstanders',level:'Niveau',lvl0:'Makkelijk',lvl1:'Gemiddeld',lvl2:'Moeilijk',deal:'Deel de kaarten',
  drawn:'Gepakt',discard:'Aflegstapel',timer:'Resterende tijd om een gelijke kaart mee te gooien',deck:n=>`Stapel, ${n}`,deckBtn:'Pak een kaart van de stapel',you:'Jij',
- tally:(w,n)=>`${w} van ${n} gewonnen`,
  cardOf:(p,i)=>`Kaart ${i+1} van ${p?bot(p):'jou'}`,discardPile:'Aflegstapel',drawnCard:'Gepakte kaart',faceDown:'gesloten',
  near:'Dit zijn je twee dichtstbijzijnde kaarten. Onthoud ze: je mag maar één keer gratis kijken.',remember:'Ik onthoud ze',
  yourTurn:'Jij bent aan de beurt. Pak een kaart, of roep Cambio als je denkt dat je het laagst staat.',lastTurn:p=>`${bot(p)} heeft Cambio geroepen. Dit is je laatste beurt.`,draw:'Pak een kaart',call:'Roep Cambio',
@@ -419,7 +414,7 @@ const elOf=c=>{
 const drawFan=()=>$('fan').innerHTML=[{r:13,s:1},{r:0,s:1},{r:12,s:0},{r:7,s:3}].map(c=>`<div class="c up">${cardHTML(c)}</div>`).join('');
 
 /* ---------- state ---------- */
-let G=null, cfg=store.get('cfg',{opp:3,lvl:1}), tally=store.get('tally',{played:0,won:0}), dealer=rnd(6);
+let G=null, cfg=store.get('cfg',{opp:3,lvl:1}), dealer=rnd(6);
 const LV=[{forget:.16,react:[1900,3600],others:false},{forget:.05,react:[1300,3000],others:true},{forget:0,react:[800,2000],others:true}];
 const WINDOW=2800;
 const wait=ms=>{const g=G;return new Promise(ok=>{const go=()=>{if(G!==g)return;if(g.hold||document.querySelector('dialog[open]'))setTimeout(go,150);else ok()};setTimeout(go,ms)})};
@@ -670,7 +665,7 @@ function finish(){
   const key=g.players.map((p,i)=>{const cs=slots(i).map(x=>val(x.c));p.total=cs.reduce((a,b)=>a+b,0);return[p.total,g.caller===i?1:0,Math.max(-2,...cs)]});
   const cmp=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
   const best=[...key].sort(cmp)[0],win=all().filter(i=>!cmp(key[i],best));
-  tally.played++;g.won=win.includes(0);if(g.won)tally.won++;store.set('tally',tally);showTally();
+  g.won=win.includes(0);
   const tied=key.filter(k=>k[0]===best[0]).length>win.length;
   say('result',win,best[0],tied);
   $('acts').innerHTML=`<button class="b go" id="again" data-t="again">${t('again')}</button><button class="b" id="change" data-t="change">${t('change')}</button>`;
@@ -678,7 +673,6 @@ function finish(){
   render();popScores();sky();
 }
 function home(){G=null;$('table').hidden=true;$('newBtn').hidden=true;$('start').hidden=false;sky()}
-const showTally=()=>$('tally').textContent=tally.played?t('tally',tally.won,tally.played):'';
 
 /* ---------- background and card effects ---------- */
 /* arcade background: a slow paint swirl, drawn small and scaled up so the pixels show */
@@ -752,7 +746,7 @@ function setLang(){
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   document.querySelectorAll('#rules>[lang]').forEach(e=>e.hidden=e.lang!==lang);
   $('theme').innerHTML=Object.entries(THEMES).map(([k,x])=>`<option value="${k}">${x.name[lang]}</option>`).join('');$('theme').value=theme;
-  redraw();showTally();
+  redraw();
   if(!G)return;
   if(G.msg)say(...G.msg);render();
 }
