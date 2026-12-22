@@ -1,7 +1,8 @@
 # Cambio
 
-Browser card game: one human against one to five computer players. Everything is in `index.html` (CSS, markup and
-script). There is no build step, dependency list or test suite. Google Fonts is the only external resource.
+Browser card game: one human against one to five computer players. The game is in `index.html` (CSS, markup and script).
+Card pictures for picture decks are in `decks/`. There is no build step, dependency list or test suite. Google Fonts is
+the only external resource.
 
 ## Git
 
@@ -9,18 +10,37 @@ script). There is no build step, dependency list or test suite. Google Fonts is 
 
 ## Layout of the script
 
-Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, card drawing, state, render,
-moves, human turn, computer players, round, look, setup.
+Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, card drawing, themes,
+state, render, moves, human turn, computer players, round, background and card effects, setup.
 
 - `G` is the current round, or `null` on the start screen.
 - `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `tally` (wins), `lang` and
-  `skin`.
-- There are two looks, `cloth` (default) and `arcade`, and two languages, English and Dutch.
+  `theme`.
+- There are two themes, `arcade` (default) and `classic`, and two languages, English and Dutch.
 - Player 0 is the human. The others are computer players, named in `BOTS`.
 - A card is `{r, s, id, know}`: `r` 0 is the joker and 1 to 13 are ace to king, odd suits are red, and `know` is the set
   of players who have seen it. `val()` gives its points and `power()` its power.
 - A player's `cards` can contain `null` where a card was stuck. Use `slots(p)` to get only the real cards.
 - `ask()` waits for the human's choice, and `answer()` resolves it. Questions stack in `G.asks`.
+
+## Themes and decks
+
+`THEMES` lists every theme, and the header menu is built from it. A theme has a name in both languages, a `deck` and a
+`table` (the look around the cards).
+
+To add a deck:
+
+1. Make a folder `decks/<name>/` with 55 pictures in a 5:7 shape. Names are rank then suit: `AS`, `2H`, `TD` (ten), `JC`,
+   `QS`, `KH`, the jokers `1J` (red) and `2J` (black), and `1B` for the back. The ZIP files from
+   [me.uk/cards](https://www.me.uk/cards/makeadeck.cgi) already use these names.
+2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'felt',deck:fileDeck('<folder>')}`. For pictures other than
+   SVG, pass the extension: `fileDeck('<folder>','webp')`.
+
+To add a table look, copy the `[data-table=felt]` block in the style sheet and give it a new name. Keep every variable
+it sets. `--r` is the corner radius as a share of the card width.
+
+`decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the corner letters bigger,
+changed the colours, and added the word "Joker". Its corner letters are J, Q and K in Dutch too.
 
 ## Rules to keep
 
@@ -39,7 +59,7 @@ moves, human turn, computer players, round, look, setup.
 ## Checking a change
 
 Open `index.html` in a browser and play a full round. For changes to turns, sticking or powers, also try different
-numbers of opponents and difficulty levels. For visual or text changes, check both looks and both languages. Check the
+numbers of opponents and difficulty levels. For visual or text changes, check every theme and both languages. Check the
 console for errors.
 
 ## Docs
