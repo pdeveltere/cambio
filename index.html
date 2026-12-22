@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Cambio card game</title>
-<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. A red tablecloth with white cards and cobalt tiled backs, with rules and difficulty settings included.">
+<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Two looks: a red tablecloth with cobalt tiled cards, or a retro arcade look with pixel lettering and a swirling background. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;700;800&family=Jersey+10&display=swap">
 <style>
-:root{color-scheme:light dark;--cloth:light-dark(#b92a1e,#5c1310);--check:#0000001f;--deep:light-dark(#8d170f,#3b0a08);--blue:#1f3fa8;--sun:#ffcb2e;--card:#fffdf8;--ink:#1b1512;--red:#cf2418;--on:#fff;--panel:light-dark(#fffdf8,#2a1210);--pink:light-dark(#1b1512,#fff3ec)}
+:root{color-scheme:light dark;--cloth:light-dark(#b92a1e,#5c1310);--check:#0000001f;--deep:light-dark(#8d170f,#3b0a08);--blue:#1f3fa8;--sun:#ffcb2e;--card:#fffdf8;--ink:#1b1512;--red:#cf2418;--on:#fff;--s0:#1b1512;--s1:#cf2418;--s2:#1b1512;--s3:#cf2418;--b1:#1f3fa8;--b2:#fffdf8;--b3:#ffcb2e;--b4:#6f8ee6;--disp:"Bowlby One",Impact,sans-serif;--panel:light-dark(#fffdf8,#2a1210);--pink:light-dark(#1b1512,#fff3ec)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;color:var(--on);font:500 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;background:
  linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/64px 64px,linear-gradient(var(--check) 50%,#0000 0) 0 0/64px 64px,var(--cloth)}
-h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}
 button,select{font:700 16px/1.1 Figtree,system-ui,sans-serif;min-height:44px;border-radius:10px;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .b{border:0;padding:0 18px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 #0005}
 .b.go{background:var(--sun)}
 .b:active{transform:translateY(2px);box-shadow:0 1px 0 #0005}
+select.b{padding:0 8px;min-width:58px}
 .b.quiet{background:var(--deep);color:#fff;box-shadow:none;padding:0 14px}
 
 #app{min-height:100%;display:flex;flex-direction:column}
@@ -41,8 +42,6 @@ fieldset input{position:absolute;opacity:0}
 fieldset span{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--deep);font-weight:700;cursor:pointer}
 fieldset input:checked+span{background:var(--card);color:var(--ink)}
 fieldset input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-.tick{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.tick input{width:22px;height:22px;accent-color:var(--sun);flex:none}
 form .b{min-height:54px;font-size:18px}
 
 #table{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:6px 10px 10px;width:100%;max-width:1100px;margin:auto}
@@ -68,28 +67,71 @@ form .b{min-height:54px;font-size:18px}
 
 .c{display:block;width:var(--w);height:calc(var(--w)*1.4);min-height:0;padding:0;border:0;background:none;border-radius:calc(var(--w)*.1);position:relative;cursor:pointer;font-size:var(--w);color:var(--ink);-webkit-tap-highlight-color:#0000;touch-action:manipulation}
 .f{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--card);box-shadow:0 2px 0 #0004,0 0 0 1px #0002}
-.f svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f svg{font-family:var(--disp);position:absolute;inset:0;width:100%;height:100%;display:block}
 .c .front{display:none}.c.up .front{display:block}.c.up .back{display:none}
 .c.can .f{box-shadow:0 0 0 3px var(--sun),0 4px 0 2px #0004}
 .c.look .f{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--blue)}
 .c.bad .f{box-shadow:0 0 0 4px var(--ink)}
-.tag{position:absolute;right:-3px;top:-5px;min-width:21px;padding:2px 4px;border-radius:6px;background:var(--sun);font:800 13px/1.2 Figtree,sans-serif;text-align:center;display:none}
-.tag.r{color:#a3130a}
-.c:not(.up) .tag.s{display:block}
 @media(hover:hover){.c.can:hover{transform:translateY(-3px)}}
 
 dialog{border:0;border-radius:16px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--panel);color:var(--pink)}
 dialog::backdrop{background:#1b0503b0}
-#rules>div{padding:22px clamp(16px,4vw,32px) 28px}
+#rules>[lang]{padding:22px clamp(16px,4vw,32px) 28px}
 #rules h2{font-size:32px;margin-bottom:12px}
 #rules h3{margin:20px 0 6px;font-size:18px}
 #rules p,#rules ul{margin:0 0 8px;max-width:66ch}#rules ul{padding-left:20px}
 #rules a{color:inherit}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:8px 0}
 .vals div{background:var(--blue);color:#fff;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.25}
-.vals b{display:block;font:400 26px/1.1 "Bowlby One",Impact,sans-serif}
+.vals b{display:block;font:400 26px/1.1 var(--disp)}
 .x{position:sticky;top:0;float:right;margin:12px}
-@media(max-width:480px){header{padding:6px 10px}header h1{font-size:20px}#tally{display:none}}
+@media(max-width:480px){header{padding:6px 10px}header{gap:4px}header h1{font-size:19px}header .b{padding:0 8px;font-size:15px}header select.b{padding:0 2px;font-size:16px}#tally{display:none}}
+
+/* arcade look: one palette in both light and dark */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;display:none}
+:root[data-skin=arcade]{color-scheme:dark;--deep:#26343a;--sun:#ffb52e;--panel:#2c3b41;--pink:#fff;--card:#fbf6ea;--ink:#28323a;--blue:#0b74c4;--s0:#3d3a86;--s1:#e52b57;--s2:#1f6660;--s3:#dd5a17;--b1:#c5342f;--b2:#fbf6ea;--b3:#ffb52e;--b4:#8e1d24;--disp:"Jersey 10","Courier New",monospace}
+[data-skin=arcade] #sky{display:block}
+[data-skin=arcade] body{background:#1f4a44;font:400 21px/1.2 var(--disp);text-shadow:0 2px 0 #0007}
+[data-skin=arcade] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(#0000 0 2px,#00000021 2px 4px),radial-gradient(#0000 70%,#0004)}
+[data-skin=arcade] :is(button,select){font:400 22px/1 var(--disp)}
+[data-skin=arcade] .b{background:#d03a32;color:#fff;border-radius:8px;box-shadow:0 5px 0 #0007;text-shadow:0 2px 0 #0007}
+[data-skin=arcade] .b.go{background:var(--blue)}
+[data-skin=arcade] .b.quiet{background:#41545c;box-shadow:0 3px 0 #0007}
+[data-skin=arcade] .b:hover{filter:brightness(1.12)}
+[data-skin=arcade] .b:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+[data-skin=arcade] header{border-bottom:4px solid #17211f;padding-block:8px 10px}
+[data-skin=arcade] header h1{font-size:34px}
+[data-skin=arcade] #tally{font-size:19px}
+[data-skin=arcade] #start h1{font-size:clamp(56px,9vw,76px);line-height:.85;text-shadow:0 5px 0 #0008}
+[data-skin=arcade] #start p{font-size:23px}
+[data-skin=arcade] #start form{background:var(--panel);border:4px solid #17211f;border-radius:14px;padding:16px;box-shadow:0 7px 0 #0006}
+[data-skin=arcade] legend{font-weight:400}
+[data-skin=arcade] fieldset span{font-weight:400;border-radius:8px;background:#17211f}
+[data-skin=arcade] fieldset input:checked+span{background:#d03a32;color:#fff}
+[data-skin=arcade] form .b{font-size:28px}
+[data-skin=arcade] .seat{background:#17211fb8;border:3px solid #17211f}
+[data-skin=arcade] .seat.on{border-color:var(--sun);background:#17211fe0}
+[data-skin=arcade] .who{font-size:21px;font-weight:400;line-height:.9}
+[data-skin=arcade] .who i{background:#d03a32;color:#fff;font-size:21px;padding:1px 8px 3px}
+[data-skin=arcade] .pile{font-size:19px}
+[data-skin=arcade] .slot{box-shadow:inset 0 0 0 3px #0005;background:#0003}
+[data-skin=arcade] #say{font-size:23px;font-weight:400;line-height:1.05;background:var(--panel);border:3px solid #17211f;border-radius:12px;padding:6px 16px 8px;min-height:2.9em;width:min(100%,560px)}
+[data-skin=arcade] #table{gap:4px;padding-block:5px 7px}
+[data-skin=arcade] #me{--w:clamp(44px,7.6vh,80px)}
+[data-skin=arcade] #mid{--w:clamp(40px,7vh,70px)}
+[data-skin=arcade] .seat{padding-block:4px 6px;gap:3px}
+[data-skin=arcade] .f{box-shadow:0 4px 0 #0006}
+[data-skin=arcade] .c.bad .f{box-shadow:0 0 0 4px #ff4a40}
+[data-skin=arcade] .c.can .f{box-shadow:0 0 0 3px var(--sun),0 6px 0 2px #0006}
+[data-skin=arcade] #rules h2{font-size:46px}[data-skin=arcade] #rules h3{font-size:27px;font-weight:400;color:var(--sun)}
+[data-skin=arcade] .vals div{font-size:19px}[data-skin=arcade] .vals b{font-size:36px}
+[data-skin=arcade] b{font-weight:400}[data-skin=arcade] #rules li b{color:var(--sun)}
+@media(prefers-reduced-motion:no-preference){
+[data-skin=arcade] .f{animation:sway 3.6s ease-in-out infinite alternate}
+[data-skin=arcade] :is(.slot:nth-child(2n),.c:nth-child(2n)) .f{animation-duration:4.3s;animation-direction:alternate-reverse}
+[data-skin=arcade] .slot:nth-child(3n) .f{animation-duration:5.1s}
+@keyframes sway{from{transform:rotate(-1.3deg) translateY(1px)}to{transform:rotate(1.3deg) translateY(-1px)}}}
+@media(max-width:480px){[data-skin=arcade] header h1{font-size:27px}[data-skin=arcade] header .b{font-size:20px}[data-skin=arcade] #say{font-size:21px;padding-inline:10px}[data-skin=arcade] .who{font-size:19px}}
 </style>
 </head>
 <body>
@@ -98,21 +140,22 @@ dialog::backdrop{background:#1b0503b0}
 <symbol id="s1" viewBox="0 0 20 20"><path d="M10 18.500C7 14.500 1.500 11 1.500 6.500A4.300 4.300 0 0 1 10 5a4.300 4.300 0 0 1 8.500 1.500C18.500 11 13 14.500 10 18.500z"/></symbol>
 <symbol id="s2" viewBox="0 0 20 20"><path d="M10 1a4.200 4.200 0 0 0-3.500 6.500A4.200 4.200 0 1 0 9 14.500Q8.800 17.500 6.500 19h7Q11.200 17.500 11 14.500a4.200 4.200 0 1 0 2.500-7A4.200 4.200 0 0 0 10 1z"/></symbol>
 <symbol id="s3" viewBox="0 0 20 20"><path d="M10 .8Q13 6 17 10q-4 4-7 9.200Q7 14 3 10q4-4 7-9.200z"/></symbol>
-<pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#1f3fa8" d="M0 0h16v16H0z"/><path fill="#fffdf8" d="M8 1q2 5 7 7-5 2-7 7-2-5-7-7 5-2 7-7z"/><circle cx="8" cy="8" r="2" fill="#ffcb2e"/><path fill="#6f8ee6" d="M0 0h3L0 3zM16 0v3l-3-3zM0 16v-3l3 3zM16 16h-3l3-3z"/></pattern>
+<pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="var(--b1)" d="M0 0h16v16H0z"/><path fill="var(--b2)" d="M8 1q2 5 7 7-5 2-7 7-2-5-7-7 5-2 7-7z"/><circle cx="8" cy="8" r="2" fill="var(--b3)"/><path fill="var(--b4)" d="M0 0h3L0 3zM16 0v3l-3-3zM0 16v-3l3 3zM16 16h-3l3-3z"/></pattern>
 </defs></svg>
 
+<canvas id="sky" aria-hidden="true"></canvas>
 <div id="app">
-<header><h1>Cambio</h1><span id="tally"></span><button class="b quiet" id="rulesBtn">Rules</button><button class="b quiet" id="newBtn" hidden>New game</button></header>
+<header><h1>Cambio</h1><span id="tally"></span><select class="b quiet" id="lang" data-ta="language"><option value="en">EN</option><option value="nl">NL</option></select><button class="b quiet" id="rulesBtn" data-t="rules">Rules</button><button class="b quiet" id="newBtn" data-t="newGame" hidden>New game</button></header>
 
 <main id="start">
   <div>
-    <h1>Fewest points wins</h1>
-    <p>Four cards, face down. You get one look at two of them. Swap, spy and remember your way to the lowest total, then call Cambio.</p>
+    <h1 data-t="headline">Fewest points wins</h1>
+    <p data-t="intro">Four cards, face down. You get one look at two of them. Swap, spy and remember your way to the lowest total, then call Cambio.</p>
     <form id="setup">
-      <fieldset id="fOpp"><legend>Opponents</legend></fieldset>
-      <fieldset id="fLvl"><legend>Difficulty</legend></fieldset>
-      <label class="tick"><input type="checkbox" id="help"> Memory help: label the cards I have seen</label>
-      <button class="b go">Deal the cards</button>
+      <fieldset id="fOpp"><legend data-t="opponents">Opponents</legend></fieldset>
+      <fieldset id="fLvl"><legend data-t="level">Difficulty</legend></fieldset>
+      <fieldset id="fSkin"><legend data-t="look">Look</legend></fieldset>
+      <button class="b go" data-t="deal">Deal the cards</button>
     </form>
   </div>
   <div id="fan" aria-hidden="true"></div>
@@ -122,15 +165,15 @@ dialog::backdrop{background:#1b0503b0}
   <div id="opps"></div>
   <div id="mid">
     <div class="pile"><div class="slot" id="deck"></div><span id="left">Deck</span></div>
-    <div class="pile"><div class="slot" id="held"></div><span>Drawn</span></div>
-    <div class="pile"><div class="slot" id="disc"></div><span>Discard</span><div id="bar" title="Time left to stick a match"><b></b></div></div>
+    <div class="pile"><div class="slot" id="held"></div><span data-t="drawn">Drawn</span></div>
+    <div class="pile"><div class="slot" id="disc"></div><span data-t="discard">Discard</span><div id="bar" data-ta="timer" role="img"><b></b></div></div>
   </div>
   <div id="talk"><p id="say" aria-live="polite"></p><div id="acts"></div></div>
   <div id="me"></div>
 </main>
 </div>
 
-<dialog id="rules" aria-label="Rules"><button class="b go x" id="closeRules">Close</button><div>
+<dialog id="rules" data-ta="rules"><button class="b go x" id="closeRules" data-t="close">Close</button><div lang="en">
 <h2>How to play</h2>
 <p>End the round with the lowest total. Everyone has four face-down cards in a square. Before the first turn you look at your two nearest cards, once.</p>
 <h3>Card values</h3>
@@ -147,18 +190,34 @@ dialog::backdrop{background:#1b0503b0}
 <h3>Choices this version makes</h3>
 <p>The deck has two jokers. You can stick on your own discard. A stuck card does not use its power. The caller’s cards can still be switched during the last turns.</p>
 <p>Rules follow <a href="https://cambiocardgame.com/">cambiocardgame.com</a>. This is an unofficial fan-made version.</p>
-</div></dialog>
+</div>
+<div lang="nl" hidden>
+<h2>Zo speel je</h2>
+<p>Eindig de ronde met het laagste totaal. Iedereen heeft vier gesloten kaarten in een vierkant. Voor de eerste beurt bekijk je één keer je twee dichtstbijzijnde kaarten.</p>
+<h3>Waarde van de kaarten</h3>
+<div class="vals"><div><b>−1</b>Rode heer</div><div><b>0</b>Joker</div><div><b>1</b>Aas</div><div><b>2–10</b>Waarde op de kaart</div><div><b>10</b>Boer, vrouw, zwarte heer</div></div>
+<h3>Jouw beurt</h3>
+<p>Pak de bovenste kaart. Ruil die met een van je kaarten, of leg hem af. Een actie werkt alleen als je de net gepakte kaart aflegt, niet als je een kaart wegruilt.</p>
+<h3>Acties</h3>
+<ul><li><b>7 of 8:</b> bekijk een van je eigen kaarten.</li><li><b>9 of 10:</b> bekijk een kaart van een tegenstander.</li><li><b>Boer of vrouw:</b> wissel een van je kaarten met die van een tegenstander, zonder te kijken.</li><li><b>Zwarte heer:</b> bekijk een van je kaarten en een kaart van een tegenstander, en kies dan of je wisselt.</li></ul>
+<h3>Meegooien</h3>
+<p>Is een kaart gelijk aan de bovenste kaart van de aflegstapel, zoals een 8 op een 8? Tik erop om die mee te gooien, ook als je niet aan de beurt bent. Wie het eerst is, wint, en op elke afgelegde kaart kan maar één keer worden meegegooid. Zit je fout, dan krijg je een strafkaart die je niet mag bekijken.</p>
+<p>Je mag ook een kaart van een tegenstander meegooien. Klopt het, dan mag je die speler een van jouw kaarten geven.</p>
+<h3>Cambio roepen</h3>
+<p>Roep het aan het begin van je beurt, in plaats van een kaart te pakken. Alle anderen krijgen nog één beurt en dan gaan alle kaarten open. Bij een gelijke stand verliest wie Cambio riep. Daarna wint de speler met de laagste hoogste kaart.</p>
+<h3>Keuzes in deze versie</h3>
+<p>Er zitten twee jokers in het spel. Je mag meegooien op je eigen afgelegde kaart. Een meegegooide kaart activeert geen actie. De kaarten van wie Cambio riep, kunnen in de laatste beurten nog gewisseld worden.</p>
+<p>De regels volgen <a href="https://cambiocardgame.com/">cambiocardgame.com</a> (Engels). Dit is een onofficiële versie van een fan.</p>
+</div>
+</dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i), rnd=n=>Math.floor(Math.random()*n), pickOne=a=>a[rnd(a.length)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('cambio-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cambio-'+k,JSON.stringify(v))}catch{}}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const R=['Joker','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-const RN=['joker','ace','2','3','4','5','6','7','8','9','10','jack','queen','king'], SN=['spades','hearts','clubs','diamonds'];
 const red=c=>c.s%2===1;
 const val=c=>c.r===0?0:c.r===13?(red(c)?-1:10):Math.min(c.r,10);
-const nameOf=c=>c.r?`${RN[c.r]} of ${SN[c.s]}`:'joker';
 const power=c=>c.r===7||c.r===8?'peek':c.r===9||c.r===10?'spy':c.r===11||c.r===12?'blind':c.r===13&&!red(c)?'king':null;
 const BOTS=[
  {n:'Rosa',skin:'#e9a77c',hair:'#3a1a12',bg:'#ffcb2e',d:'<path d="M5 20C3 5 27 3 27 20l-4 6V14Q16 13 13 9 11 14 9 15v11z"/><circle cx="24" cy="9" r="4" fill="#fff"/>'},
@@ -168,36 +227,108 @@ const BOTS=[
  {n:'Lola',skin:'#d9966b',hair:'#5a2a7a',bg:'#fffdf8',d:'<path d="M6 22Q4 5 16 5t10 17h-3V13H9v9z"/>'}];
 const face=b=>`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="${b.bg}"/><path d="M5 32q2-7 11-7t11 7z" fill="${b.hair}" opacity=".55"/><ellipse cx="16" cy="17" rx="8" ry="9.500" fill="${b.skin}"/><g fill="#1b1512"><circle cx="13" cy="17" r="1.200"/><circle cx="19" cy="17" r="1.200"/></g><path d="M13.500 22q2.500 2 5 0" stroke="#1b1512" fill="none" stroke-linecap="round"/><g fill="${b.hair}">${b.d}</g></svg>`;
 
+/* ---------- languages: every visible text lives here or in the two rules blocks ---------- */
+const RANK={en:['Joker','A','2','3','4','5','6','7','8','9','10','J','Q','K'],nl:['Joker','A','2','3','4','5','6','7','8','9','10','B','V','H']};
+const RN={en:['joker','ace','2','3','4','5','6','7','8','9','10','jack','queen','king'],nl:['joker','aas','2','3','4','5','6','7','8','9','10','boer','vrouw','heer']};
+const SN={en:['spades','hearts','clubs','diamonds'],nl:['schoppen','harten','klaveren','ruiten']};
+const num=n=>n<0?'−'+-n:''+n;
+const bot=p=>BOTS[p-1].n;
+const nameOf=c=>!c.r?'joker':lang==='nl'?SN.nl[c.s]+(c.r>1&&c.r<11?' ':'')+RN.nl[c.r]:`${RN.en[c.r]} of ${SN.en[c.s]}`;
+const TEXT={
+en:{
+ title:'Cambio card game',language:'Language',rules:'Rules',newGame:'New game',close:'Close',
+ headline:'Fewest points wins',intro:'Four cards, face down. You get one look at two of them. Swap, spy and remember your way to the lowest total, then call Cambio.',
+ opponents:'Opponents',level:'Difficulty',lvl0:'Easy',lvl1:'Medium',lvl2:'Hard',look:'Look',skin_cloth:'Tablecloth',skin_arcade:'Arcade',deal:'Deal the cards',
+ drawn:'Drawn',discard:'Discard',timer:'Time left to stick a match',deck:n=>`Deck, ${n}`,deckBtn:'Draw from the deck',you:'You',
+ tally:(w,n)=>`${w} won of ${n}`,
+ cardOf:(p,i)=>`${p?bot(p)+'’s':'Your'} card ${i+1}`,discardPile:'Discard pile',drawnCard:'Drawn card',faceDown:'face down',
+ near:'These are your two nearest cards. Remember them: this is your only free look.',remember:'I’ll remember',
+ yourTurn:'Your turn. Draw a card, or call Cambio if you think you are lowest.',lastTurn:p=>`${bot(p)} called Cambio. This is your last turn.`,draw:'Draw a card',call:'Call Cambio',
+ drew:(c,pw)=>`You drew the ${nameOf(c)}, worth ${num(val(c))}. Tap one of your cards to swap${pw?`, or discard it to ${{peek:'look at one of your cards',spy:'look at an opponent’s card',blind:'switch cards unseen',king:'look at two cards, then choose'}[pw]}`:''}.`,
+ usePower:'Discard and use power',discardIt:'Discard it',
+ putDown:c=>`You put down the ${nameOf(c)}. Any match can be stuck now.`,onPile:c=>`The ${nameOf(c)} is on the pile. Any match can be stuck now.`,
+ stuck:(by,p,c)=>`${by?bot(by):'You'} stuck ${by===p?(by?(c.r===1||c.r===8?'an':'a'):'your'):p?bot(p)+'’s':'your'} ${RN.en[c.r]}!`,
+ wrong:(by,c)=>`Not a match: that was the ${nameOf(c)}. ${by?bot(by)+' takes':'You take'} a penalty card.`,
+ matched:'That discard has already been matched. Wait for the next one.',
+ right:p=>`Right! Choose one of your cards to give to ${bot(p)}.`,keep:'Keep my cards',youGave:p=>`You gave ${bot(p)} a card.`,botGave:(b,p)=>`${bot(b)} gave ${p?bot(p):'you'} a card.`,
+ skip:'Skip',gotIt:'Got it',
+ peekPick:'Tap one of your cards to look at it.',peekSee:c=>`This is the ${nameOf(c)}. Remember it.`,
+ spyPick:'Tap an opponent’s card to look at it.',spySee:(p,c)=>`${bot(p)} has the ${nameOf(c)} here.`,
+ blindGive:'Blind switch: tap the card you want to give away.',blindTake:'Now tap the opponent’s card you want.',
+ kingOther:c=>`Yours is the ${nameOf(c)}. Now tap an opponent’s card.`,kingAsk:(a,p,b)=>`Your ${nameOf(a)} for ${bot(p)}’s ${nameOf(b)}?`,
+ doSwitch:'Switch them',leave:'Leave them',youSwitched:p=>`You switched a card with ${bot(p)}.`,
+ called:p=>`${p?bot(p):'You'} called Cambio! Everyone else gets one last turn.`,
+ botLast:b=>`${bot(b)} takes a last turn.`,thinking:b=>`${bot(b)} is thinking.`,draws:b=>`${bot(b)} draws a card.`,
+ swaps:(b,c)=>`${bot(b)} swaps, and puts down the ${nameOf(c)}.`,discards:(b,c)=>`${bot(b)} discards the ${nameOf(c)}.`,
+ ownLook:b=>`${bot(b)} looks at one of their own cards.`,spyLook:(b,p)=>`${bot(b)} looks at one of ${p?bot(p)+'’s':'your'} cards.`,
+ noSwitch:b=>`${bot(b)} does not switch.`,blindDone:(b,p)=>`${bot(b)} switches a card with ${p?bot(p):'you'}, unseen.`,
+ kingDone:(b,p)=>`${bot(b)} looks at two cards and switches with ${p?bot(p):'you'}.`,kingLeave:b=>`${bot(b)} looks at two cards and leaves them.`,
+ result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'You').join(' and ')+' share the win':w[0]?bot(w[0])+' wins':'You win'} with ${num(t)}${tie?', on the tie-break':''}.`,
+ again:'Deal again',change:'Change setup'},
+nl:{
+ title:'Cambio kaartspel',language:'Taal',rules:'Regels',newGame:'Nieuw spel',close:'Sluiten',
+ headline:'De minste punten wint',intro:'Vier kaarten, gesloten op tafel. Je mag er twee één keer bekijken. Ruil, spiek en onthoud tot je het laagste totaal hebt en roep dan Cambio.',
+ opponents:'Tegenstanders',level:'Niveau',lvl0:'Makkelijk',lvl1:'Gemiddeld',lvl2:'Moeilijk',look:'Stijl',skin_cloth:'Tafelkleed',skin_arcade:'Arcade',deal:'Deel de kaarten',
+ drawn:'Gepakt',discard:'Aflegstapel',timer:'Resterende tijd om een gelijke kaart mee te gooien',deck:n=>`Stapel, ${n}`,deckBtn:'Pak een kaart van de stapel',you:'Jij',
+ tally:(w,n)=>`${w} van ${n} gewonnen`,
+ cardOf:(p,i)=>`Kaart ${i+1} van ${p?bot(p):'jou'}`,discardPile:'Aflegstapel',drawnCard:'Gepakte kaart',faceDown:'gesloten',
+ near:'Dit zijn je twee dichtstbijzijnde kaarten. Onthoud ze: je mag maar één keer gratis kijken.',remember:'Ik onthoud ze',
+ yourTurn:'Jij bent aan de beurt. Pak een kaart, of roep Cambio als je denkt dat je het laagst staat.',lastTurn:p=>`${bot(p)} heeft Cambio geroepen. Dit is je laatste beurt.`,draw:'Pak een kaart',call:'Roep Cambio',
+ drew:(c,pw)=>`Je pakte: ${nameOf(c)}, waarde ${num(val(c))}. Tik op een van je kaarten om te ruilen${pw?`, of leg hem af om ${{peek:'een eigen kaart te bekijken',spy:'een kaart van een ander te bekijken',blind:'blind kaarten te wisselen',king:'twee kaarten te bekijken en dan te kiezen'}[pw]}`:''}.`,
+ usePower:'Leg af en gebruik actie',discardIt:'Leg af',
+ putDown:c=>`Je legde ${nameOf(c)} af. Wie een gelijke kaart heeft, mag die nu meegooien.`,onPile:c=>`Op de aflegstapel: ${nameOf(c)}. Wie een gelijke kaart heeft, mag die nu meegooien.`,
+ stuck:(by,p,c)=>`${by?bot(by):'Je'} gooide ${by===p?(by?'een':'je'):p?'de':'jouw'} ${RN.nl[c.r]}${by!==p&&p?' van '+bot(p):''} mee!`,
+ wrong:(by,c)=>`Niet gelijk: dat was ${nameOf(c)}. ${by?bot(by):'Je'} krijgt een strafkaart.`,
+ matched:'Op die kaart is al een gelijke gegooid. Wacht op de volgende.',
+ right:p=>`Goed! Kies een van je kaarten om aan ${bot(p)} te geven.`,keep:'Houd mijn kaarten',youGave:p=>`Je gaf ${bot(p)} een kaart.`,botGave:(b,p)=>`${bot(b)} gaf ${p?bot(p):'jou'} een kaart.`,
+ skip:'Sla over',gotIt:'Begrepen',
+ peekPick:'Tik op een van je kaarten om die te bekijken.',peekSee:c=>`Dit is ${nameOf(c)}. Onthoud dat.`,
+ spyPick:'Tik op een kaart van een tegenstander om die te bekijken.',spySee:(p,c)=>`${bot(p)} heeft hier ${nameOf(c)}.`,
+ blindGive:'Blind wisselen: tik op de kaart die je wilt weggeven.',blindTake:'Tik nu op de kaart die je van een tegenstander wilt.',
+ kingOther:c=>`Jouw kaart is ${nameOf(c)}. Tik nu op een kaart van een tegenstander.`,kingAsk:(a,p,b)=>`Jouw ${nameOf(a)} wisselen voor ${nameOf(b)} van ${bot(p)}?`,
+ doSwitch:'Wissel ze',leave:'Laat ze liggen',youSwitched:p=>`Je wisselde een kaart met ${bot(p)}.`,
+ called:p=>`${p?bot(p):'Je'} riep Cambio! Alle anderen krijgen nog één beurt.`,
+ botLast:b=>`${bot(b)} speelt de laatste beurt.`,thinking:b=>`${bot(b)} denkt na.`,draws:b=>`${bot(b)} pakt een kaart.`,
+ swaps:(b,c)=>`${bot(b)} ruilt en legt ${nameOf(c)} af.`,discards:(b,c)=>`${bot(b)} legt ${nameOf(c)} af.`,
+ ownLook:b=>`${bot(b)} bekijkt een eigen kaart.`,spyLook:(b,p)=>`${bot(b)} bekijkt een kaart van ${p?bot(p):'jou'}.`,
+ noSwitch:b=>`${bot(b)} wisselt niet.`,blindDone:(b,p)=>`${bot(b)} wisselt blind een kaart met ${p?bot(p):'jou'}.`,
+ kingDone:(b,p)=>`${bot(b)} bekijkt twee kaarten en wisselt met ${p?bot(p):'jou'}.`,kingLeave:b=>`${bot(b)} bekijkt twee kaarten en laat ze liggen.`,
+ result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'Jij').join(' en ')+' winnen samen':w[0]?bot(w[0])+' wint':'Jij wint'} met ${num(t)}${tie?', na gelijke stand':''}.`,
+ again:'Deel opnieuw',change:'Wijzig instellingen'}};
+/* a saved choice wins, then the first browser language we have, then English */
+let lang=store.get('lang',null);
+if(!TEXT[lang])lang=(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>TEXT[l])||'en';
+const t=(k,...a)=>{const x=TEXT[lang][k];return typeof x==='function'?x(...a):x};
+
 /* ---------- card drawing ---------- */
 const PIPS={1:[[50,70]],2:[[50,36],[50,104]],3:[[50,34],[50,70],[50,106]],4:[[34,38],[66,38],[34,102],[66,102]]};
 const frontSVG=c=>{
-  const col=c.r===0?'#1f3fa8':red(c)?'#cf2418':'#1b1512';
+  const col=`var(--s${c.s})`;
   let mid;
   if(c.r===0)mid=`<path d="M22 78Q14 40 6 48q8-22 28-8Q42 14 50 14t16 26q20-14 28 8-8-8-16 30z" fill="#cf2418"/><path d="M50 14q8 0 16 26L50 78 34 40Q42 14 50 14z" fill="#ffcb2e"/><g fill="#1f3fa8"><circle cx="8" cy="49" r="5"/><circle cx="50" cy="14" r="5"/><circle cx="92" cy="49" r="5"/></g><path d="M25 76h50q0 38-25 38T25 76z" fill="#f3c6a0"/><path d="M38 97q12 11 24 0" fill="none" stroke="#1b1512" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="87" r="3"/><circle cx="60" cy="87" r="3"/><text x="50" y="133" text-anchor="middle" font-size="17" fill="#1f3fa8">Joker</text>`;
   else{
     const big=c.r>10?`<g transform="translate(50 91)"><path d="M-26 22q0-25 26-25t26 25z" fill="${col}"/><circle cy="-15" r="14" fill="#f3c6a0"/>${c.r===13?'<path d="M-17-23l-4-19 11 9L0-46 10-33l11-9-4 19z" fill="#ffcb2e"/><path d="M-13-13q13 26 26 0-13 7-26 0z" fill="#1b1512"/>':c.r===12?'<path d="M-15-2Q-22-34 0-34T15-2l5 0Q26-40 0-40T-20-2z" fill="#5a2a1a"/><path d="M-13-31l-3-13 9 6 7-9 7 9 9-6-3 13z" fill="#ffcb2e"/>':'<path d="M-18-22q2-16 20-16 16 0 16 14z" fill="#1f3fa8"/><path d="M12-32Q26-46 24-54 10-50 8-34z" fill="#ffcb2e"/>'}<circle cx="-5" cy="-15" r="1.800"/><circle cx="5" cy="-15" r="1.800"/></g>`:`<use href="#s${c.s}" x="28" y="66" width="56" height="56" fill="${col}"/>`;
-    mid=`<text x="8" y="43" font-size="${c.r===10?41:44}" fill="${col}" ${c.r===10?'textLength="52" lengthAdjust="spacingAndGlyphs"':''}>${R[c.r]}</text><use href="#s${c.s}" x="67" y="12" width="25" height="25" fill="${col}"/>${big}`;
+    mid=`<text x="8" y="43" font-size="${c.r===10?41:44}" fill="${col}" ${c.r===10?'textLength="52" lengthAdjust="spacingAndGlyphs"':''}>${RANK[lang][c.r]}</text><use href="#s${c.s}" x="67" y="12" width="25" height="25" fill="${col}"/>${big}`;
   }
-  return `<svg viewBox="0 0 100 140" font-family="'Bowlby One',Impact,sans-serif">${mid}</svg>`;
+  return `<svg viewBox="0 0 100 140">${mid}</svg>`;
 };
 const backSVG='<svg viewBox="0 0 76 108"><rect x="6" y="6" width="64" height="96" rx="4" fill="url(#tile)"/></svg>';
-const cardHTML=c=>`<span class="f back">${backSVG}</span><span class="f front">${frontSVG(c)}</span><span class="tag ${red(c)&&c.r?'r':''}">${c.r?(c.r===13?(red(c)?'−1':'K'):R[c.r]):'0'}</span>`;
+const cardHTML=c=>`<span class="f back">${backSVG}</span><span class="f front">${frontSVG(c)}</span>`;
 const els=new Map();
 const elOf=c=>{
   if(!els.has(c.id)){const e=document.createElement('button');e.type='button';e.className='c';e.dataset.id=c.id;e.innerHTML=cardHTML(c);els.set(c.id,e)}
   return els.get(c.id);
 };
-$('fan').innerHTML=[{r:13,s:1},{r:0,s:1},{r:12,s:0},{r:7,s:3}].map(c=>`<div class="c up">${cardHTML(c)}</div>`).join('');
+const drawFan=()=>$('fan').innerHTML=[{r:13,s:1},{r:0,s:1},{r:12,s:0},{r:7,s:3}].map(c=>`<div class="c up">${cardHTML(c)}</div>`).join('');
 
 /* ---------- state ---------- */
-let G=null, cfg=store.get('cfg',{opp:3,lvl:1,help:false}), tally=store.get('tally',{played:0,won:0}), dealer=rnd(6);
+let G=null, cfg=store.get('cfg',{opp:3,lvl:1}), tally=store.get('tally',{played:0,won:0}), dealer=rnd(6);
 const LV=[{forget:.16,react:[1900,3600],others:false},{forget:.05,react:[1300,3000],others:true},{forget:0,react:[800,2000],others:true}];
 const WINDOW=2800;
 const wait=ms=>{const g=G;return new Promise(ok=>{const go=()=>{if(G!==g)return;if(g.hold||$('rules').open)setTimeout(go,150);else ok()};setTimeout(go,ms)})};
-const say=t=>{G.msg=t;$('say').textContent=t};
+/* messages are kept as key and values, so a language change can rewrite them */
+const say=(...m)=>{G.msg=m;$('say').textContent=t(...m)};
 const top=()=>G.discard[G.discard.length-1];
-const who=p=>p?G.players[p].name:'You';
-const whose=p=>p?G.players[p].name+'’s':'your';
 const know=(c,...ps)=>ps.forEach(p=>c.know.add(p));
 const all=()=>G.players.map((_,i)=>i);
 const slots=p=>G.players[p].cards.map((c,i)=>({c,p,i})).filter(x=>x.c);
@@ -207,7 +338,7 @@ const ring=(cls,...cs)=>{const g=G;cs.forEach(c=>g.mark.set(c.id,cls));render();
 const seatEls=[];
 function buildSeats(){
   seatEls.length=0;$('opps').innerHTML='';$('me').innerHTML='';$('opps').className='n'+(G.players.length-1);
-  G.players.forEach((p,i)=>{const s=document.createElement('section');s.className='seat';s.setAttribute('aria-label',i?p.name:'You');s.innerHTML='<div class="who"></div><div class="hand"></div>';$(i?'opps':'me').append(s);seatEls.push(s)});
+  G.players.forEach((p,i)=>{const s=document.createElement('section');s.className='seat';s.innerHTML='<div class="who"></div><div class="hand"></div>';$(i?'opps':'me').append(s);seatEls.push(s)});
 }
 function put(slot,cards){
   const want=cards.filter(Boolean).map(elOf);
@@ -221,24 +352,23 @@ function render(){
   const placed=[];
   g.players.forEach((p,pi)=>{
     const s=seatEls[pi],hand=s.lastElementChild,w=s.firstElementChild;
-    s.classList.toggle('on',!g.over&&g.turn===pi);
-    const total=g.over?`<i>${p.total<0?'−'+-p.total:p.total}</i>`:g.caller===pi?'<i>Cambio</i>':'';
-    const h=(pi?face(BOTS[pi-1]):'')+`<span>${pi?p.name:'You'}</span>`+total;
+    s.setAttribute('aria-label',pi?p.name:t('you'));s.classList.toggle('on',!g.over&&g.turn===pi);
+    const total=g.over?`<i>${num(p.total)}</i>`:g.caller===pi?'<i>Cambio</i>':'';
+    const h=(pi?face(BOTS[pi-1]):'')+`<span>${pi?p.name:t('you')}</span>`+total;
     if(w.dataset.h!==h){w.innerHTML=h;w.dataset.h=h}
     while(hand.children.length<p.cards.length){const d=document.createElement('div');d.className='slot';hand.append(d)}
     p.cards.forEach((c,i)=>{put(hand.children[i],[c]);if(c)placed.push({c,p:pi,i,up:g.over||g.show.has(c.id)})});
   });
   put($('held'),[g.held]);if(g.held)placed.push({c:g.held,up:g.heldBy===0,held:1});
   const d=g.discard.slice(-2);put($('disc'),d);d.forEach((c,i)=>{const e=elOf(c);e.style.zIndex=i;placed.push({c,up:true,disc:1})});
-  if(!$('deck').firstChild)$('deck').innerHTML=`<button type="button" class="c" id="deckBtn" aria-label="Draw from the deck"><span class="f back">${backSVG}</span></button>`;
-  $('deckBtn').classList.toggle('can',!!a?.deck);
+  if(!$('deck').firstChild)$('deck').innerHTML=`<button type="button" class="c" id="deckBtn"><span class="f back">${backSVG}</span></button>`;
+  $('deckBtn').setAttribute('aria-label',t('deckBtn'));$('deckBtn').classList.toggle('can',!!a?.deck);
   $('deckBtn').style.visibility=g.deck.length?'':'hidden';
-  $('left').textContent=`Deck, ${g.deck.length}`;
+  $('left').textContent=t('deck',g.deck.length);
   placed.forEach(o=>{
     const e=elOf(o.c),was=e.classList.contains('up'),up=!!o.up;
     e.className='c'+(up?' up':'')+(a&&(a.pick&&o.p!=null&&a.pick(o.p,o.i)||a.pile&&o.disc)?' can':'')+(g.mark.has(o.c.id)?' '+g.mark.get(o.c.id):'');
-    e.querySelector('.tag').classList.toggle('s',cfg.help&&o.p!=null&&o.c.know.has(0));
-    e.setAttribute('aria-label',(o.p!=null?`${o.p?G.players[o.p].name+'’s':'Your'} card ${o.i+1}, `:o.disc?'Discard pile, ':'Drawn card, ')+(up?nameOf(o.c):'face down'));
+    e.setAttribute('aria-label',(o.p!=null?t('cardOf',o.p,o.i):t(o.disc?'discardPile':'drawnCard'))+', '+(up?nameOf(o.c):t('faceDown')));
     if(calm.matches)return;
     const b=before.get(o.c.id)||deckBox,n=e.getBoundingClientRect();
     const dx=b.left-n.left,dy=b.top-n.top;
@@ -254,12 +384,12 @@ function render(){
 function acts(){
   const a=G.asks[G.asks.length-1],had=$('acts').contains(document.activeElement);
   $('acts').innerHTML='';
-  (a?.btns||[]).forEach(([t,v,go],i)=>{const b=document.createElement('button');b.className='b'+(go?' go':'');b.id='act'+i;b.textContent=t;b.onclick=()=>answer({v});$('acts').append(b)});
+  (a?.btns||[]).forEach(([k,v,go],i)=>{const b=document.createElement('button');b.className='b'+(go?' go':'');b.id='act'+i;b.dataset.t=k;b.textContent=t(k);b.onclick=()=>answer({v});$('acts').append(b)});
   if(had)$('acts').firstChild?.focus();
 }
 /* a question for the human: resolves {v} for a button, {p,i} for a card */
-function ask(o){return new Promise(ok=>{o.ok=ok;G.asks.push(o);say(o.msg);acts();render()})}
-function answer(r){const a=G.asks.pop();if(!a)return;const n=G.asks[G.asks.length-1];if(n)say(n.msg);acts();render();a.ok(r)}
+function ask(o){return new Promise(ok=>{o.ok=ok;G.asks.push(o);say(...o.msg);acts();render()})}
+function answer(r){const a=G.asks.pop();if(!a)return;const n=G.asks[G.asks.length-1];if(n)say(...n.msg);acts();render();a.ok(r)}
 
 $('table').addEventListener('click',ev=>{
   const e=ev.target.closest('.c');if(!e||!G||G.over)return;
@@ -289,24 +419,24 @@ function stick(by,p,i){
   const g=G,h=g.players[p].cards,c=h[i];
   if(c.r===top().r){
     h[i]=null;know(c,...all());g.discard.push(c);g.used=true;
-    say(`${who(by)} stuck ${by===p?(by?(c.r===1||c.r===8?'an':'a'):'your'):whose(p)} ${RN[c.r]}!`);
+    say('stuck',by,p,c);
     render();return true;
   }
   g.show.add(c.id);know(c,...all());g.mark.set(c.id,'bad');
   const x=drawCard();if(x)addCard(by,x);
-  say(`Not a match: that was the ${nameOf(c)}. ${who(by)} ${by?'takes':'take'} a penalty card.`);render();
+  say('wrong',by,c);render();
   setTimeout(()=>{g.show.delete(c.id);g.mark.delete(c.id);if(G===g)render()},1800);
   return false;
 }
 async function humanStick(p,i){
   const g=G;
   if(g.hold||!top())return;
-  if(g.used){say('That discard has already been matched. Wait for the next one.');return}
+  if(g.used){say('matched');return}
   const c=g.players[p].cards[i];if(g.show.has(c.id))return;
   if(stick(0,p,i)&&p!==0&&slots(0).length){
     g.hold=true;
-    const r=await ask({msg:`Right! Choose one of your cards to give to ${who(p)}.`,pick:q=>q===0,btns:[['Keep my cards','keep']]});
-    if(r.p===0){const h=g.players[0].cards,m=h[r.i];h[r.i]=null;g.players[p].cards[i]=m;say(`You gave ${who(p)} a card.`);ring('look',m)}
+    const r=await ask({msg:['right',p],pick:q=>q===0,btns:[['keep','keep']]});
+    if(r.p===0){const h=g.players[0].cards,m=h[r.i];h[r.i]=null;g.players[p].cards[i]=m;say('youGave',p);ring('look',m)}
     g.hold=false;
   }
 }
@@ -325,7 +455,7 @@ async function race(){
     if(m.p!==o.p){
       await wait(700);
       const w=worst(o.p);
-      if(w&&est(o.p,w.c)>0&&!g.players[m.p].cards[m.i]){g.players[o.p].cards[w.i]=null;g.players[m.p].cards[m.i]=w.c;say(`${who(o.p)} gave ${m.p?who(m.p):'you'} a card.`);ring('look',w.c)}
+      if(w&&est(o.p,w.c)>0&&!g.players[m.p].cards[m.i]){g.players[o.p].cards[w.i]=null;g.players[m.p].cards[m.i]=w.c;say('botGave',o.p,m.p);ring('look',w.c)}
     }
     await wait(1300);return;
   }
@@ -333,43 +463,42 @@ async function race(){
 }
 
 /* ---------- human turn ---------- */
-const POWER={peek:'look at one of your cards',spy:'look at an opponent’s card',blind:'switch cards unseen',king:'look at two cards, then choose'};
 async function humanTurn(){
   const g=G,last=g.caller!=null;
-  const r=await ask({msg:last?`${who(g.caller)} called Cambio. This is your last turn.`:'Your turn. Draw a card, or call Cambio if you think you are lowest.',deck:true,btns:last?[['Draw a card','draw',1]]:[['Draw a card','draw',1],['Call Cambio','cambio']]});
+  const r=await ask({msg:last?['lastTurn',g.caller]:['yourTurn'],deck:true,btns:last?[['draw','draw',1]]:[['draw','draw',1],['call','cambio']]});
   if(r.v==='cambio')return callIt(0);
   g.held=drawCard();if(!g.held)return;g.heldBy=0;know(g.held,0);
   const c=g.held,pw=power(c);
-  const d=await ask({msg:`You drew the ${nameOf(c)}, worth ${val(c)<0?'−1':val(c)}. Tap one of your cards to swap${pw?`, or discard it to ${POWER[pw]}`:''}.`,pick:p=>p===0,pile:true,btns:[[pw?'Discard and use power':'Discard it','discard',1]]});
-  if(d.p===0){const old=swapIn(0,d.i);say(`You put down the ${nameOf(old)}. Any match can be stuck now.`);render();return race()}
+  const d=await ask({msg:['drew',c,pw],pick:p=>p===0,pile:true,btns:[[pw?'usePower':'discardIt','discard',1]]});
+  if(d.p===0){const old=swapIn(0,d.i);say('putDown',old);render();return race()}
   g.held=null;toDiscard(c);render();
   if(pw)await humanPower(pw);
-  say(`The ${nameOf(c)} is on the pile. Any match can be stuck now.`);
+  say('onPile',c);
   await race();
 }
 async function humanPower(k){
-  const g=G,skip=[['Skip','skip']],opp=all().slice(1).some(p=>slots(p).length),mine=slots(0).length;
+  const g=G,skip=[['skip','skip']],opp=all().slice(1).some(p=>slots(p).length),mine=slots(0).length;
   if((k!=='spy'&&!mine)||(k!=='peek'&&!opp))return;
   const cardAt=r=>g.players[r.p].cards[r.i];
-  const look=async(c,m)=>{know(c,0);g.show.add(c.id);await ask({msg:m,btns:[['Got it','ok',1]]});g.show.delete(c.id);render()};
-  if(k==='peek'){const r=await ask({msg:'Tap one of your cards to look at it.',pick:p=>p===0,btns:skip});if(!r.v)await look(cardAt(r),`This is the ${nameOf(cardAt(r))}. Remember it.`);return}
-  if(k==='spy'){const r=await ask({msg:'Tap an opponent’s card to look at it.',pick:p=>p>0,btns:skip});if(!r.v)await look(cardAt(r),`${who(r.p)} has the ${nameOf(cardAt(r))} here.`);return}
+  const look=async(c,...m)=>{know(c,0);g.show.add(c.id);await ask({msg:m,btns:[['gotIt','ok',1]]});g.show.delete(c.id);render()};
+  if(k==='peek'){const r=await ask({msg:['peekPick'],pick:p=>p===0,btns:skip});if(!r.v)await look(cardAt(r),'peekSee',cardAt(r));return}
+  if(k==='spy'){const r=await ask({msg:['spyPick'],pick:p=>p>0,btns:skip});if(!r.v)await look(cardAt(r),'spySee',r.p,cardAt(r));return}
   const blind=k==='blind';
-  const a=await ask({msg:blind?'Blind switch: tap the card you want to give away.':'Tap one of your cards to look at it.',pick:p=>p===0,btns:skip});if(a.v)return;
+  const a=await ask({msg:[blind?'blindGive':'peekPick'],pick:p=>p===0,btns:skip});if(a.v)return;
   const ca=cardAt(a);g.mark.set(ca.id,'look');if(!blind){know(ca,0);g.show.add(ca.id)}
-  const b=await ask({msg:blind?'Now tap the opponent’s card you want.':`Yours is the ${nameOf(ca)}. Now tap an opponent’s card.`,pick:p=>p>0,btns:skip});
+  const b=await ask({msg:blind?['blindTake']:['kingOther',ca],pick:p=>p>0,btns:skip});
   g.mark.delete(ca.id);
   if(b.v){g.show.delete(ca.id);render();return}
   const cb=cardAt(b);
   if(!blind){
     know(cb,0);g.show.add(cb.id);
-    const r=await ask({msg:`Your ${nameOf(ca)} for ${whose(b.p)} ${nameOf(cb)}?`,btns:[['Switch them','yes',1],['Leave them','no']]});
+    const r=await ask({msg:['kingAsk',ca,b.p,cb],btns:[['doSwitch','yes',1],['leave','no']]});
     g.show.delete(ca.id);g.show.delete(cb.id);
     if(r.v==='no'){render();return}
   }
-  trade(0,a.i,b.p,b.i);say(`You switched a card with ${who(b.p)}.`);await wait(700);
+  trade(0,a.i,b.p,b.i);say('youSwitched',b.p);await wait(700);
 }
-function callIt(p){G.caller=p;say(`${who(p)} called Cambio! Everyone else gets one last turn.`);render();return wait(1700)}
+function callIt(p){G.caller=p;say('called',p);render();return wait(1700)}
 
 /* ---------- computer players: they use only what they have seen ---------- */
 const est=(b,c)=>c.know.has(b)?val(c):6.3;
@@ -389,31 +518,31 @@ function botCalls(b){
   return me<=4+Math.min(5,rd*.35)+(rd>25?20:0);
 }
 async function botTurn(b){
-  const g=G;say(g.caller!=null?`${who(b)} takes a last turn.`:`${who(b)} is thinking.`);render();
+  const g=G;say(g.caller!=null?'botLast':'thinking',b);render();
   await wait(900);
   if(g.caller==null&&botCalls(b))return callIt(b);
-  g.held=drawCard();if(!g.held)return;g.heldBy=b;know(g.held,b);say(`${who(b)} draws a card.`);render();
+  g.held=drawCard();if(!g.held)return;g.heldBy=b;know(g.held,b);say('draws',b);render();
   await wait(1100);
   const c=g.held,v=val(c),pw=power(c),mine=slots(b);
   const twin=(r,not)=>mine.find(x=>x!==not&&x.c.know.has(b)&&x.c.r===r&&val(x.c)>0);
   let best=null,gain=-99;
   mine.forEach(x=>{const kn=x.c.know.has(b),t=kn&&twin(x.c.r,x);const s=est(b,x.c)-v+(kn?0:.6)+(t?val(t.c)*.7:0);if(s>gain){gain=s;best=x}});
   const t=twin(c.r),worth=(t?val(t.c)*.8:0)+(pw==='peek'?(mine.some(x=>!x.c.know.has(b))?1.6:0):pw==='spy'?.4:pw==='blind'?(blindPlan(b)?2:0):pw==='king'?3:0);
-  if(best&&gain>worth){const old=swapIn(b,best.i);say(`${who(b)} swaps, and puts down the ${nameOf(old)}.`);render();return race()}
-  g.held=null;toDiscard(c);say(`${who(b)} discards the ${nameOf(c)}.`);render();
+  if(best&&gain>worth){const old=swapIn(b,best.i);say('swaps',b,old);render();return race()}
+  g.held=null;toDiscard(c);say('discards',b,c);render();
   if(pw){await wait(1000);if(botPower(b,pw))await wait(1300)}
   await race();
 }
 function botPower(b,k){
-  const L=t=>{say(t);return true};
-  if(k==='peek'){const x=pickOne(slots(b).filter(x=>!x.c.know.has(b)));if(!x)return false;know(x.c,b);ring('look',x.c);return L(`${who(b)} looks at one of their own cards.`)}
-  if(k==='spy'){const x=pickOne(theirs(b).filter(x=>!x.c.know.has(b)));if(!x)return false;know(x.c,b);ring('look',x.c);return L(`${who(b)} looks at one of ${whose(x.p)} cards.`)}
-  if(k==='blind'){const o=blindPlan(b);if(!o)return L(`${who(b)} does not switch.`);trade(b,o.m.i,o.t.p,o.t.i);return L(`${who(b)} switches a card with ${o.t.p?who(o.t.p):'you'}, unseen.`)}
+  const L=(...m)=>{say(...m);return true};
+  if(k==='peek'){const x=pickOne(slots(b).filter(x=>!x.c.know.has(b)));if(!x)return false;know(x.c,b);ring('look',x.c);return L('ownLook',b)}
+  if(k==='spy'){const x=pickOne(theirs(b).filter(x=>!x.c.know.has(b)));if(!x)return false;know(x.c,b);ring('look',x.c);return L('spyLook',b,x.p)}
+  if(k==='blind'){const o=blindPlan(b);if(!o)return L('noSwitch',b);trade(b,o.m.i,o.t.p,o.t.i);return L('blindDone',b,o.t.p)}
   const m=pickOne(slots(b).filter(x=>!x.c.know.has(b)))||worst(b),t=pickOne(theirs(b).filter(x=>!x.c.know.has(b)))||pickOne(theirs(b));
   if(!m||!t)return false;
   know(m.c,b);know(t.c,b);
-  if(val(t.c)<val(m.c)){trade(b,m.i,t.p,t.i);return L(`${who(b)} looks at two cards and switches with ${t.p?who(t.p):'you'}.`)}
-  ring('look',m.c,t.c);return L(`${who(b)} looks at two cards and leaves them.`);
+  if(val(t.c)<val(m.c)){trade(b,m.i,t.p,t.i);return L('kingDone',b,t.p)}
+  ring('look',m.c,t.c);return L('kingLeave',b);
 }
 
 /* ---------- round ---------- */
@@ -423,11 +552,11 @@ async function play(){
   els.forEach(e=>e.remove());els.clear();
   const g=G={players:Array.from({length:n},(_,i)=>({name:i?BOTS[i-1].n:'You',cards:[]})),deck:shuffle(cards.map(c=>({...c,id:id++,know:new Set()}))),discard:[],held:null,heldBy:null,turn:-1,caller:null,show:new Set(),mark:new Map(),asks:[],used:true,hold:false,over:false,round:0};
   $('start').hidden=true;$('table').hidden=false;$('newBtn').hidden=false;
-  buildSeats();acts();
+  buildSeats();acts();sky();
   g.players.forEach(p=>{for(let i=0;i<4;i++)p.cards.push(g.deck.pop())});
   g.players.forEach((p,i)=>{if(i)[0,2].forEach(j=>know(p.cards[j],i))});
   const near=[1,3].map(j=>g.players[0].cards[j]);near.forEach(c=>{know(c,0);g.show.add(c.id)});
-  await ask({msg:'These are your two nearest cards. Remember them: this is your only free look.',btns:[['I’ll remember','ok',1]]});
+  await ask({msg:['near'],btns:[['remember','ok',1]]});
   g.show.clear();
   dealer=(dealer+1)%n;let p=(dealer+n-1)%n;
   for(let k=0;;k++){
@@ -444,27 +573,76 @@ function finish(){
   const key=g.players.map((p,i)=>{const cs=slots(i).map(x=>val(x.c));p.total=cs.reduce((a,b)=>a+b,0);return[p.total,g.caller===i?1:0,Math.max(-2,...cs)]});
   const cmp=(a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
   const best=[...key].sort(cmp)[0],win=all().filter(i=>!cmp(key[i],best));
-  tally.played++;if(win.includes(0))tally.won++;store.set('tally',tally);showTally();
-  const t=best[0]<0?'−'+-best[0]:best[0],tied=key.filter(k=>k[0]===best[0]).length>win.length;
-  say(`${win.length>1?win.map(who).join(' and ')+' share the win':win[0]?who(win[0])+' wins':'You win'} with ${t}${tied?', on the tie-break':''}.`);
-  $('acts').innerHTML='<button class="b go" id="again">Deal again</button><button class="b" id="change">Change setup</button>';
+  tally.played++;g.won=win.includes(0);if(g.won)tally.won++;store.set('tally',tally);showTally();
+  const tied=key.filter(k=>k[0]===best[0]).length>win.length;
+  say('result',win,best[0],tied);
+  $('acts').innerHTML=`<button class="b go" id="again" data-t="again">${t('again')}</button><button class="b" id="change" data-t="change">${t('change')}</button>`;
   $('again').onclick=play;$('change').onclick=home;
-  render();
+  render();sky();
 }
-function home(){G=null;$('table').hidden=true;$('newBtn').hidden=true;$('start').hidden=false}
-const showTally=()=>$('tally').textContent=tally.played?`${tally.won} won of ${tally.played}`:'';
+function home(){G=null;$('table').hidden=true;$('newBtn').hidden=true;$('start').hidden=false;sky()}
+const showTally=()=>$('tally').textContent=tally.played?t('tally',tally.won,tally.played):'';
+
+/* ---------- look ---------- */
+let skin=store.get('skin','cloth')==='arcade'?'arcade':'cloth';
+/* arcade background: a slow paint swirl, drawn small and scaled up so the pixels show */
+const sky=(()=>{
+  const cv=$('sky'),gl=cv.getContext('webgl',{antialias:false});if(!gl)return()=>{};
+  const sh=(k,src)=>{const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec2 z;uniform float t;uniform vec3 a,b,c;
+void main(){vec2 u=(gl_FragCoord.xy-.5*z)/min(z.x,z.y);float r=length(u),g=atan(u.y,u.x)+2.6*exp(-1.5*r)+t*.03;
+vec2 p=r*vec2(cos(g),sin(g))*5.;
+for(int i=1;i<6;i++){float f=float(i);p+=vec2(sin(p.y*1.25+t*.21+f),cos(p.x*1.1-t*.17+f*1.7))*.95/(1.+.2*f);}
+float v=.5+.5*sin(p.x+p.y*.8),w=.5+.5*cos(p.x*.7-p.y);
+vec3 k=mix(a,b,smoothstep(.42,.5,v));k=mix(k,c,smoothstep(.7,.76,w)*.85);gl_FragColor=vec4(k*(1.-.22*r),1.);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return()=>{};
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n),uz=U('z'),ut=U('t'),uc=['a','b','c'].map(U);
+  const MOOD={home:[.66,.17,.17,.08,.33,.55,.09,.14,.18],play:[.13,.37,.31,.09,.27,.25,.17,.46,.37],last:[.42,.14,.38,.22,.10,.30,.62,.20,.27],won:[.72,.43,.10,.50,.25,.07,.13,.35,.52]};
+  let now=[...MOOD.home],raf=0,seen=0;
+  const draw=ms=>{
+    raf=0;if(skin!=='arcade')return;
+    const still=calm.matches;
+    if(still||ms-seen>33){
+      seen=ms;const w=Math.ceil(innerWidth/4),h=Math.ceil(innerHeight/4);
+      if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+      const m=MOOD[!G?'home':G.over?(G.won?'won':'last'):G.caller!=null?'last':'play'];
+      now=now.map((x,i)=>still?m[i]:x+(m[i]-x)*.05);
+      gl.uniform2f(uz,w,h);gl.uniform1f(ut,still?20:ms/1000);uc.forEach((l,i)=>gl.uniform3fv(l,now.slice(i*3,i*3+3)));gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    if(!still)raf=requestAnimationFrame(draw);
+  };
+  const start=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  addEventListener('resize',start);calm.addEventListener('change',start);
+  return start;
+})();
+function setSkin(){document.documentElement.dataset.skin=skin;sky()}
 
 /* ---------- setup ---------- */
-const opts=(f,name,list,cur)=>$(f).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<label><input type="radio" name="${name}" id="${name}${v}" value="${v}" ${v===cur?'checked':''}><span>${t}</span></label>`).join(''));
+const opts=(f,name,list,cur)=>$(f).insertAdjacentHTML('beforeend',list.map(([v,l,k])=>`<label><input type="radio" name="${name}" id="${name}${v}" value="${v}" ${v===cur?'checked':''}><span ${k?`data-t="${k}"`:''}>${l}</span></label>`).join(''));
 opts('fOpp','opp',[1,2,3,4,5].map(n=>[n,n]),cfg.opp);
-opts('fLvl','lvl',[[0,'Easy'],[1,'Medium'],[2,'Hard']],cfg.lvl);
-$('help').checked=cfg.help;
-$('setup').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);cfg={opp:+d.get('opp'),lvl:+d.get('lvl'),help:$('help').checked};store.set('cfg',cfg);play()};
+opts('fLvl','lvl',[0,1,2].map(n=>[n,t('lvl'+n),'lvl'+n]),cfg.lvl);
+opts('fSkin','skin',['cloth','arcade'].map(k=>[k,'','skin_'+k]),skin);
+$('fSkin').onchange=e=>{skin=e.target.value;store.set('skin',skin);setSkin()};
+$('setup').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);cfg={opp:+d.get('opp'),lvl:+d.get('lvl')};store.set('cfg',cfg);play()};
 $('newBtn').onclick=home;
 $('rulesBtn').onclick=()=>$('rules').showModal();
 $('closeRules').onclick=()=>$('rules').close();
 $('rules').onclick=e=>{if(e.target===$('rules'))$('rules').close()};
-showTally();
+function setLang(){
+  document.documentElement.lang=$('lang').value=lang;document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  document.querySelectorAll('#rules>[lang]').forEach(e=>e.hidden=e.lang!==lang);
+  drawFan();showTally();
+  if(!G)return;
+  G.players.flatMap(p=>p.cards).concat(G.discard,G.held).forEach(c=>{if(c&&els.has(c.id))els.get(c.id).innerHTML=cardHTML(c)});
+  if(G.msg)say(...G.msg);render();
+}
+$('lang').onchange=e=>{lang=e.target.value;store.set('lang',lang);setLang()};
+setSkin();setLang();
 }
 </script>
 </body>
