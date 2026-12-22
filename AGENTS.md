@@ -25,8 +25,8 @@ state, render, moves, human turn, computer players, round, background and card e
 
 ## Themes and decks
 
-`THEMES` lists every theme, and the header menu is built from it. A theme has a name in both languages, a `deck` and a
-`table` (the look around the cards).
+`THEMES` lists every theme, and the theme list in the settings dialog is built from it. A theme has a name in both
+languages, a `deck` and a `table` (the look around the cards).
 
 To add a deck:
 
@@ -47,8 +47,9 @@ changed the colours, and added the word "Joker". Its corner letters are J, Q and
 - Computer players may only use what they have seen. Decide with `est()` or check `know` first; never read an unseen
   card's rank or value.
 - When a card is seen, record it with `know()`. Showing it to the human also needs `G.show`.
-- In async code, use `wait()` for pauses. It pauses while the rules are open, and never resolves once the round is
-  replaced, so an old round can't act on a new one. In a `setTimeout`, compare `G` with the saved round before rendering.
+- In async code, use `wait()` for pauses. It pauses while the rules or settings are open, and never resolves once
+  the round is replaced, so an old round can't act on a new one. In a `setTimeout`, compare `G` with the saved round
+  before rendering.
 - Add every visible text and `aria-label` in both English and Dutch, in `TEXT` or the two rules blocks. Read it with
   `t(key)`. Pass message keys and values to `say()`, not finished text, so a language change can rewrite the message.
 - The game follows [cambiocardgame.com](https://cambiocardgame.com/). When game behavior changes, update both

@@ -67,7 +67,13 @@ form .b{min-height:54px}
 dialog{border:0;border-radius:16px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--panel);color:var(--pink)}
 dialog::backdrop{background:#1b0503b0}
 #rules>[lang]{padding:22px clamp(16px,4vw,32px) 28px}
-#rules h2{margin-bottom:12px}
+dialog h2{margin-bottom:12px}
+#settings{width:min(400px,calc(100vw - 24px))}
+#settings>div{padding:22px clamp(16px,4vw,32px) 28px;display:grid;gap:14px}
+#settings .x{position:absolute;right:0}
+#settings label{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#settings select{width:min(200px,66%)}
+#setBtn{display:grid;place-items:center;padding:0;width:44px}
 #rules h3{margin:20px 0 6px}
 #rules p,#rules ul{margin:0 0 8px;max-width:66ch}#rules ul{padding-left:20px}
 #rules a{color:inherit}
@@ -75,8 +81,7 @@ dialog::backdrop{background:#1b0503b0}
 .vals div{background:var(--blue);color:#fff;border-radius:10px;padding:8px 10px;line-height:1.25}
 .vals b{display:block;font:400 26px/1.1 var(--disp)}
 .x{position:sticky;top:0;float:right;margin:12px}
-@media(max-width:480px){header{padding:6px 10px}header{gap:4px}header h1{font-size:19px}header .b.quiet{padding:0 8px}header select.b.quiet{padding:0 2px}#tally{display:none}
-#theme{width:44px;min-width:0;appearance:none;color:#0000!important;text-shadow:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='3' y='5' width='10' height='15' rx='1.500' transform='rotate(-10 8 12)'/%3E%3Cpath d='M14 4.500l6 1.500-3 14-4-.800'/%3E%3C/svg%3E") center/24px no-repeat var(--quiet)!important}#theme option{color:CanvasText}}
+@media(max-width:480px){header{padding:6px 10px}header{gap:4px}header h1{font-size:19px}header .b.quiet{padding:0 8px}#tally{display:none}}
 
 /* Each table look is one block. A theme picks its look with `table` in THEMES. */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;display:none}
@@ -121,7 +126,7 @@ form .b{font-size:28px}
 .f{box-shadow:0 4px 0 #0006}
 .c.bad .f{box-shadow:0 0 0 4px #ff4a40}
 .c.can .f{box-shadow:0 0 0 3px var(--sun),0 6px 0 2px #0006}
-#rules h2{font-size:46px}#rules h3{font-size:27px;font-weight:400;color:var(--sun)}
+dialog h2{font-size:46px}#rules h3{font-size:27px;font-weight:400;color:var(--sun)}
 .vals div{font-size:19px}.vals b{font-size:36px}
 b{font-weight:400}#rules li b{color:var(--sun)}
 @media(prefers-reduced-motion:no-preference){
@@ -164,7 +169,7 @@ form .b{font-size:18px}
 .f{box-shadow:0 1px 3px #0007}
 .c.can .f{box-shadow:0 0 0 3px var(--sun),0 3px 8px #0007}
 .c.bad .f{box-shadow:0 0 0 4px #e8505a}
-#rules h2{font-size:34px}#rules h3{font-size:18px}
+dialog h2{font-size:34px}#rules h3{font-size:18px}
 .vals div{font-size:14px}
 @media(max-width:480px){header h1{font-size:22px}header .b{font-size:15px}#say{font-size:16px}}
 }
@@ -175,7 +180,7 @@ form .b{font-size:18px}
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="app">
-<header><h1>Cambio</h1><span id="tally"></span><select class="b quiet" id="lang" data-ta="language"><option value="en">EN</option><option value="nl">NL</option></select><select class="b quiet" id="theme" data-ta="theme"></select><button class="b quiet" id="rulesBtn" data-t="rules">Rules</button><button class="b quiet" id="newBtn" data-t="newGame" hidden>New game</button></header>
+<header><h1>Cambio</h1><span id="tally"></span><button class="b quiet" id="rulesBtn" data-t="rules">Rules</button><button class="b quiet" id="newBtn" data-t="newGame" hidden>New game</button><button class="b quiet" id="setBtn" data-ta="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></header>
 
 <main id="start">
   <div>
@@ -201,6 +206,12 @@ form .b{font-size:18px}
   <div id="me"></div>
 </main>
 </div>
+
+<dialog id="settings" data-ta="settings"><button class="b go x" id="closeSet" data-t="close">Close</button><div>
+<h2 data-t="settings">Settings</h2>
+<label><span data-t="language">Language</span><select class="b quiet" id="lang"><option value="en" lang="en">English</option><option value="nl" lang="nl">Nederlands</option></select></label>
+<label><span data-t="theme">Theme</span><select class="b quiet" id="theme"></select></label>
+</div></dialog>
 
 <dialog id="rules" data-ta="rules"><button class="b go x" id="closeRules" data-t="close">Close</button><div lang="en">
 <h2>How to play</h2>
@@ -265,7 +276,7 @@ const bot=p=>BOTS[p-1].n;
 const nameOf=c=>!c.r?'joker':lang==='nl'?SN.nl[c.s]+(c.r>1&&c.r<11?' ':'')+RN.nl[c.r]:`${RN.en[c.r]} of ${SN.en[c.s]}`;
 const TEXT={
 en:{
- title:'Cambio card game',language:'Language',theme:'Theme',rules:'Rules',newGame:'New game',close:'Close',
+ title:'Cambio card game',settings:'Settings',language:'Language',theme:'Theme',rules:'Rules',newGame:'New game',close:'Close',
  headline:'Fewest points wins',intro:'Four cards, face down. You get one look at two of them. Swap, spy and remember your way to the lowest total, then call Cambio.',
  opponents:'Opponents',level:'Difficulty',lvl0:'Easy',lvl1:'Medium',lvl2:'Hard',deal:'Deal the cards',
  drawn:'Drawn',discard:'Discard',timer:'Time left to stick a match',deck:n=>`Deck, ${n}`,deckBtn:'Draw from the deck',you:'You',
@@ -295,7 +306,7 @@ en:{
  result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'You').join(' and ')+' share the win':w[0]?bot(w[0])+' wins':'You win'} with ${num(t)}${tie?', on the tie-break':''}.`,
  again:'Deal again',change:'Change setup'},
 nl:{
- title:'Cambio kaartspel',language:'Taal',theme:'Thema',rules:'Regels',newGame:'Nieuw spel',close:'Sluiten',
+ title:'Cambio kaartspel',settings:'Instellingen',language:'Taal',theme:'Thema',rules:'Regels',newGame:'Nieuw spel',close:'Sluiten',
  headline:'De minste punten wint',intro:'Vier kaarten, gesloten op tafel. Je mag er twee één keer bekijken. Ruil, spiek en onthoud tot je het laagste totaal hebt en roep dan Cambio.',
  opponents:'Tegenstanders',level:'Niveau',lvl0:'Makkelijk',lvl1:'Gemiddeld',lvl2:'Moeilijk',deal:'Deel de kaarten',
  drawn:'Gepakt',discard:'Aflegstapel',timer:'Resterende tijd om een gelijke kaart mee te gooien',deck:n=>`Stapel, ${n}`,deckBtn:'Pak een kaart van de stapel',you:'Jij',
@@ -323,7 +334,7 @@ nl:{
  noSwitch:b=>`${bot(b)} wisselt niet.`,blindDone:(b,p)=>`${bot(b)} wisselt blind een kaart met ${p?bot(p):'jou'}.`,
  kingDone:(b,p)=>`${bot(b)} bekijkt twee kaarten en wisselt met ${p?bot(p):'jou'}.`,kingLeave:b=>`${bot(b)} bekijkt twee kaarten en laat ze liggen.`,
  result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'Jij').join(' en ')+' winnen samen':w[0]?bot(w[0])+' wint':'Jij wint'} met ${num(t)}${tie?', na gelijke stand':''}.`,
- again:'Deel opnieuw',change:'Wijzig instellingen'}};
+ again:'Deel opnieuw',change:'Wijzig spelopties'}};
 /* a saved choice wins, then the first browser language we have, then English */
 let lang=store.get('lang',null);
 if(!TEXT[lang])lang=(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>TEXT[l])||'en';
@@ -411,7 +422,7 @@ const drawFan=()=>$('fan').innerHTML=[{r:13,s:1},{r:0,s:1},{r:12,s:0},{r:7,s:3}]
 let G=null, cfg=store.get('cfg',{opp:3,lvl:1}), tally=store.get('tally',{played:0,won:0}), dealer=rnd(6);
 const LV=[{forget:.16,react:[1900,3600],others:false},{forget:.05,react:[1300,3000],others:true},{forget:0,react:[800,2000],others:true}];
 const WINDOW=2800;
-const wait=ms=>{const g=G;return new Promise(ok=>{const go=()=>{if(G!==g)return;if(g.hold||$('rules').open)setTimeout(go,150);else ok()};setTimeout(go,ms)})};
+const wait=ms=>{const g=G;return new Promise(ok=>{const go=()=>{if(G!==g)return;if(g.hold||document.querySelector('dialog[open]'))setTimeout(go,150);else ok()};setTimeout(go,ms)})};
 /* messages are kept as key and values, so a language change can rewrite them */
 const say=(...m)=>{G.msg=m;$('say').textContent=t(...m)};
 const top=()=>G.discard[G.discard.length-1];
@@ -730,9 +741,11 @@ opts('fOpp','opp',[1,2,3,4,5].map(n=>[n,n]),cfg.opp);
 opts('fLvl','lvl',[0,1,2].map(n=>[n,t('lvl'+n),'lvl'+n]),cfg.lvl);
 $('setup').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);cfg={opp:+d.get('opp'),lvl:+d.get('lvl')};store.set('cfg',cfg);play()};
 $('newBtn').onclick=home;
-$('rulesBtn').onclick=()=>$('rules').showModal();
-$('closeRules').onclick=()=>$('rules').close();
-$('rules').onclick=e=>{if(e.target===$('rules'))$('rules').close()};
+for(const [d,open,close] of [['rules','rulesBtn','closeRules'],['settings','setBtn','closeSet']]){
+  $(open).onclick=()=>$(d).showModal();
+  $(close).onclick=()=>$(d).close();
+  $(d).onclick=e=>{if(e.target===$(d))$(d).close()};
+}
 function setLang(){
   document.documentElement.lang=$('lang').value=lang;document.title=t('title');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
