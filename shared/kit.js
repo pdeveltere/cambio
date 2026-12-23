@@ -54,6 +54,9 @@ const fileDeck=(dir,ext='svg')=>{
 const THEMES={
   balatro:{name:{en:'Balatro',nl:'Balatro'},table:'arcade',deck:fileDeck('balatro','png')},
   classic:{name:{en:'Classic cards',nl:'Klassieke kaarten'},table:'felt',deck:fileDeck('classic')},
+  cloisters:{name:{en:'Cloisters, about 1475',nl:'Cloisters, rond 1475'},table:'felt',deck:fileDeck('cloisters','webp')},
+  atlas:{name:{en:'Atlas, Russia',nl:'Atlas, Rusland'},table:'felt',deck:fileDeck('atlas','webp')},
+  astronomia:{name:{en:'Astronomia, 1829',nl:'Astronomia, 1829'},table:'felt',deck:fileDeck('astronomia','webp')},
 };
 let theme=store.get('theme','balatro');if(!Object.hasOwn(THEMES,theme))theme='balatro';
 /* the deck on show on the deck page, or null */

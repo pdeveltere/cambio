@@ -64,7 +64,8 @@ Player 0 is the human. The others are computer players, named in `BOTS`.
 `THEMES` lists every theme, and the theme list in the settings dialog is built from it. A theme has a name in both
 languages, a `deck` and a `table` (the look around the cards).
 
-Both themes, `balatro` (default) and `classic`, are picture decks from `decks/`.
+Every theme is a picture deck from `decks/`: `balatro` (default), `classic`, `cloisters`, `atlas` and `astronomia`. Use real,
+published decks that are in the public domain or CC0. Don't design cards ourselves.
 
 The deck page (`#decks`) shows all cards of one deck and its history. The address picks the deck, for example
 `index.html#deck=classic`, and `viewed` holds it while the page is open. The page borrows that deck's table look without
@@ -89,6 +90,12 @@ the red deck back. `decks/classic` is Adrian Kennard's deck from that site, in t
 corner letters bigger and changed the colours. Its corner letters are J, Q and K in Dutch too. Its two jokers are the
 jester from Dmitry Fomin's [Atlas deck](https://commons.wikimedia.org/wiki/File:Atlas_deck_joker_red.svg) (CC0), recoloured
 to match, with our own "Joker" letters.
+
+`decks/cloisters` and `decks/astronomia` are Mardeg's [Cloisters Deck](https://opengameart.org/content/cloisters-deck), on a
+plain parchment background, and [Astronomia Deck](https://opengameart.org/content/astronomia-deck) (both CC0).
+`decks/atlas` is Dmitry Fomin's Atlasnye deck in the
+[version with English letters](https://commons.wikimedia.org/wiki/File:Atlasnye_playing_cards_deck_2_modified-eng.svg) by
+Dbojan77 (CC0), with white added at the sides to get the 5:7 shape.
 
 ## Rules to keep
 

@@ -11,7 +11,18 @@ en:{
   ['Around 1480','Card makers in Rouen, France, start to export cards to England. The English pattern grows out of theirs.'],
   ['1850s','The joker probably starts in the United States, as an extra trump for the game of euchre.'],
   ['19th century','Goodall & Son rework the old Rouen figures. Cards also get corner letters, rounded corners and pictures that read both ways up.'],
-  ['2018','Adrian Kennard publishes his deck in the public domain (CC0).']]}},
+  ['2018','Adrian Kennard publishes his deck in the public domain (CC0).']]},
+ cloisters:{about:'A hand-painted deck from the Burgundian Netherlands, now in The Met Cloisters in New York. It is the only known complete deck of illuminated ordinary playing cards from the 15th century. The suits come from the hunt: hound tethers are spades, horns are hearts, game nooses are clubs and dog collars are diamonds. The corner letters, crown jokers and back are modern additions by Mardeg (CC0).',past:[
+  ['Around 1475-1480','The deck is painted. The cards look hardly used, if at all.'],
+  ['1983','The deck enters the Cloisters Collection of the Metropolitan Museum of Art.']]},
+ atlas:{about:'The best-known Russian deck, called Atlasnye, or satin. The court cards are by the painter Adolf Charlemagne. These pictures are Dmitry Fomin’s redrawing of the original cards.',past:[
+  ['19th century','Charlemagne draws the court cards for the Imperial Playing Card Factory in Saint Petersburg. The design is usually dated to 1862.'],
+  ['20th century','The deck stays in print after the revolution and becomes the everyday deck of the Soviet Union.'],
+  ['2014','Dmitry Fomin publishes his redrawing in the public domain (CC0).'],
+  ['2026','Dbojan77 publishes a version with English corner letters (CC0), the one shown here.']]},
+ astronomia:{about:'A deck from London about the night sky. Each suit is a season, and the cards show planets, comets, the sun, the moon and constellations. Neptune is missing, because nobody had found it yet. The suit marks, corner letters, crown jokers and back are modern additions by Mardeg (CC0).',past:[
+  ['1829','The deck is printed in London, with illustrations by Henry Corbould.'],
+  ['1831','Francis Graham Moon publishes it again.']]}},
 nl:{
  balatro:{about:'De kaarten uit de videogame Balatro, met de achterkant van het Red Deck. De plaatjes komen van de Balatro Wiki.',past:[
   ['2021','Een anonieme ontwikkelaar, bekend als LocalThunk, begint solo aan het spel. De naam is een Latijns woord voor nar of potsenmaker.'],
@@ -21,7 +32,18 @@ nl:{
   ['Rond 1480','Kaartenmakers in het Franse Rouen beginnen kaarten uit te voeren naar Engeland. Daaruit groeit het Engelse patroon.'],
   ['Jaren 1850','De joker ontstaat waarschijnlijk in de Verenigde Staten, als extra troef voor het spel euchre.'],
   ['19e eeuw','Goodall & Son bewerken de oude figuren uit Rouen. Kaarten krijgen ook letters in de hoeken, ronde hoeken en plaatjes zonder onder- of bovenkant.'],
-  ['2018','Adrian Kennard geeft zijn kaarten vrij in het publieke domein (CC0).']]}}};
+  ['2018','Adrian Kennard geeft zijn kaarten vrij in het publieke domein (CC0).']]},
+ cloisters:{about:'Een met de hand geschilderd kaartspel uit de Bourgondische Nederlanden, nu in The Met Cloisters in New York. Het is het enige bekende volledige spel van verluchte gewone speelkaarten uit de 15e eeuw. De kleuren komen uit de jacht: hondenkoppels zijn schoppen, hoorns zijn harten, wildstrikken zijn klaveren en halsbanden zijn ruiten. De hoekletters, kroonjokers en achterkant zijn moderne toevoegingen van Mardeg (CC0).',past:[
+  ['Rond 1475-1480','De kaarten worden geschilderd. Ze zien er nauwelijks of niet gebruikt uit.'],
+  ['1983','Het spel komt in de Cloisters-collectie van het Metropolitan Museum of Art.']]},
+ atlas:{about:'Het bekendste Russische kaartspel, Atlasnye genoemd, wat satijn betekent. De plaatjes zijn van de schilder Adolf Charlemagne. Dit is de hertekening van de originele kaarten door Dmitry Fomin.',past:[
+  ['19e eeuw','Charlemagne tekent de plaatjes voor de keizerlijke speelkaartenfabriek in Sint-Petersburg. Het ontwerp wordt meestal gedateerd op 1862.'],
+  ['20e eeuw','Het spel blijft na de revolutie in druk en wordt het gewone kaartspel van de Sovjet-Unie.'],
+  ['2014','Dmitry Fomin geeft zijn hertekening vrij in het publieke domein (CC0).'],
+  ['2026','Dbojan77 publiceert een versie met Engelse hoekletters (CC0). Die zie je hier.']]},
+ astronomia:{about:'Een kaartspel uit Londen over de sterrenhemel. Elke kleur is een seizoen, en de kaarten tonen planeten, kometen, de zon, de maan en sterrenbeelden. Neptunus ontbreekt, want die was nog niet ontdekt. De kleurtekens, hoekletters, kroonjokers en achterkant zijn moderne toevoegingen van Mardeg (CC0).',past:[
+  ['1829','Het spel wordt gedrukt in Londen, met tekeningen van Henry Corbould.'],
+  ['1831','Francis Graham Moon geeft het opnieuw uit.']]}}};
 addText({
 en:{viewDecks:'View the card decks',viewDeck:'View this deck',pickDeck:'Choose a deck',prevCard:'Previous',nextCard:'Next',extras:'Jokers and back',
  jokerOf:c=>c.s?'red joker':'black joker',back:'back of the cards',
