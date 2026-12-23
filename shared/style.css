@@ -155,7 +155,7 @@ b{font-weight:400}#rules li b{color:var(--sun)}
 @media(max-width:480px){header h1{font-size:27px}header .b{font-size:20px}#say{font-size:21px;padding-inline:10px}.who{font-size:19px}}
 }
 
-/* felt table: used by the decks that look like real cards. Every table except arcade starts from it, and the blocks
+/* felt table: no theme uses it as it is. Every table except arcade starts from it, and the blocks
    below change only what differs. */
 [data-table]:where(:not([data-table=arcade])){
 color-scheme:dark;--low:#a81e2a;--quiet:#22503c;--r:.05;--deep:#0d2f21;--sun:#f0c254;--panel:#fffdf7;--pink:#1d2420;--card:#fffdf7;--ink:#1d2420;--blue:#27408b;--disp:"Abril Fatface",Georgia,serif;
@@ -193,6 +193,12 @@ dialog h2{font-size:34px}#rules h3{font-size:18px}
 
 /* Tables that match one deck. The colours and patterns come from its cards. White text sits straight on the background,
    so keep it dark and the pattern faint. */
+
+/* black lacquer with the pointed ovals of the Grimaud card back, and the blue and ochre of its court cards */
+[data-table=lacquer]{
+--low:#b23a2a;--quiet:#34508f;--deep:#151315;--sun:#dfb552;--panel:#f1ebd9;--pink:#24201e;--card:#f1ebd9;--ink:#24201e;--blue:#2c4585;
+body{background:radial-gradient(90% 80% at 50% 42%,#0000 35%,#0d0b0ccc),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23e0d9c5' opacity='.15'%3E%3Cpath d='M60 0Q100 60 60 120Q20 60 60 0M0 60Q60 20 120 60Q60 100 0 60' stroke-width='1.6'/%3E%3Cpath d='M60 12Q91 60 60 108Q29 60 60 12M12 60Q60 29 108 60Q60 91 12 60' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='0 5'/%3E%3Cpath d='M60 48Q66 60 60 72Q54 60 60 48M48 60Q60 54 72 60Q60 66 48 60M0 -14Q8 0 0 14Q-8 0 0 -14M120 -14Q128 0 120 14Q112 0 120 -14M0 106Q8 120 0 134Q-8 120 0 106M120 106Q128 120 120 134Q112 120 120 106M-14 0Q0 -8 14 0Q0 8 -14 0M106 0Q120 -8 134 0Q120 8 106 0M-14 120Q0 112 14 120Q0 128 -14 120M106 120Q120 112 134 120Q120 128 106 120' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E"),#2b2728;background-attachment:fixed}
+}
 
 /* red wool with small flowers, like the tapestries of the Cloisters deck's time */
 [data-table=tapestry]{

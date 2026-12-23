@@ -87,7 +87,7 @@ To add a picture deck:
 4. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme. Only tell the
    history of the deck itself: never mention when it was added to this game or what we changed.
 
-Each deck has its own table look, with colours and a background pattern taken from its cards: `felt` for `grimaud`,
+Each deck has its own table look, with colours and a background pattern taken from its cards: `lacquer` for `grimaud`,
 `tapestry` for `cloisters`, `lattice` for `atlas`, `night` for `astronomia`, `engraving` for `solis`, `salon` for `muller`
 and `curtain` for `matarelli`. White text sits straight on the background, so keep it dark and the pattern faint, and make
 sure the card back stands out. Patterns are inline SVG in the style sheet.

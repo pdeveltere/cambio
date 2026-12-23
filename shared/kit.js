@@ -58,7 +58,7 @@ const fileDeck=(dir,ext='svg',{small=false}={})=>{
 /* To add a theme, add a line here. `table` is the look around the cards: a [data-table] block in the style sheet. */
 const THEMES={
   balatro:{name:{en:'Balatro',nl:'Balatro'},table:'arcade',deck:fileDeck('balatro','png')},
-  grimaud:{name:{en:'Grimaud, about 1900',nl:'Grimaud, rond 1900'},table:'felt',deck:fileDeck('grimaud','webp',{small:true})},
+  grimaud:{name:{en:'Grimaud, about 1900',nl:'Grimaud, rond 1900'},table:'lacquer',deck:fileDeck('grimaud','webp',{small:true})},
   cloisters:{name:{en:'Cloisters, about 1475',nl:'Cloisters, rond 1475'},table:'tapestry',deck:fileDeck('cloisters','webp',{small:true})},
   atlas:{name:{en:'Atlas, Russia',nl:'Atlas, Rusland'},table:'lattice',deck:fileDeck('atlas','webp',{small:true})},
   astronomia:{name:{en:'Astronomia, 1829',nl:'Astronomia, 1829'},table:'night',deck:fileDeck('astronomia','webp',{small:true})},
