@@ -78,10 +78,15 @@ To add a picture deck:
 1. Make a folder `decks/<name>/` with 55 pictures in a 5:7 shape. Names are rank then suit: `AS`, `2H`, `TD` (ten), `JC`,
    `QS`, `KH`, the jokers `1J` (red) and `2J` (black), and `1B` for the back. The ZIP files from
    [me.uk/cards](https://www.me.uk/cards/makeadeck.cgi) already use these names.
-2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'felt',deck:fileDeck('<folder>')}`. For pictures other than
+2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'<look>',deck:fileDeck('<folder>')}`. For pictures other than
    SVG, pass the extension: `fileDeck('<folder>','webp')`.
 3. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme. Only tell the
    history of the deck itself: never mention when it was added to this game or what we changed.
+
+Each deck has its own table look, with colours and a background pattern taken from its cards: `felt` for `classic`,
+`tapestry` for `cloisters`, `lattice` for `atlas`, `night` for `astronomia`, `engraving` for `solis`, `salon` for `muller`
+and `curtain` for `matarelli`. White text sits straight on the background, so keep it dark and the pattern faint, and make
+sure the card back stands out. Patterns are inline SVG in the style sheet.
 
 To add a table look, add a `[data-table=<name>]` block at the end of the style sheet. Every look except `arcade` starts from
 the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.

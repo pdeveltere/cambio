@@ -54,12 +54,12 @@ const fileDeck=(dir,ext='svg')=>{
 const THEMES={
   balatro:{name:{en:'Balatro',nl:'Balatro'},table:'arcade',deck:fileDeck('balatro','png')},
   classic:{name:{en:'Classic cards',nl:'Klassieke kaarten'},table:'felt',deck:fileDeck('classic')},
-  cloisters:{name:{en:'Cloisters, about 1475',nl:'Cloisters, rond 1475'},table:'felt',deck:fileDeck('cloisters','webp')},
-  atlas:{name:{en:'Atlas, Russia',nl:'Atlas, Rusland'},table:'felt',deck:fileDeck('atlas','webp')},
-  astronomia:{name:{en:'Astronomia, 1829',nl:'Astronomia, 1829'},table:'felt',deck:fileDeck('astronomia','webp')},
-  solis:{name:{en:'Virgil Solis, about 1545',nl:'Virgil Solis, rond 1545'},table:'felt',deck:fileDeck('solis','webp')},
-  muller:{name:{en:'Müller, Vienna 1809',nl:'Müller, Wenen 1809'},table:'felt',deck:fileDeck('muller','webp')},
-  matarelli:{name:{en:'Matarelli, about 1860',nl:'Matarelli, rond 1860'},table:'felt',deck:fileDeck('matarelli','webp')},
+  cloisters:{name:{en:'Cloisters, about 1475',nl:'Cloisters, rond 1475'},table:'tapestry',deck:fileDeck('cloisters','webp')},
+  atlas:{name:{en:'Atlas, Russia',nl:'Atlas, Rusland'},table:'lattice',deck:fileDeck('atlas','webp')},
+  astronomia:{name:{en:'Astronomia, 1829',nl:'Astronomia, 1829'},table:'night',deck:fileDeck('astronomia','webp')},
+  solis:{name:{en:'Virgil Solis, about 1545',nl:'Virgil Solis, rond 1545'},table:'engraving',deck:fileDeck('solis','webp')},
+  muller:{name:{en:'Müller, Vienna 1809',nl:'Müller, Wenen 1809'},table:'salon',deck:fileDeck('muller','webp')},
+  matarelli:{name:{en:'Matarelli, about 1860',nl:'Matarelli, rond 1860'},table:'curtain',deck:fileDeck('matarelli','webp')},
 };
 let theme=store.get('theme','balatro');if(!Object.hasOwn(THEMES,theme))theme='balatro';
 /* the deck on show on the deck page, or null */
