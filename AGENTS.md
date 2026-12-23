@@ -12,7 +12,8 @@ repo is still called `cambio`, after the first game.
 
 `.github/workflows/publish.yml` puts `index.html`, `games/`, `shared/` and `decks/` on https://pdeveltere.github.io/cambio/
 after each push to `main` that changes them. If a page needs another file or folder, add it to the workflow, both in
-`paths` and in the copy step. To publish by hand: `gh workflow run publish.yml`.
+`paths` and in the copy step. Never publish by hand, also not with
+`gh workflow run`: only CI publishes, when a commit lands on `main`.
 
 ## Layout
 
