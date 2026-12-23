@@ -16,7 +16,8 @@ moves, human turn, computer players, round, background and card effects, setup.
 - `G` is the current round, or `null` on the start screen.
 - `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `lang` and
   `theme`.
-- There are two themes, `balatro` (default) and `classic`, and two languages, English and Dutch.
+- There are five themes, `balatro` (default), `classic`, `neon`, `sky` and `critters`, and two languages, English and
+  Dutch.
 - Player 0 is the human. The others are computer players, named in `BOTS`.
 - A card is `{r, s, id, know}`: `r` 0 is the joker and 1 to 13 are ace to king, odd suits are red, and `know` is the set
   of players who have seen it. `val()` gives its points and `power()` its power.
@@ -28,7 +29,10 @@ moves, human turn, computer players, round, background and card effects, setup.
 `THEMES` lists every theme, and the theme list in the settings dialog is built from it. A theme has a name in both
 languages, a `deck` and a `table` (the look around the cards).
 
-To add a deck:
+`balatro` and `classic` are picture decks from `decks/`. `neon`, `sky` and `critters` are our own designs, drawn as SVG in
+the script with `drawnDeck()`.
+
+To add a picture deck:
 
 1. Make a folder `decks/<name>/` with 55 pictures in a 5:7 shape. Names are rank then suit: `AS`, `2H`, `TD` (ten), `JC`,
    `QS`, `KH`, the jokers `1J` (red) and `2J` (black), and `1B` for the back. The ZIP files from
@@ -36,8 +40,8 @@ To add a deck:
 2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'felt',deck:fileDeck('<folder>')}`. For pictures other than
    SVG, pass the extension: `fileDeck('<folder>','webp')`.
 
-To add a table look, copy the `[data-table=felt]` block in the style sheet and give it a new name. Keep every variable
-it sets. `--r` is the corner radius as a share of the card width.
+To add a table look, copy the `[data-table=neon]` block in the style sheet and give it a new name. Every look except
+`arcade` starts from the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.
 
 `decks/balatro` is the card art from the game Balatro, taken from the [Balatro Wiki](https://balatrowiki.org/), with
 the red deck back. `decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the

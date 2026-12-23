@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Cambio card game</title>
-<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Two themes to switch between: a Balatro theme with the game's card art and a retro arcade look, or a classic deck of playing cards on green felt. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
+<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Five themes to switch between: a Balatro theme with the game's card art and a retro arcade look, a classic deck of playing cards on green felt, glowing neon cards, a sun and moon deck, and a deck of animals. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@500;700&family=Jersey+10&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Baloo+2:wght@700&family=Cinzel:wght@700&family=Figtree:wght@500;700&family=Jersey+10&family=Righteous&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -136,8 +136,9 @@ b{font-weight:400}#rules li b{color:var(--sun)}
 @media(max-width:480px){header h1{font-size:27px}header .b{font-size:20px}#say{font-size:21px;padding-inline:10px}.who{font-size:19px}}
 }
 
-/* felt table: used by the decks that look like real cards */
-[data-table=felt]{
+/* felt table: used by the decks that look like real cards. Every table except arcade starts from it, and the blocks
+   below change only what differs. */
+[data-table]:where(:not([data-table=arcade])){
 color-scheme:dark;--low:#a81e2a;--quiet:#22503c;--r:.05;--deep:#0d2f21;--sun:#f0c254;--panel:#fffdf7;--pink:#1d2420;--card:#fffdf7;--ink:#1d2420;--blue:#27408b;--disp:"Abril Fatface",Georgia,serif;
 body{background:radial-gradient(90% 80% at 50% 42%,#2a7a52,#175237 60%,#0e3a27) fixed;font:500 16px/1.4 Figtree,system-ui,sans-serif}
 button,select{font:700 16px/1.1 Figtree,system-ui,sans-serif}
@@ -169,6 +170,31 @@ form .b{font-size:18px}
 dialog h2{font-size:34px}#rules h3{font-size:18px}
 .vals div{font-size:14px}
 @media(max-width:480px){header h1{font-size:22px}header .b{font-size:15px}#say{font-size:16px}}
+}
+
+/* neon table */
+[data-table=neon]{
+--low:#c2185b;--quiet:#33205f;--r:.09;--deep:#140a2e;--sun:#ffd84d;--panel:#1d1140;--pink:#f3ecff;--card:#120a2a;--ink:#f3ecff;--blue:#4b3fd1;--disp:Righteous,"Trebuchet MS",sans-serif;
+body{background:repeating-linear-gradient(90deg,#8b5cff1c 0 1px,#0000 1px 64px) fixed,repeating-linear-gradient(#8b5cff1c 0 1px,#0000 1px 64px) fixed,radial-gradient(90% 80% at 50% 100%,#6b1a78,#2a1160 55%,#150a33) fixed}
+.b{background:#4b3fd1;color:#fff}
+.b.go{background:var(--sun);color:#1d1140}
+.b.quiet{background:var(--quiet);color:#fff}
+fieldset input:checked+span{background:#4b3fd1;color:#fff}
+.who i{color:#1d1140}
+}
+
+/* sky table: for the sun and moon deck */
+[data-table=sky]{
+--low:#a93a22;--quiet:#2b4470;--r:.06;--deep:#101f3d;--sun:#f0b94a;--panel:#f7eeda;--pink:#1b2c50;--card:#f7eeda;--ink:#1b2c50;--blue:#2b4a86;--disp:Cinzel,Georgia,serif;
+h1,h2{font-weight:700}
+body{background:radial-gradient(circle,#f7eeda59 1px,#0000 1.6px) 0 0/90px 90px fixed,radial-gradient(circle,#f7eeda40 1px,#0000 1.6px) 37px 53px/130px 130px fixed,linear-gradient(#14264b,#294574 60%,#52658c) fixed}
+}
+
+/* meadow table: for the critters deck */
+[data-table=meadow]{
+--low:#b8402f;--quiet:#23605f;--r:.12;--deep:#174b4c;--sun:#ffd166;--panel:#fffaf0;--pink:#23413f;--card:#fffaf0;--ink:#23413f;--blue:#2f6f9f;--disp:"Baloo 2","Trebuchet MS",sans-serif;
+h1,h2{font-weight:700}
+body{background:radial-gradient(circle,#ffffff14 5px,#0000 6px) 0 0/72px 72px fixed,radial-gradient(circle,#ffffff14 5px,#0000 6px) 36px 36px/72px 72px fixed,#2c7a72}
 }
 </style>
 </head>
@@ -344,10 +370,92 @@ const fileDeck=(dir,ext='svg')=>{
     /* fetch every picture up front, so no card turns over blank */
     load(){kept??=['1B','1J','2J',...[...'A23456789TJQK'].flatMap(r=>[...'SHCD'].map(s=>r+s))].map(n=>Object.assign(new Image,{src:src(n)}))}};
 };
+/* Drawn decks: SVG made here instead of picture files, on a card of 100 by 140. drawnDeck takes the style of one deck:
+   ink [black, red], paper(card) for the background, art(card) for the middle, and back. */
+const SUITS=['M0-10C4-5 10-2 10 3A5 5 0 0 1 1.5 5.5L3.5 10H-3.5L-1.5 5.5A5 5 0 0 1-10 3C-10-2-4-5 0-10Z','M0 9C-4 4-10 1-10-4A5 5 0 0 1 0-5A5 5 0 0 1 10-4C10 1 4 4 0 9Z','M0-10A4.6 4.6 0 0 1 4-3.2A4.6 4.6 0 1 1 1.5 4L3.5 10H-3.5L-1.5 4A4.6 4.6 0 1 1-4-3.2A4.6 4.6 0 0 1 0-10Z','M0-10L8 0L0 10L-8 0Z'];
+const STAR='M0-10L2.6-3.6L9.5-3.1L4.2 1.4L5.9 8.1L0 4.5L-5.9 8.1L-4.2 1.4L-9.5-3.1L-2.6-3.6Z';
+const at=(d,x,y,k=1,more='')=>`<path d="${d}" transform="translate(${x} ${y}) scale(${k})" ${more}/>`;
+const around=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f(i)}</g>`).join('');
+const rankName=c=>c.r?c.r===10?'10':'A23456789TJQK'[c.r-1]:'';
+/* the usual places for the suit marks, as [column, height] */
+const PIPS=(()=>{
+  const two=(...ys)=>ys.flatMap(y=>[[0,y],[2,y]]),mid=(...ys)=>ys.map(y=>[1,y]),four=two(28,56,84,112);
+  return {2:mid(28,112),3:mid(28,70,112),4:two(28,112),5:[...two(28,112),...mid(70)],6:two(28,70,112),7:[...two(28,70,112),...mid(49)],8:[...two(28,70,112),...mid(49,91)],9:[...four,...mid(70)],10:[...four,...mid(42,98)]};
+})();
+const pips=c=>c.r===1?at(SUITS[c.s],50,70,2.6):PIPS[c.r].map(([x,y])=>at(SUITS[c.s],34+x*16,y,y>70?-.8:.8)).join('');
+const drawnDeck=o=>{
+  const svg=x=>`<svg viewBox="0 0 100 140" aria-hidden="true">${x}</svg>`;
+  const corner=c=>c.r?`<text x="13" y="24" text-anchor="middle" font-size="22" font-weight="700" ${c.r===10?'textLength="19" lengthAdjust="spacingAndGlyphs"':''}>${rankName(c)}</text>${at(SUITS[c.s],13,35,.7)}`:at(STAR,13,17,.9);
+  return {back:svg(o.back),front:c=>{
+    const k=corner(c),word=c.r?'':'<text x="50" y="127" text-anchor="middle" font-size="13" font-weight="700" textLength="44">JOKER</text>';
+    return svg(`${o.paper(c)}<g fill="${o.ink[c.s%2]}">${k}<g transform="rotate(180 50 70)">${k}</g>${o.art(c)}${word}</g>`);
+  }};
+};
+
+/* neon: glowing tubes on dark cards. The glow is a wide see-through line below the thin bright one. */
+const NEON=['#4de8ff','#ff5fa8'];
+const tube=(d,x,y,k,col,w=2.4)=>[[w*3.6,.2],[w*2,.35],[w,1]].map(([sw,op])=>at(d,x,y,k,`fill="none" stroke="${col}" stroke-width="${sw/Math.abs(k)}" stroke-opacity="${op}" stroke-linejoin="round" stroke-linecap="round"`)).join('');
+const neonDeck=drawnDeck({ink:NEON,
+  paper:c=>`<path d="M0 0H100V140H0Z" fill="#120a2a"/><rect x="3" y="3" width="94" height="134" rx="7" fill="none" stroke="${NEON[c.s%2]}" stroke-opacity=".55" stroke-width="1.5"/>`,
+  art(c){
+    const col=NEON[c.s%2],gold='#ffd84d';
+    if(!c.r)return tube('M4-30L-16 6H-2L-6 30L16-8H2Z',50,66,1.2,col)+tube(STAR,24,96,.6,gold,1.6)+tube(STAR,76,42,.6,gold,1.6);
+    if(c.r===1)return tube(SUITS[c.s],50,70,2.9,col,3);
+    if(c.r<11)return PIPS[c.r].map(([x,y])=>tube(SUITS[c.s],34+x*16,y,y>70?-.72:.72,col,1.6)).join('');
+    const top={11:'M-15 5V-5L-7 0L0-8L7 0L15-5V5Z',12:'M-18 6Q0 0 18 6L14-6L7-1L0-12L-7-1L-14-6Z',13:'M-18 6H18L21-12L10-3L0-16L-10-3L-21-12Z'}[c.r];
+    return tube(top,50,40,1,gold,2)+tube({11:'M8-20V8Q8 20-3 20Q-13 20-13 9',12:'M0-20A15 20 0 1 1-.1-20ZM4 8L15 21',13:'M-11-20V20M13-20L-11 3M-3-4L14 20'}[c.r],50,76,1,col,3)+tube(SUITS[c.s],50,113,.7,col,1.6);
+  },
+  back:'<path d="M0 0H100V140H0Z" fill="#1c0f45"/><rect x="5" y="5" width="90" height="130" rx="6" fill="none" stroke="#ff5fa8" stroke-width="2"/>'+[44,33,22].map((r,i)=>tube(`M0-${r*1.3}L${r*.8} 0L0 ${r*1.3}L-${r*.8} 0Z`,50,70,1,NEON[i%2],2)).join('')+tube(STAR,50,70,.9,'#ffd84d',1.8),
+});
+
+/* sun and moon: indigo and rust on cream. The jack is a comet, the queen the moon and the king the sun. */
+const SKY=['#1f3a6e','#b8452a'],GOLD='#e3a63a',CREAM='#f7eeda';
+const calmFace=(y=0)=>`<g fill="none" stroke="${CREAM}" stroke-width="1.8" stroke-linecap="round"><path d="M-8 ${y-4}q3-3 6 0M2 ${y-4}q3-3 6 0M0 ${y-2}v5M-5 ${y+7}q5 4 10 0"/></g>`;
+const rays=(n,a,b,w)=>around(n,i=>`<path d="M${-w} ${-a}L0 ${i%2?-b:-b+5}L${w} ${-a}Z"/>`);
+const skyDeck=drawnDeck({ink:SKY,
+  paper:()=>`<path d="M0 0H100V140H0Z" fill="${CREAM}"/>`,
+  art(c){
+    const ink=SKY[c.s%2],mid=x=>`<g transform="translate(50 70)">${x}</g>`,stars=(...p)=>`<g fill="${GOLD}">${p.map(([x,y,k])=>at(STAR,x,y,k)).join('')}</g>`;
+    if(!c.r)return mid(`<g fill="${GOLD}">${rays(16,19,33,4)}</g><circle r="20"/><path d="M-14 0Q0-14 14 0Q0 14-14 0Z" fill="${CREAM}"/><circle r="6" fill="${GOLD}"/><circle r="2.8"/>`);
+    if(c.r===1)return mid(`<g fill="${GOLD}">${rays(20,30,42,3)}</g>`)+at(SUITS[c.s],50,70,2.3);
+    if(c.r<11)return pips(c);
+    if(c.r===11)return `<path d="M58 58Q44 78 27 113Q52 96 72 74Z" fill="${GOLD}"/><path d="M56 62Q46 82 40 104Q56 88 68 70Z"/>`+at(STAR,62,55,2.1)+stars([32,62,.5],[72,96,.5],[40,38,.4]);
+    if(c.r===12)return mid(`<path d="M12-32A33 33 0 1 0 28 18A26 26 0 0 1 12-32Z"/><g transform="translate(-14 2) scale(.8)">${calmFace()}</g>`)+stars([70,58,1],[78,78,.5],[62,82,.5]);
+    return mid(`<g fill="${GOLD}">${rays(16,18,37,5)}</g><circle r="21"/>${calmFace()}`);
+  },
+  back:`<path d="M0 0H100V140H0Z" fill="${CREAM}"/><rect x="5" y="5" width="90" height="130" rx="3" fill="${SKY[0]}"/><g fill="none" stroke="${GOLD}" stroke-width="1.6"><path d="M9 9H91V131H9Z"/><circle cx="50" cy="70" r="32"/></g><g fill="${GOLD}"><g transform="translate(50 70)">${rays(16,15,29,4)}<circle r="16"/></g><path d="M56 57A14 14 0 1 0 56 83A11 13 0 0 1 56 57Z" fill="${SKY[0]}"/>${[[20,20],[80,20],[20,120],[80,120]].map(([x,y])=>at(STAR,x,y,.8)).join('')}</g>`,
+});
+
+/* critters: a frog for the jack, a cat for the queen, a bear for the king and a fox for the joker */
+const CRIT=['#22595c','#d5503f'];
+const eyes=(x,y,r=2.8)=>`<g fill="#2b2b33"><circle cx="${-x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r}"/></g><g fill="#fff"><circle cx="${1-x}" cy="${y-1}" r="${r/3}"/><circle cx="${x+1}" cy="${y-1}" r="${r/3}"/></g>`;
+const mouth=(y,w=4)=>`<path d="M${-w} ${y}q${w/2} ${w*.8} ${w} 0q${w/2} ${w*.8} ${w} 0" fill="none" stroke="#2b2b33" stroke-width="1.6" stroke-linecap="round"/>`;
+const crown=(y,d)=>`<path d="${d}" transform="translate(0 ${y})" fill="#ffc94d" stroke="#d99a1e" stroke-width="1.2" stroke-linejoin="round"/>`;
+const CRITTER={
+  11:'<g fill="#7dbb57"><circle cx="-12" cy="-15" r="8"/><circle cx="12" cy="-15" r="8"/><ellipse rx="23" ry="18"/></g><g fill="#fff"><circle cx="-12" cy="-16" r="5.4"/><circle cx="12" cy="-16" r="5.4"/></g>'+eyes(12,-16,3.2)+'<path d="M-12 4Q0 14 12 4" fill="none" stroke="#2b2b33" stroke-width="1.8" stroke-linecap="round"/><g fill="#f59a8b"><circle cx="-16" cy="3" r="3"/><circle cx="16" cy="3" r="3"/></g>',
+  12:'<g fill="#8d86a8"><path d="M-20-2L-19-25L-5-15ZM20-2L19-25L5-15Z"/><ellipse rx="21" ry="18"/></g><path d="M-16-10L-16-19L-9-14ZM16-10L16-19L9-14Z" fill="#f7b7b2"/><ellipse cy="7" rx="10" ry="7" fill="#f3eef8"/>'+eyes(9,-2,3)+'<path d="M-2.5 4H2.5L0 7Z" fill="#e0706a"/>'+mouth(8,3.5)+'<path d="M-14 6l-11-2M-14 9l-11 2M14 6l11-2M14 9l11 2" stroke="#5d5678" stroke-width="1.2" stroke-linecap="round"/>'+crown(-17,'M-9 4L-10-6L-4-1L0-9L4-1L10-6L9 4Z'),
+  13:'<g fill="#a8703f"><circle cx="-17" cy="-14" r="8"/><circle cx="17" cy="-14" r="8"/><ellipse rx="23" ry="20"/></g><g fill="#e8bf8c"><circle cx="-17" cy="-14" r="4"/><circle cx="17" cy="-14" r="4"/><ellipse cy="8" rx="11" ry="8.5"/></g>'+eyes(9,-3,3)+'<ellipse cy="4" rx="4" ry="2.8" fill="#2b2b33"/>'+mouth(9)+crown(-19,'M-13 5V-11L-6-4L0-13L6-4L13-11V5Z'),
+  0:'<g fill="#ee8a3c"><path d="M-23-24L-3-14L-20 2ZM23-24L3-14L20 2Z"/><path d="M-23-4Q-20-17 0-17Q20-17 23-4Q16 12 0 20Q-16 12-23-4Z"/></g><path d="M-23-4Q-12-2 0 8Q12-2 23-4Q16 12 0 20Q-16 12-23-4Z" fill="#fff6e8"/>'+eyes(9,-4,3)+'<ellipse cy="17" rx="3.6" ry="2.8" fill="#2b2b33"/>',
+};
+const critterDeck=drawnDeck({ink:CRIT,
+  paper:c=>`<path d="M0 0H100V140H0Z" fill="#fffaf0"/>${c.r>1&&c.r<11?'':`<rect x="24" y="22" width="52" height="96" rx="16" fill="${c.s%2?'#fbd9cf':'#cfe8e0'}"/>`}`,
+  art(c){
+    if(c.r===1)return at(SUITS[c.s],50,70,2.3)+`<g transform="translate(50 ${[78,64,66,68][c.s]}) scale(.8)">${eyes(7,0,3)}<path d="M-3 5q3 3 6 0" fill="none" stroke="#2b2b33" stroke-width="1.8" stroke-linecap="round"/></g>`;
+    if(c.r&&c.r<11)return pips(c);
+    const hat=c.r?'':'<g stroke="#fffaf0" stroke-width="1"><path d="M0-14Q-8-34-24-29Q-19-22-17-12Z" fill="#d5503f"/><path d="M0-14Q8-34 24-29Q19-22 17-12Z" fill="#22898c"/></g><g fill="#ffc94d"><circle cx="-25" cy="-28" r="3.4"/><circle cx="25" cy="-28" r="3.4"/></g>';
+    return `${c.r?`<path d="M28 116Q28 88 50 88Q72 88 72 116Q72 118 60 118H40Q28 118 28 116Z"/>${at(SUITS[c.s],50,107,.8,'fill="#fffaf0"')}`:''}<g transform="translate(50 ${c.r?70:74})">${CRITTER[c.r]}${hat}</g>`;
+  },
+  back:(()=>{const paw='<ellipse cy="4" rx="6.5" ry="5.2"/><circle cx="-7" cy="-3" r="2.6"/><circle cx="-2.6" cy="-6.6" r="2.7"/><circle cx="2.6" cy="-6.6" r="2.7"/><circle cx="7" cy="-3" r="2.6"/>';
+    return `<path d="M0 0H100V140H0Z" fill="#fffaf0"/><rect x="6" y="6" width="88" height="128" rx="8" fill="#ef8354"/><g fill="#ffd9b8">${[[27,30,-15],[73,30,15],[50,50,0],[27,70,-15],[73,70,15],[50,90,0],[27,110,-15],[73,110,15]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})">${paw}</g>`).join('')}</g>`})(),
+});
+
 /* To add a theme, add a line here. `table` is the look around the cards: a [data-table] block in the style sheet. */
 const THEMES={
   balatro:{name:{en:'Balatro',nl:'Balatro'},table:'arcade',deck:fileDeck('balatro','png')},
   classic:{name:{en:'Classic cards',nl:'Klassieke kaarten'},table:'felt',deck:fileDeck('classic')},
+  neon:{name:{en:'Neon',nl:'Neon'},table:'neon',deck:neonDeck},
+  sky:{name:{en:'Sun and moon',nl:'Zon en maan'},table:'sky',deck:skyDeck},
+  critters:{name:{en:'Critters',nl:'Beestjes'},table:'meadow',deck:critterDeck},
 };
 let theme=store.get('theme','balatro');if(!Object.hasOwn(THEMES,theme))theme='balatro';
 const cardHTML=c=>{const d=THEMES[theme].deck;return `<span class="f back">${d.back}</span><span class="f front">${d.front(c)}</span>`};
