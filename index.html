@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cambio card game</title>
-<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Five themes to switch between: a Balatro theme with the game's card art and a retro arcade look, a classic deck of playing cards on green felt, glowing neon cards, a sun and moon deck, and a deck of animals. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
+<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Five themes to switch between: a Balatro theme with the game's card art and a retro arcade look, a classic deck of playing cards on green felt, glowing neon cards, a sun and moon deck, and a deck of animals. With rules, difficulty settings a page that shows every card of each deck with its history, and a switch between English and Dutch (Nederlands).">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Baloo+2:wght@700&family=Cinzel:wght@700&family=Figtree:wght@500;700&family=Jersey+10&family=Righteous&display=swap">
 <style>
@@ -81,6 +81,35 @@ dialog h2{margin-bottom:12px}
 .vals b{display:block;font:400 26px/1.1 var(--disp)}
 .x{position:sticky;top:0;float:right;margin:12px}
 @media(max-width:480px){header{padding:6px 10px}header{gap:4px}header h1{font-size:19px}header .b.quiet{padding:0 8px}}
+
+/* deck page: covers the game and takes the look of the deck on show */
+:root:has(#decks[open]) #app{visibility:hidden}
+:root:has(#decks[open]) body{overflow:hidden}
+#decks{width:100%;height:100%;max-width:none;max-height:none;background:none;color:#fff;border-radius:0;overflow-y:auto}
+#decks::backdrop{background:none}
+#decks header{position:sticky;top:0;z-index:5;flex-wrap:wrap}
+#decks header h2{margin:0 auto 0 0;font-size:28px}
+#deckPick{max-width:210px}
+#deckBody{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:24px 40px;max-width:1320px;margin:auto;padding:20px 16px 40px}
+#suits{container-type:inline-size;display:grid;gap:18px}
+#suits h3{margin:0 0 8px;font:inherit;font-weight:700}
+.row{--n:13;--w:calc((100cqw - (var(--n) - 1)*8px)/var(--n));display:flex;flex-wrap:wrap;gap:8px}
+@container(max-width:800px){.row{--n:7}}
+@container(max-width:460px){.row{--n:5}}
+#story{background:var(--deep);border-radius:14px;padding:18px 20px}
+#story h3{font:400 26px/1.1 var(--disp);margin:0 0 8px}
+#story p{margin:0 0 14px}
+#story ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#story b{display:block;color:var(--sun)}
+#useDeck{width:100%;margin-top:18px}
+#useDeck:disabled{opacity:.6;cursor:default}
+@media(max-width:900px){#deckBody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#decks header h2{font-size:22px;flex-basis:100%}#deckPick{flex:1}}
+#zoom{width:min(420px,calc(100vw - 24px));text-align:center}
+#zoom>div{padding:22px 20px 24px;display:grid;justify-items:center;gap:14px}
+#zoom .c{--w:min(260px,62vw,calc((100vh - 250px)/1.4));cursor:default}
+#zoom h2,#zoom p{margin:0}#zoom p{min-height:2.8em}
+#zoom nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 
 /* Each table look is one block. A theme picks its look with `table` in THEMES. */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;display:none}
@@ -212,6 +241,7 @@ body{background:radial-gradient(circle,#ffffff14 5px,#0000 6px) 0 0/72px 72px fi
       <fieldset id="fOpp"><legend data-t="opponents">Opponents</legend></fieldset>
       <fieldset id="fLvl"><legend data-t="level">Difficulty</legend></fieldset>
       <button class="b go" data-t="deal">Deal the cards</button>
+      <button type="button" class="b quiet" id="decksBtn" data-t="viewDecks">View the card decks</button>
     </form>
   </div>
   <div id="fan" aria-hidden="true"></div>
@@ -233,7 +263,14 @@ body{background:radial-gradient(circle,#ffffff14 5px,#0000 6px) 0 0/72px 72px fi
 <h2 data-t="settings">Settings</h2>
 <label><span data-t="language">Language</span><select class="b quiet" id="lang"><option value="en" lang="en">English</option><option value="nl" lang="nl">Nederlands</option></select></label>
 <label><span data-t="theme">Theme</span><select class="b quiet" id="theme"></select></label>
+<button class="b" id="viewBtn" data-t="viewDeck">View this deck</button>
 </div></dialog>
+
+<dialog id="decks" aria-labelledby="deckName"><header><h2 id="deckName"></h2><select class="b quiet" id="deckPick" data-ta="pickDeck"></select><button class="b go" id="closeDecks" data-t="close">Close</button></header>
+<div id="deckBody"><div id="suits"></div><section id="story"></section></div></dialog>
+
+<dialog id="zoom" aria-labelledby="zoomName"><div><div id="zoomCard" aria-hidden="true"></div><h2 id="zoomName" aria-live="polite"></h2><p id="zoomInfo"></p>
+<nav><button class="b" id="prevCard" data-t="prev">Previous</button><button class="b" id="nextCard" data-t="next">Next</button><button class="b go" id="closeZoom" data-t="close">Close</button></nav></div></dialog>
 
 <dialog id="rules" data-ta="rules"><button class="b go x" id="closeRules" data-t="close">Close</button><div lang="en">
 <h2>How to play</h2>
@@ -325,7 +362,10 @@ en:{
  noSwitch:b=>`${bot(b)} does not switch.`,blindDone:(b,p)=>`${bot(b)} switches a card with ${p?bot(p):'you'}, unseen.`,
  kingDone:(b,p)=>`${bot(b)} looks at two cards and switches with ${p?bot(p):'you'}.`,kingLeave:b=>`${bot(b)} looks at two cards and leaves them.`,
  result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'You').join(' and ')+' share the win':w[0]?bot(w[0])+' wins':'You win'} with ${num(t)}${tie?', on the tie-break':''}.`,
- again:'Deal again',change:'Change setup'},
+ again:'Deal again',change:'Change setup',
+ viewDecks:'View the card decks',viewDeck:'View this deck',pickDeck:'Choose a deck',prev:'Previous',next:'Next',extras:'Jokers and back',
+ jokerOf:c=>c.s?'red joker':'black joker',back:'back of the cards',cardInfo:(v,pw)=>`Value: ${num(v)}.${pw?` Power: ${{peek:'look at one of your own cards',spy:'look at one opponent’s card',blind:'switch two cards, unseen',king:'look at two cards, then choose whether to switch'}[pw]}.`:''}`,
+ history:'History of this deck',useDeck:'Play with this deck',inUse:'You are playing with this deck'},
 nl:{
  title:'Cambio kaartspel',settings:'Instellingen',language:'Taal',theme:'Thema',rules:'Regels',newGame:'Nieuw spel',close:'Sluiten',
  headline:'De minste punten wint',intro:'Vier kaarten, gesloten op tafel. Je mag er twee één keer bekijken. Ruil, spiek en onthoud tot je het laagste totaal hebt en roep dan Cambio.',
@@ -354,7 +394,10 @@ nl:{
  noSwitch:b=>`${bot(b)} wisselt niet.`,blindDone:(b,p)=>`${bot(b)} wisselt blind een kaart met ${p?bot(p):'jou'}.`,
  kingDone:(b,p)=>`${bot(b)} bekijkt twee kaarten en wisselt met ${p?bot(p):'jou'}.`,kingLeave:b=>`${bot(b)} bekijkt twee kaarten en laat ze liggen.`,
  result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'Jij').join(' en ')+' winnen samen':w[0]?bot(w[0])+' wint':'Jij wint'} met ${num(t)}${tie?', na gelijke stand':''}.`,
- again:'Deel opnieuw',change:'Wijzig spelopties'}};
+ again:'Deel opnieuw',change:'Wijzig spelopties',
+ viewDecks:'Bekijk de kaartspellen',viewDeck:'Bekijk deze kaarten',pickDeck:'Kies een kaartspel',prev:'Vorige',next:'Volgende',extras:'Jokers en achterkant',
+ jokerOf:c=>c.s?'rode joker':'zwarte joker',back:'achterkant van de kaarten',cardInfo:(v,pw)=>`Waarde: ${num(v)}.${pw?` Actie: ${{peek:'bekijk een van je eigen kaarten',spy:'bekijk een kaart van een tegenstander',blind:'wissel twee kaarten zonder te kijken',king:'bekijk twee kaarten en kies dan of je wisselt'}[pw]}.`:''}`,
+ history:'Geschiedenis van deze kaarten',useDeck:'Speel met deze kaarten',inUse:'Je speelt met deze kaarten'}};
 /* a saved choice wins, then the first browser language we have, then English */
 let lang=store.get('lang',null);
 if(!TEXT[lang])lang=(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>TEXT[l])||'en';
@@ -457,8 +500,54 @@ const THEMES={
   sky:{name:{en:'Sun and moon',nl:'Zon en maan'},table:'sky',deck:skyDeck},
   critters:{name:{en:'Critters',nl:'Beestjes'},table:'meadow',deck:critterDeck},
 };
+/* The history on the deck page. `about` says where the deck comes from. `past` is a list of [when, what], oldest first. */
+const STORY={
+en:{
+ balatro:{about:'The card art from the video game Balatro, with the back of its Red Deck. The pictures come from the Balatro Wiki.',past:[
+  ['2021','An anonymous solo developer, known as LocalThunk, starts work on the game. Its name is a Latin word for a jester or buffoon.'],
+  ['20 February 2024','Playstack publishes Balatro for Windows and consoles. Phones follow in September.'],
+  ['2025','Balatro is Game of the Year at the Game Developers Choice Awards.'],
+  ['22 December 2026','The cards replace our own hand-drawn pixel cards in this game.']]},
+ classic:{about:'A free deck by Adrian Kennard in the English pattern, the best-known card design in the world. The court cards follow 19th-century designs by Charles Goodall & Son.',past:[
+  ['Around 1480','Card makers in Rouen, France, start to export cards to England. The English pattern grows out of theirs.'],
+  ['1850s','The joker probably starts in the United States, as an extra trump for the game of euchre.'],
+  ['19th century','Goodall & Son rework the old Rouen figures. Cards also get corner letters, rounded corners and pictures that read both ways up.'],
+  ['2018','Adrian Kennard publishes his deck in the public domain (CC0).'],
+  ['December 2026','The deck joins this game, with bigger corner letters and other colours. The jokers are the jester from Dmitry Fomin’s Atlas deck (CC0), recoloured to match.']]},
+ neon:{about:'Our own design, drawn in code for this game. Every line is a glowing tube: cyan for the black suits and pink for the red ones. The joker carries a lightning bolt.',past:[
+  ['December 1910','Georges Claude shows modern neon tube lighting at the Paris Motor Show. That light inspired this deck.'],
+  ['23 December 2026','The deck joins this game.']]},
+ sky:{about:'Our own design, drawn in code for this game, in indigo and rust on cream. The jack is a comet, the queen the moon, the king the sun, and the joker an eye with rays.',past:[
+  ['15th century','The oldest tarot cards that survive are painted in Italy. The sun and the moon are old tarot pictures.'],
+  ['23 December 2026','The deck joins this game.']]},
+ critters:{about:'Our own design, drawn in code for this game. The jack is a frog, the queen a cat, the king a bear and the joker a fox. The aces have faces too.',past:[
+  ['1430s to 1450s','A German engraver, now called the Master of the Playing Cards, makes cards with birds, deer and beasts of prey as suits. Animals on cards are almost 600 years old.'],
+  ['23 December 2026','The deck joins this game.']]}},
+nl:{
+ balatro:{about:'De kaarten uit de videogame Balatro, met de achterkant van het Red Deck. De plaatjes komen van de Balatro Wiki.',past:[
+  ['2021','Een anonieme ontwikkelaar, bekend als LocalThunk, begint solo aan het spel. De naam is een Latijns woord voor nar of potsenmaker.'],
+  ['20 februari 2024','Playstack brengt Balatro uit voor Windows en consoles. In september volgen telefoons.'],
+  ['2025','Balatro is Game of the Year bij de Game Developers Choice Awards.'],
+  ['22 december 2026','De kaarten vervangen onze eigen, met de hand getekende pixelkaarten in dit spel.']]},
+ classic:{about:'Een gratis kaartspel van Adrian Kennard in het Engelse patroon, het bekendste kaartontwerp ter wereld. De plaatjes volgen 19e-eeuwse ontwerpen van Charles Goodall & Son.',past:[
+  ['Rond 1480','Kaartenmakers in het Franse Rouen beginnen kaarten uit te voeren naar Engeland. Daaruit groeit het Engelse patroon.'],
+  ['Jaren 1850','De joker ontstaat waarschijnlijk in de Verenigde Staten, als extra troef voor het spel euchre.'],
+  ['19e eeuw','Goodall & Son bewerken de oude figuren uit Rouen. Kaarten krijgen ook letters in de hoeken, ronde hoeken en plaatjes zonder onder- of bovenkant.'],
+  ['2018','Adrian Kennard geeft zijn kaarten vrij in het publieke domein (CC0).'],
+  ['December 2026','De kaarten komen in dit spel, met grotere hoekletters en andere kleuren. De jokers zijn de nar uit het Atlas-kaartspel van Dmitry Fomin (CC0), in aangepaste kleuren.']]},
+ neon:{about:'Ons eigen ontwerp, in code getekend voor dit spel. Elke lijn is een lichtgevende buis: cyaan voor de zwarte kleuren en roze voor de rode. De joker heeft een bliksemschicht.',past:[
+  ['December 1910','Georges Claude toont moderne neonverlichting op de autosalon van Parijs. Dat licht inspireerde deze kaarten.'],
+  ['23 december 2026','De kaarten komen in dit spel.']]},
+ sky:{about:'Ons eigen ontwerp, in code getekend voor dit spel, in indigo en roest op crème. De boer is een komeet, de vrouw de maan, de heer de zon en de joker een oog met stralen.',past:[
+  ['15e eeuw','De oudste bewaarde tarotkaarten worden geschilderd in Italië. De zon en de maan zijn oude tarotplaatjes.'],
+  ['23 december 2026','De kaarten komen in dit spel.']]},
+ critters:{about:'Ons eigen ontwerp, in code getekend voor dit spel. De boer is een kikker, de vrouw een kat, de heer een beer en de joker een vos. Ook de azen hebben een gezicht.',past:[
+  ['Jaren 1430 tot 1450','Een Duitse graveur, nu bekend als de Meester van de Speelkaarten, maakt kaarten met vogels, herten en roofdieren als kleuren. Dieren op kaarten zijn dus bijna 600 jaar oud.'],
+  ['23 december 2026','De kaarten komen in dit spel.']]}}};
 let theme=store.get('theme','balatro');if(!Object.hasOwn(THEMES,theme))theme='balatro';
-const cardHTML=c=>{const d=THEMES[theme].deck;return `<span class="f back">${d.back}</span><span class="f front">${d.front(c)}</span>`};
+/* the deck on show on the deck page, or null */
+let viewed=null;
+const cardHTML=(c,k=theme)=>{const d=THEMES[k].deck;return `<span class="f back">${d.back}</span><span class="f front">${d.front(c)}</span>`};
 const els=new Map();
 const elOf=c=>{
   if(!els.has(c.id)){const e=document.createElement('button');e.type='button';e.className='c';e.dataset.id=c.id;e.innerHTML=cardHTML(c);els.set(c.id,e)}
@@ -746,7 +835,7 @@ vec3 k=mix(a,b,smoothstep(.42,.5,v));k=mix(k,c,smoothstep(.7,.76,w)*.85);gl_Frag
   const MOOD={home:[.66,.17,.17,.08,.33,.55,.09,.14,.18],play:[.13,.37,.31,.09,.27,.25,.17,.46,.37],last:[.42,.14,.38,.22,.10,.30,.62,.20,.27],won:[.72,.43,.10,.50,.25,.07,.13,.35,.52]};
   let now=[...MOOD.home],raf=0,seen=0;
   const draw=ms=>{
-    raf=0;if(THEMES[theme].table!=='arcade')return;
+    raf=0;if(THEMES[viewed??theme].table!=='arcade')return;
     const still=calm.matches;
     if(still||ms-seen>33){
       seen=ms;const w=Math.ceil(innerWidth/4),h=Math.ceil(innerHeight/4);
@@ -808,10 +897,55 @@ function redraw(){
   drawFan();$('deck').innerHTML='';
   G?.players.flatMap(p=>p.cards).concat(G.discard,G.held,G.deck).forEach(c=>{if(c&&els.has(c.id))els.get(c.id).innerHTML=cardHTML(c)});
 }
-function setTheme(){document.documentElement.dataset.table=THEMES[theme].table;THEMES[theme].deck.load?.();sky()}
+function setTheme(){document.documentElement.dataset.table=THEMES[viewed??theme].table;THEMES[theme].deck.load?.();sky()}
 $('lang').onchange=e=>{lang=e.target.value;store.set('lang',lang);setLang()};
-$('theme').onchange=e=>{theme=e.target.value;store.set('theme',theme);setTheme();redraw();if(G)render()};
-setTheme();setLang();
+const useTheme=k=>{theme=$('theme').value=k;store.set('theme',k);setTheme();redraw();if(G)render()};
+$('theme').onchange=e=>useTheme(e.target.value);
+
+/* ---------- deck page ---------- */
+/* The address says which deck is on show, as #deck=neon, so a deck can be linked and the back button closes it. */
+const DECK=[...[0,1,2,3].flatMap(s=>Array.from({length:13},(_,i)=>({r:i+1,s}))),{r:0,s:0},{r:0,s:1},{back:true}];
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const showName=c=>cap(c.back?t('back'):c.r?nameOf(c):t('jokerOf',c));
+const showCard=c=>c.back?`<span class="f back">${THEMES[viewed].deck.back}</span>`:cardHTML(c,viewed);
+let zoomed=0;
+function drawDecks(){
+  const st=STORY[lang][viewed],mine=viewed===theme;
+  $('deckName').textContent=THEMES[viewed].name[lang];
+  $('deckPick').innerHTML=Object.entries(THEMES).map(([k,x])=>`<option value="${k}">${x.name[lang]}</option>`).join('');$('deckPick').value=viewed;
+  const row=(title,from,to)=>`<section><h3>${title}</h3><div class="row">${DECK.slice(from,to).map((c,i)=>`<button type="button" class="c${c.back?'':' up'}" data-n="${from+i}" aria-label="${showName(c)}">${showCard(c)}</button>`).join('')}</div></section>`;
+  $('suits').innerHTML=SN[lang].map((n,s)=>row(cap(n),s*13,s*13+13)).join('')+row(t('extras'),52,55);
+  $('story').innerHTML=`<h3>${t('history')}</h3><p>${st.about}</p><ol>${st.past.map(([when,what])=>`<li><b>${when}</b>${what}</li>`).join('')}</ol><button class="b go" id="useDeck" ${mine?'disabled':''}>${t(mine?'inUse':'useDeck')}</button>`;
+  $('useDeck').onclick=()=>{useTheme(viewed);location.hash=''};
+}
+function drawZoom(){
+  const c=DECK[zoomed];
+  $('zoomCard').innerHTML=`<div class="c${c.back?'':' up'}">${showCard(c)}</div>`;
+  $('zoomName').textContent=showName(c);$('zoomInfo').textContent=c.back?'':t('cardInfo',val(c),power(c));
+}
+const step=n=>{zoomed=(zoomed+n+DECK.length)%DECK.length;drawZoom()};
+function syncDeck(){
+  const k=location.hash.startsWith('#deck=')?location.hash.slice(6):'',d=$('decks'),next=Object.hasOwn(THEMES,k)?k:null;
+  if(next===viewed)return;
+  viewed=next;setTheme();$('zoom').close();
+  if(!viewed)return d.close();
+  $('rules').close();$('settings').close();drawDecks();
+  if(!d.open)d.showModal();
+  d.scrollTop=0;
+}
+addEventListener('hashchange',syncDeck);
+$('decksBtn').onclick=$('viewBtn').onclick=()=>{location.hash='deck='+theme};
+$('deckPick').onchange=e=>location.replace('#deck='+e.target.value);
+$('closeDecks').onclick=()=>$('decks').close();
+$('decks').onclose=()=>{if(viewed)location.hash=''};
+$('suits').onclick=e=>{const b=e.target.closest('[data-n]');if(b){zoomed=+b.dataset.n;drawZoom();$('zoom').showModal()}};
+$('prevCard').onclick=()=>step(-1);$('nextCard').onclick=()=>step(1);
+$('closeZoom').onclick=()=>$('zoom').close();
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+$('zoom').onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();step(n)}};
+/* leave the focus on the card that was last looked at */
+$('zoom').onclose=()=>{if(viewed)$('suits').querySelector(`[data-n="${zoomed}"]`)?.focus()};
+setTheme();setLang();syncDeck();
 }
 </script>
 </body>

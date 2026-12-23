@@ -11,7 +11,7 @@ the only external resource.
 ## Layout of the script
 
 Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, themes, state, render,
-moves, human turn, computer players, round, background and card effects, setup.
+moves, human turn, computer players, round, background and card effects, setup, deck page.
 
 - `G` is the current round, or `null` on the start screen.
 - `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `lang` and
@@ -32,6 +32,10 @@ languages, a `deck` and a `table` (the look around the cards).
 `balatro` and `classic` are picture decks from `decks/`. `neon`, `sky` and `critters` are our own designs, drawn as SVG in
 the script with `drawnDeck()`.
 
+The deck page (`#decks`) shows all cards of one deck and its history. The address picks the deck, for example
+`index.html#deck=neon`, and `viewed` holds it while the page is open. The page borrows that deck's table look without
+changing the player's theme. The history is in `STORY`, in both languages; check facts there against a source.
+
 To add a picture deck:
 
 1. Make a folder `decks/<name>/` with 55 pictures in a 5:7 shape. Names are rank then suit: `AS`, `2H`, `TD` (ten), `JC`,
@@ -39,6 +43,7 @@ To add a picture deck:
    [me.uk/cards](https://www.me.uk/cards/makeadeck.cgi) already use these names.
 2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'felt',deck:fileDeck('<folder>')}`. For pictures other than
    SVG, pass the extension: `fileDeck('<folder>','webp')`.
+3. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme.
 
 To add a table look, copy the `[data-table=neon]` block in the style sheet and give it a new name. Every look except
 `arcade` starts from the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.
