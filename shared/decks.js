@@ -98,7 +98,8 @@ function drawDecks(){
 }
 function drawZoom(){
   const c=DECK[zoomed];
-  $('zoomCard').innerHTML=`<div class="c${c.back?'':' up'}">${showCard(c)}</div>`;
+  const d=THEMES[viewed].deck;
+  $('zoomCard').innerHTML=`<div class="c${c.back?'':' up'}"><span class="f ${c.back?'back':'front'}">${c.back?d.zoomBack:d.zoom(c)}</span></div>`;
   $('zoomName').textContent=showName(c);$('zoomInfo').textContent=c.back?'':page.cardInfo(c);
 }
 const step=n=>{zoomed=(zoomed+n+DECK.length)%DECK.length;drawZoom()};

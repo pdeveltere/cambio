@@ -41,25 +41,30 @@ if(!TEXT[lang])lang=(navigator.languages||[navigator.language]).map(l=>String(l)
 const t=(k,...a)=>{const x=TEXT[lang][k];return typeof x==='function'?x(...a):x};
 
 /* ---------- themes ---------- */
-/* A deck gives front(card) and back as HTML. fileDeck makes one from a folder with one picture per card, named rank then
-   suit: AS, 2H, TD (ten), KC, the jokers 1J (red) and 2J (black), and 1B for the back. */
-const fileDeck=(dir,ext='svg')=>{
-  const src=n=>`${ROOT}decks/${dir}/${n}.${ext}`,img=n=>`<img src="${src(n)}" alt="" draggable="false">`,name=c=>c.r?'A23456789TJQK'[c.r-1]+'SHCD'[c.s]:c.s?'1J':'2J';
+/* A deck gives front(card) and back as HTML, and zoom(card) and zoomBack for the large view. fileDeck makes one from a
+   folder with one picture per card, named rank then suit: AS, 2H, TD (ten), KC, the jokers 1J (red) and 2J (black), and 1B
+   for the back. `back` is the extension of the back. With `small`, the folder small/ holds light copies to play with, and
+   the large pictures are only fetched for the large view. */
+const fileDeck=(dir,ext='svg',{back=ext,small=false}={})=>{
+  const src=(n,sub='')=>`${ROOT}decks/${dir}/${sub}${n}.${n==='1B'?back:ext}`,low=n=>src(n,small?'small/':''),name=c=>c.r?'A23456789TJQK'[c.r-1]+'SHCD'[c.s]:c.s?'1J':'2J';
+  const img=n=>`<img src="${low(n)}" alt="" draggable="false">`;
+  /* the light copy shows until the large picture is there */
+  const big=n=>small?`<img src="${src(n)}" alt="" draggable="false" style="background:url('${low(n)}') 0 0/100% 100%">`:img(n);
   let kept;
-  return {front:c=>img(name(c)),back:img('1B'),
-    /* fetch every picture up front, so no card turns over blank */
-    load(){kept??=['1B','1J','2J',...[...'A23456789TJQK'].flatMap(r=>[...'SHCD'].map(s=>r+s))].map(n=>Object.assign(new Image,{src:src(n)}))}};
+  return {front:c=>img(name(c)),back:img('1B'),zoom:c=>big(name(c)),zoomBack:big('1B'),
+    /* fetch every picture up front, so no card turns over blank. The back goes first: it is on screen from the start. */
+    load(){kept??=['1B','1J','2J',...[...'A23456789TJQK'].flatMap(r=>[...'SHCD'].map(s=>r+s))].map(n=>Object.assign(new Image,{fetchPriority:n==='1B'?'high':'low',src:low(n)}))}};
 };
 /* To add a theme, add a line here. `table` is the look around the cards: a [data-table] block in the style sheet. */
 const THEMES={
   balatro:{name:{en:'Balatro',nl:'Balatro'},table:'arcade',deck:fileDeck('balatro','png')},
-  classic:{name:{en:'Classic cards',nl:'Klassieke kaarten'},table:'felt',deck:fileDeck('classic')},
-  cloisters:{name:{en:'Cloisters, about 1475',nl:'Cloisters, rond 1475'},table:'tapestry',deck:fileDeck('cloisters','webp')},
-  atlas:{name:{en:'Atlas, Russia',nl:'Atlas, Rusland'},table:'lattice',deck:fileDeck('atlas','webp')},
-  astronomia:{name:{en:'Astronomia, 1829',nl:'Astronomia, 1829'},table:'night',deck:fileDeck('astronomia','webp')},
-  solis:{name:{en:'Virgil Solis, about 1545',nl:'Virgil Solis, rond 1545'},table:'engraving',deck:fileDeck('solis','webp')},
-  muller:{name:{en:'Müller, Vienna 1809',nl:'Müller, Wenen 1809'},table:'salon',deck:fileDeck('muller','webp')},
-  matarelli:{name:{en:'Matarelli, about 1860',nl:'Matarelli, rond 1860'},table:'curtain',deck:fileDeck('matarelli','webp')},
+  classic:{name:{en:'Classic cards',nl:'Klassieke kaarten'},table:'felt',deck:fileDeck('classic','svg',{back:'webp'})},
+  cloisters:{name:{en:'Cloisters, about 1475',nl:'Cloisters, rond 1475'},table:'tapestry',deck:fileDeck('cloisters','webp',{small:true})},
+  atlas:{name:{en:'Atlas, Russia',nl:'Atlas, Rusland'},table:'lattice',deck:fileDeck('atlas','webp',{small:true})},
+  astronomia:{name:{en:'Astronomia, 1829',nl:'Astronomia, 1829'},table:'night',deck:fileDeck('astronomia','webp',{small:true})},
+  solis:{name:{en:'Virgil Solis, about 1545',nl:'Virgil Solis, rond 1545'},table:'engraving',deck:fileDeck('solis','webp',{small:true})},
+  muller:{name:{en:'Müller, Vienna 1809',nl:'Müller, Wenen 1809'},table:'salon',deck:fileDeck('muller','webp',{small:true})},
+  matarelli:{name:{en:'Matarelli, about 1860',nl:'Matarelli, rond 1860'},table:'curtain',deck:fileDeck('matarelli','webp',{small:true})},
 };
 let theme=store.get('theme','balatro');if(!Object.hasOwn(THEMES,theme))theme='balatro';
 /* the deck on show on the deck page, or null */
