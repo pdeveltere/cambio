@@ -6,8 +6,7 @@ en:{
  balatro:{about:'The card art from the video game Balatro, with the back of its Red Deck. The pictures come from the Balatro Wiki.',past:[
   ['2021','An anonymous solo developer, known as LocalThunk, starts work on the game. Its name is a Latin word for a jester or buffoon.'],
   ['20 February 2024','Playstack publishes Balatro for Windows and consoles. Phones follow in September.'],
-  ['2025','Balatro is Game of the Year at the Game Developers Choice Awards.'],
-  ['22 December 2026','The cards replace our own hand-drawn pixel cards in this game.']]},
+  ['2025','Balatro is Game of the Year at the Game Developers Choice Awards.']]},
  classic:{about:'A free deck by Adrian Kennard in the English pattern, the best-known card design in the world. The court cards follow 19th-century designs by Charles Goodall & Son.',past:[
   ['Around 1480','Card makers in Rouen, France, start to export cards to England. The English pattern grows out of theirs.'],
   ['1850s','The joker probably starts in the United States, as an extra trump for the game of euchre.'],
@@ -18,8 +17,7 @@ nl:{
  balatro:{about:'De kaarten uit de videogame Balatro, met de achterkant van het Red Deck. De plaatjes komen van de Balatro Wiki.',past:[
   ['2021','Een anonieme ontwikkelaar, bekend als LocalThunk, begint solo aan het spel. De naam is een Latijns woord voor nar of potsenmaker.'],
   ['20 februari 2024','Playstack brengt Balatro uit voor Windows en consoles. In september volgen telefoons.'],
-  ['2025','Balatro is Game of the Year bij de Game Developers Choice Awards.'],
-  ['22 december 2026','De kaarten vervangen onze eigen, met de hand getekende pixelkaarten in dit spel.']]},
+  ['2025','Balatro is Game of the Year bij de Game Developers Choice Awards.']]},
  classic:{about:'Een gratis kaartspel van Adrian Kennard in het Engelse patroon, het bekendste kaartontwerp ter wereld. De plaatjes volgen 19e-eeuwse ontwerpen van Charles Goodall & Son.',past:[
   ['Rond 1480','Kaartenmakers in het Franse Rouen beginnen kaarten uit te voeren naar Engeland. Daaruit groeit het Engelse patroon.'],
   ['Jaren 1850','De joker ontstaat waarschijnlijk in de Verenigde Staten, als extra troef voor het spel euchre.'],
