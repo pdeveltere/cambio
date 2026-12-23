@@ -7,11 +7,11 @@ en:{
   ['2021','An anonymous solo developer, known as LocalThunk, starts work on the game. Its name is a Latin word for a jester or buffoon.'],
   ['20 February 2024','Playstack publishes Balatro for Windows and consoles. Phones follow in September.'],
   ['2025','Balatro is Game of the Year at the Game Developers Choice Awards.']]},
- classic:{about:'A free deck by Adrian Kennard in the English pattern, the best-known card design in the world. The court cards follow 19th-century designs by Charles Goodall & Son.',past:[
-  ['Around 1480','Card makers in Rouen, France, start to export cards to England. The English pattern grows out of theirs.'],
-  ['1850s','The joker probably starts in the United States, as an extra trump for the game of euchre.'],
-  ['19th century','Goodall & Son rework the old Rouen figures. Cards also get corner letters, rounded corners and pictures that read both ways up.'],
-  ['2018','Adrian Kennard publishes his deck in the public domain (CC0).']]},
+ grimaud:{about:'An everyday French-made deck in the English pattern, the best-known card design in the world. B.P. Grimaud of Paris sold it as American Playing Cards, in a wrapper with English text. The joker is called The Best Bower. Three of the aces have a 1 in the corner, as French cards do. The scans come from the French national library, and the small red stamps on some cards are the library’s.',past:[
+  ['1848','Baptiste-Paul Grimaud starts his card factory in Paris. It grows into the largest in France.'],
+  ['1850s','The joker probably starts in the United States, as an extra trump for the game of euchre. Early versions are often called the best bower.'],
+  ['Around 1900','Grimaud publishes this deck, engraved by Bisson-Jacquet. The company wins prizes at the 1900 world fair in Paris.'],
+  ['1916','Georges Marteau dies. He was Grimaud’s nephew and ran the company after him, with his brother Léo. His card collection, with this deck, goes to the French national library.']]},
  cloisters:{about:'A hand-painted deck from the Burgundian Netherlands, now in The Met Cloisters in New York. It is the only known complete deck of illuminated ordinary playing cards from the 15th century. The suits come from the hunt: hound tethers are spades, horns are hearts, game nooses are clubs and dog collars are diamonds. The corner letters, crown jokers and back are modern additions by Mardeg (CC0).',past:[
   ['Around 1475-1480','The deck is painted. The cards look hardly used, if at all.'],
   ['1983','The deck enters the Cloisters Collection of the Metropolitan Museum of Art.']]},
@@ -40,11 +40,11 @@ nl:{
   ['2021','Een anonieme ontwikkelaar, bekend als LocalThunk, begint solo aan het spel. De naam is een Latijns woord voor nar of potsenmaker.'],
   ['20 februari 2024','Playstack brengt Balatro uit voor Windows en consoles. In september volgen telefoons.'],
   ['2025','Balatro is Game of the Year bij de Game Developers Choice Awards.']]},
- classic:{about:'Een gratis kaartspel van Adrian Kennard in het Engelse patroon, het bekendste kaartontwerp ter wereld. De plaatjes volgen 19e-eeuwse ontwerpen van Charles Goodall & Son.',past:[
-  ['Rond 1480','Kaartenmakers in het Franse Rouen beginnen kaarten uit te voeren naar Engeland. Daaruit groeit het Engelse patroon.'],
-  ['Jaren 1850','De joker ontstaat waarschijnlijk in de Verenigde Staten, als extra troef voor het spel euchre.'],
-  ['19e eeuw','Goodall & Son bewerken de oude figuren uit Rouen. Kaarten krijgen ook letters in de hoeken, ronde hoeken en plaatjes zonder onder- of bovenkant.'],
-  ['2018','Adrian Kennard geeft zijn kaarten vrij in het publieke domein (CC0).']]},
+ grimaud:{about:'Een gewoon Frans kaartspel in het Engelse patroon, het bekendste kaartontwerp ter wereld. B.P. Grimaud uit Parijs verkocht het als American Playing Cards, in een wikkel met Engelse tekst. De joker heet The Best Bower. Drie van de azen hebben een 1 in de hoek, zoals op Franse kaarten. De scans komen van de Franse nationale bibliotheek, en de rode stempeltjes op sommige kaarten zijn van die bibliotheek.',past:[
+  ['1848','Baptiste-Paul Grimaud begint zijn kaartenfabriek in Parijs. Die groeit uit tot de grootste van Frankrijk.'],
+  ['Jaren 1850','De joker ontstaat waarschijnlijk in de Verenigde Staten, als extra troef voor het spel euchre. De eerste jokers heten vaak best bower.'],
+  ['Rond 1900','Grimaud geeft dit spel uit, gegraveerd door Bisson-Jacquet. Het bedrijf wint prijzen op de wereldtentoonstelling van 1900 in Parijs.'],
+  ['1916','Georges Marteau sterft. Hij was een neef van Grimaud en leidde het bedrijf na hem, samen met zijn broer Léo. Zijn kaartenverzameling, met dit spel, gaat naar de Franse nationale bibliotheek.']]},
  cloisters:{about:'Een met de hand geschilderd kaartspel uit de Bourgondische Nederlanden, nu in The Met Cloisters in New York. Het is het enige bekende volledige spel van verluchte gewone speelkaarten uit de 15e eeuw. De kleuren komen uit de jacht: hondenkoppels zijn schoppen, hoorns zijn harten, wildstrikken zijn klaveren en halsbanden zijn ruiten. De hoekletters, kroonjokers en achterkant zijn moderne toevoegingen van Mardeg (CC0).',past:[
   ['Rond 1475-1480','De kaarten worden geschilderd. Ze zien er nauwelijks of niet gebruikt uit.'],
   ['1983','Het spel komt in de Cloisters-collectie van het Metropolitan Museum of Art.']]},
@@ -81,7 +81,7 @@ document.body.insertAdjacentHTML('beforeend',`<dialog id="decks" aria-labelledby
 
 <dialog id="zoom" aria-labelledby="zoomName"><div><div id="zoomCard" aria-hidden="true"></div><h2 id="zoomName" aria-live="polite"></h2><p id="zoomInfo"></p>
 <nav><button class="b" id="prevCard" data-t="prevCard"></button><button class="b" id="nextCard" data-t="nextCard"></button><button class="b go" id="closeZoom" data-t="close"></button></nav></div></dialog>`);
-/* The address says which deck is on show, as #deck=classic, so a deck can be linked and the back button closes it. */
+/* The address says which deck is on show, as #deck=grimaud, so a deck can be linked and the back button closes it. */
 const DECK=[...[0,1,2,3].flatMap(s=>Array.from({length:13},(_,i)=>({r:i+1,s}))),{r:0,s:0},{r:0,s:1},{back:true}];
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const showName=c=>cap(c.back?t('back'):c.r?nameOf(c):t('jokerOf',c));

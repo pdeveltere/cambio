@@ -64,12 +64,12 @@ Player 0 is the human. The others are computer players, named in `BOTS`.
 `THEMES` lists every theme, and the theme list in the settings dialog is built from it. A theme has a name in both
 languages, a `deck` and a `table` (the look around the cards).
 
-Every theme is a picture deck from `decks/`: `balatro` (default), `classic`, `cloisters`, `atlas`, `astronomia`,
+Every theme is a picture deck from `decks/`: `balatro` (default), `grimaud`, `cloisters`, `atlas`, `astronomia`,
 `solis`, `muller` and `matarelli`. Use real, published decks that are in the public domain or CC0. Don't design cards
 ourselves.
 
 The deck page (`#decks`) shows all cards of one deck and its history. The address picks the deck, for example
-`index.html#deck=classic`, and `viewed` holds it while the page is open. The page borrows that deck's table look without
+`index.html#deck=grimaud`, and `viewed` holds it while the page is open. The page borrows that deck's table look without
 changing the player's theme. The history is in `STORY`, in both languages; check facts there against a source. A game can
 give the line under a card with `cardInfo` in `boot()`.
 
@@ -86,7 +86,7 @@ To add a picture deck:
 4. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme. Only tell the
    history of the deck itself: never mention when it was added to this game or what we changed.
 
-Each deck has its own table look, with colours and a background pattern taken from its cards: `felt` for `classic`,
+Each deck has its own table look, with colours and a background pattern taken from its cards: `felt` for `grimaud`,
 `tapestry` for `cloisters`, `lattice` for `atlas`, `night` for `astronomia`, `engraving` for `solis`, `salon` for `muller`
 and `curtain` for `matarelli`. White text sits straight on the background, so keep it dark and the pattern faint, and make
 sure the card back stands out. Patterns are inline SVG in the style sheet.
@@ -95,10 +95,12 @@ To add a table look, add a `[data-table=<name>]` block at the end of the style s
 the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.
 
 `decks/balatro` is the card art from the game Balatro, taken from the [Balatro Wiki](https://balatrowiki.org/), with
-the red deck back. `decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the
-corner letters bigger and changed the colours. Its corner letters are J, Q and K in Dutch too. Its two jokers are the
-jester from Dmitry Fomin's [Atlas deck](https://commons.wikimedia.org/wiki/File:Atlas_deck_joker_red.svg) (CC0), recoloured
-to match, with our own "Joker" letters. Its back is a WebP picture, because the SVG was three times as heavy.
+the red deck back.
+
+`decks/grimaud` is a deck by B.P. Grimaud in Paris, about 1900, from the French national library. The scans are on
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Jeu_de_cartes_au_portrait_am%C3%A9ricain_-_jeu_de_cartes,_estampe_-_Bisson-Jacquet_-_btv1b10509996z)
+(public domain). The printed corner numbers are tiny and piles overlap, so we enlarged the deck's own numbers in the top left
+and bottom right corners. The deck has one joker, so the red joker is the same card in red.
 
 `decks/cloisters` and `decks/astronomia` are Mardeg's [Cloisters Deck](https://opengameart.org/content/cloisters-deck), on a
 plain parchment background, and [Astronomia Deck](https://opengameart.org/content/astronomia-deck) (both CC0).
@@ -113,7 +115,9 @@ Dbojan77 (CC0), with white added at the sides to get the 5:7 shape.
 domain, but the site itself says "all rights reserved". The Matarelli scans show a modern facsimile. We put each scan on a
 plain background with a corner letter and suit, because old cards have none and hands overlap. Pictures wider than high
 are turned. Solis has animal suits: peacocks are spades, parrots hearts, monkeys clubs, lions diamonds. These decks never
-had jokers, so they use the ones from `classic`. Müller has its own back; the other two use the `classic` back, recoloured.
+had jokers, so they use Dmitry Fomin's
+[Atlas jester](https://commons.wikimedia.org/wiki/File:Atlas_deck_joker_red.svg) (CC0) with our own "Joker" letters. Müller has its own back; the other two use a recoloured back from Adrian Kennard's
+[me.uk/cards](https://www.me.uk/cards/) deck (CC0).
 
 ## Rules to keep
 
