@@ -8,6 +8,12 @@ repo is still called `cambio`, after the first game.
 
 - No pull requests in this repo. Work in a worktree branch, then land it on `main` directly.
 
+## Publishing
+
+`.github/workflows/publish.yml` puts `index.html`, `games/`, `shared/` and `decks/` on https://pdeveltere.github.io/cambio/
+after each push to `main` that changes them. If a page needs another file or folder, add it to the workflow, both in
+`paths` and in the copy step. To publish by hand: `gh workflow run publish.yml`.
+
 ## Layout
 
 | File                 | What it holds                                                                          |
@@ -15,6 +21,7 @@ repo is still called `cambio`, after the first game.
 | `index.html`         | Home page: search, filter by kind, and one tile per game                               |
 | `shared/games.js`    | The catalogue: `GAMES` and `KINDS`                                                     |
 | `shared/kit.js`      | What games share: settings, languages, themes, decks, card elements, questions, header |
+| `shared/decks.js`    | The deck page: every card of a deck, and its history in `STORY`                        |
 | `shared/style.css`   | Shared layout and the table looks                                                      |
 | `games/<id>.html`    | One game: its own styles, markup, rules text and script                                |
 | `decks/`             | Card pictures for the picture decks                                                    |
@@ -57,8 +64,12 @@ Player 0 is the human. The others are computer players, named in `BOTS`.
 `THEMES` lists every theme, and the theme list in the settings dialog is built from it. A theme has a name in both
 languages, a `deck` and a `table` (the look around the cards).
 
-`balatro` and `classic` are picture decks from `decks/`. `neon`, `sky` and `critters` are our own designs, drawn as SVG in
-`shared/kit.js` with `drawnDeck()`.
+Both themes, `balatro` (default) and `classic`, are picture decks from `decks/`.
+
+The deck page (`#decks`) shows all cards of one deck and its history. The address picks the deck, for example
+`index.html#deck=classic`, and `viewed` holds it while the page is open. The page borrows that deck's table look without
+changing the player's theme. The history is in `STORY`, in both languages; check facts there against a source. A game can
+give the line under a card with `cardInfo` in `boot()`.
 
 To add a picture deck:
 
@@ -67,13 +78,16 @@ To add a picture deck:
    [me.uk/cards](https://www.me.uk/cards/makeadeck.cgi) already use these names.
 2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'felt',deck:fileDeck('<folder>')}`. For pictures other than
    SVG, pass the extension: `fileDeck('<folder>','webp')`.
+3. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme.
 
-To add a table look, copy the `[data-table=neon]` block in the style sheet and give it a new name. Every look except
-`arcade` starts from the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.
+To add a table look, add a `[data-table=<name>]` block at the end of the style sheet. Every look except `arcade` starts from
+the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.
 
 `decks/balatro` is the card art from the game Balatro, taken from the [Balatro Wiki](https://balatrowiki.org/), with
 the red deck back. `decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the
-corner letters bigger, changed the colours, and added the word "Joker". Its corner letters are J, Q and K in Dutch too.
+corner letters bigger and changed the colours. Its corner letters are J, Q and K in Dutch too. Its two jokers are the
+jester from Dmitry Fomin's [Atlas deck](https://commons.wikimedia.org/wiki/File:Atlas_deck_joker_red.svg) (CC0), recoloured
+to match, with our own "Joker" letters.
 
 ## Rules to keep
 

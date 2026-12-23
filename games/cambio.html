@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Cambio card game</title>
-<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Five themes to switch between: a Balatro theme with the game's card art and a retro arcade look, a classic deck of playing cards on green felt, glowing neon cards, a sun and moon deck, and a deck of animals. With rules, difficulty settings and a switch between English and Dutch (Nederlands).">
+<meta name="claude:search" content="A playable game of Cambio, the memory card game also known as Cabo, Pablo or Cactus. Play one human hand against one to five computer opponents: draw, swap, use card powers, stick matching cards and call Cambio with the lowest total. Two themes to switch between: a Balatro theme with the game's card art and a retro arcade look, and a classic deck of playing cards on green felt. With rules, difficulty settings, a page that shows every card of each deck with its history, and a switch between English and Dutch (Nederlands).">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Baloo+2:wght@700&family=Cinzel:wght@700&family=Figtree:wght@500;700&family=Jersey+10&family=Righteous&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@500;700&family=Jersey+10&display=swap">
 <link rel="stylesheet" href="../shared/style.css">
 <style>
 #bar{width:var(--w);height:5px;border-radius:3px;background:#0004;overflow:hidden}
@@ -27,6 +27,7 @@
       <fieldset id="fOpp"><legend data-t="opponents">Opponents</legend></fieldset>
       <fieldset id="fLvl"><legend data-t="level">Difficulty</legend></fieldset>
       <button class="b go" data-t="deal">Deal the cards</button>
+      <button type="button" class="b quiet" id="decksBtn" data-t="viewDecks">View the card decks</button>
     </form>
   </div>
   <div class="fan" data-fan="KH 1J QS 7D" aria-hidden="true"></div>
@@ -83,6 +84,7 @@
 </dialog>
 
 <script src="../shared/kit.js"></script>
+<script src="../shared/decks.js"></script>
 <script>
 {
 const val=c=>c.r===0?0:c.r===13?(red(c)?-1:10):Math.min(c.r,10);
@@ -115,7 +117,8 @@ en:{
  ownLook:b=>`${bot(b)} looks at one of their own cards.`,spyLook:(b,p)=>`${bot(b)} looks at one of ${p?bot(p)+'’s':'your'} cards.`,
  noSwitch:b=>`${bot(b)} does not switch.`,blindDone:(b,p)=>`${bot(b)} switches a card with ${p?bot(p):'you'}, unseen.`,
  kingDone:(b,p)=>`${bot(b)} looks at two cards and switches with ${p?bot(p):'you'}.`,kingLeave:b=>`${bot(b)} looks at two cards and leaves them.`,
- result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'You').join(' and ')+' share the win':w[0]?bot(w[0])+' wins':'You win'} with ${num(t)}${tie?', on the tie-break':''}.`},
+ result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'You').join(' and ')+' share the win':w[0]?bot(w[0])+' wins':'You win'} with ${num(t)}${tie?', on the tie-break':''}.`,
+ cardInfo:(v,pw)=>`Value: ${num(v)}.${pw?` Power: ${{peek:'look at one of your own cards',spy:'look at one opponent’s card',blind:'switch two cards, unseen',king:'look at two cards, then choose whether to switch'}[pw]}.`:''}`},
 nl:{
  name:'Cambio',title:'Cambio kaartspel',
  headline:'De minste punten wint',intro:'Vier kaarten, gesloten op tafel. Je mag er twee één keer bekijken. Ruil, spiek en onthoud tot je het laagste totaal hebt en roep dan Cambio.',
@@ -142,7 +145,8 @@ nl:{
  ownLook:b=>`${bot(b)} bekijkt een eigen kaart.`,spyLook:(b,p)=>`${bot(b)} bekijkt een kaart van ${p?bot(p):'jou'}.`,
  noSwitch:b=>`${bot(b)} wisselt niet.`,blindDone:(b,p)=>`${bot(b)} wisselt blind een kaart met ${p?bot(p):'jou'}.`,
  kingDone:(b,p)=>`${bot(b)} bekijkt twee kaarten en wisselt met ${p?bot(p):'jou'}.`,kingLeave:b=>`${bot(b)} bekijkt twee kaarten en laat ze liggen.`,
- result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'Jij').join(' en ')+' winnen samen':w[0]?bot(w[0])+' wint':'Jij wint'} met ${num(t)}${tie?', na gelijke stand':''}.`}});
+ result:(w,t,tie)=>`${w.length>1?w.map(p=>p?bot(p):'Jij').join(' en ')+' winnen samen':w[0]?bot(w[0])+' wint':'Jij wint'} met ${num(t)}${tie?', na gelijke stand':''}.`,
+ cardInfo:(v,pw)=>`Waarde: ${num(v)}.${pw?` Actie: ${{peek:'bekijk een van je eigen kaarten',spy:'bekijk een kaart van een tegenstander',blind:'wissel twee kaarten zonder te kijken',king:'bekijk twee kaarten en kies dan of je wisselt'}[pw]}.`:''}`}});
 
 /* ---------- state ---------- */
 let cfg=store.get('cfg',{opp:3,lvl:1}), dealer=rnd(6);
@@ -397,7 +401,7 @@ function popScores(){
 opts('fOpp','opp',[1,2,3,4,5].map(n=>[n,n]),cfg.opp);
 opts('fLvl','lvl',[0,1,2].map(n=>[n,t('lvl'+n),'lvl'+n]),cfg.lvl);
 $('setup').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);cfg={opp:+d.get('opp'),lvl:+d.get('lvl')};store.set('cfg',cfg);play()};
-boot({name:'name',render,redraw(){$('deck').innerHTML=''},mood:()=>!G?'home':G.over?(G.won?'won':'last'):G.caller!=null?'last':'play'});
+boot({name:'name',render,cardInfo:c=>t('cardInfo',val(c),power(c)),redraw(){$('deck').innerHTML=''},mood:()=>!G?'home':G.over?(G.won?'won':'last'):G.caller!=null?'last':'play'});
 $('newBtn').onclick=home;
 }
 </script>

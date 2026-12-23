@@ -1,0 +1,43 @@
+# Publishes the games to https://pdeveltere.github.io/cambio/
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, 'games/**', 'shared/**', 'decks/**', .github/workflows/publish.yml]
+  workflow_dispatch:
+
+# One publish at a time. A running one finishes, and only the newest waiting one follows.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      # Only the games themselves go online, not the docs or notes.
+      - name: Collect the site
+        run: mkdir _site && cp -r index.html games shared decks _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # A separate job: right after the upload, in the same job, the deploy step could not find the package yet.
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
