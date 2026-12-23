@@ -8,6 +8,12 @@ the only external resource.
 
 - No pull requests in this repo. Work in a worktree branch, then land it on `main` directly.
 
+## Publishing
+
+`.github/workflows/publish.yml` puts `index.html` and `decks/` on https://pdeveltere.github.io/cambio/ after each push to
+`main` that changes them. If the game needs another file or folder, add it to the workflow, both in `paths` and in the
+copy step. To publish by hand: `gh workflow run publish.yml`.
+
 ## Layout of the script
 
 Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, themes, state, render,
