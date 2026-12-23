@@ -1,7 +1,13 @@
-# Cambio
+# Card games
 
-Play the card game Cambio (also known as Cabo, Pablo or Cactus) in the browser against one to five computer opponents.
+A collection of card games to play in the browser, in English and Dutch.
+
+| Game     | Also known as            | Players                                   |
+|----------|--------------------------|-------------------------------------------|
+| Cambio   | Cabo, Pablo, Cactus      | You against one to five computer players  |
+| Manille  | Manillen                 | You and a computer partner against two    |
+| Patience | Klondike, solitaire      | One                                       |
 
 Play online at https://pdeveltere.github.io/cambio/, or open `index.html` locally. There is no build step and nothing to install.
 
-Rules follow [cambiocardgame.com](https://cambiocardgame.com/). This is an unofficial fan-made version. Where that page leaves a rule open, the game's Rules screen says what this version does.
+Each game's Rules screen explains the rules and says what this version does where they differ from table to table. These are unofficial fan-made versions.

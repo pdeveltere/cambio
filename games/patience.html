@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patience</title>
+<meta name="description" content="Play patience (Klondike solitaire) in the browser, turning one or three cards. With undo, drag and drop, and keyboard play.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Baloo+2:wght@700&family=Cinzel:wght@700&family=Figtree:wght@500;700&family=Jersey+10&family=Righteous&display=swap">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+#table{--w:min(12.4vw,11.5vh,92px);--gap:min(1.6vw,14px);justify-content:flex-start;padding:12px 4px;gap:16px}
+#top,#cols{display:grid;grid-template-columns:repeat(7,var(--w));gap:var(--gap);justify-content:center}
+#top .slot,#cols .slot{position:relative}
+#top .c,#cols .c{position:absolute;left:0;top:0}
+#table .c.up{touch-action:none}
+#table .spot{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;background:none;color:#fff;opacity:.55;border-radius:inherit;font:400 calc(var(--w)*.5)/1 var(--disp)}
+#table .spot.can{opacity:1;box-shadow:0 0 0 3px var(--sun)}
+#table #deckBtn{position:absolute;inset:0}
+#count{position:absolute;bottom:7%;left:50%;translate:-50% 0;padding:1px 8px;border-radius:9px;background:#000a;font-size:max(13px,calc(var(--w)*.2));line-height:1.3;pointer-events:none}
+#cols{margin-top:8px;align-items:start}
+#talk{margin-top:auto}
+#say{min-height:0!important}
+/* cards in a pile must stay above the ones they cover, and a swaying pile is hard to read */
+#table .f{animation:none!important}
+.c.drag{pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+<main id="start">
+  <div>
+    <h1 data-t="headline"></h1>
+    <p data-t="intro"></p>
+    <form id="setup">
+      <fieldset id="fDraw"><legend data-t="drawHow"></legend></fieldset>
+      <button class="b go" data-t="deal"></button>
+    </form>
+  </div>
+  <div class="fan" data-fan="KS QH JC TD" aria-hidden="true"></div>
+</main>
+<main id="table" hidden>
+  <div id="top"></div>
+  <div id="cols"></div>
+  <div id="talk"><p id="say" aria-live="polite"></p><div id="acts"></div></div>
+</main>
+</div>
+<dialog id="rules" data-ta="rules"><div lang="en">
+<h2>How to play</h2>
+<p>Move all 52 cards to the four foundations at the top right. Each foundation holds one suit, built up from ace to king.</p>
+<h3>The columns</h3>
+<p>Build the seven columns down in alternating colours: a black 7 goes on a red 8. You can move a run of face-up cards together. When a face-down card becomes the last of its column, it turns over. Only a king, or a run that starts with a king, can go to an empty column.</p>
+<h3>The deck</h3>
+<p>Tap the deck to turn over one or three cards, whichever you chose. Only the top card of the turned pile is in play. When the deck is empty, tap it to use the turned cards again, as often as you like.</p>
+<h3>Moving cards</h3>
+<p>Drag a card, or tap it and then tap where it should go. Tap a card twice to send it to the best place. You can also take a card back from a foundation.</p>
+<h3>Choices this version makes</h3>
+<p>This is Klondike, the best-known patience. There is no score and no time limit, and you can undo every move. Not every deal can be won.</p>
+</div>
+<div lang="nl" hidden>
+<h2>Zo speel je</h2>
+<p>Breng alle 52 kaarten naar de vier eindstapels rechtsboven. Elke eindstapel krijgt één soort, van aas tot heer.</p>
+<h3>De kolommen</h3>
+<p>In de zeven kolommen leg je kaarten aflopend, om en om rood en zwart: een zwarte 7 past op een rode 8. Je mag een rij open kaarten samen verplaatsen. Wordt een gesloten kaart de laatste van haar kolom, dan gaat ze open. Alleen een heer, of een rij die met een heer begint, mag naar een lege kolom.</p>
+<h3>De stapel</h3>
+<p>Tik op de stapel om één of drie kaarten te draaien, naargelang je keuze. Alleen de bovenste gedraaide kaart mag je spelen. Is de stapel leeg, tik er dan op om de gedraaide kaarten opnieuw te gebruiken, zo vaak je wilt.</p>
+<h3>Kaarten verplaatsen</h3>
+<p>Sleep een kaart, of tik erop en tik daarna op de plaats waar ze heen moet. Tik twee keer op een kaart om ze naar de beste plaats te sturen. Je mag ook een kaart van een eindstapel terugnemen.</p>
+<h3>Keuzes in deze versie</h3>
+<p>Dit is Klondike, de bekendste patience. Er zijn geen punten en er is geen tijdslimiet, en je kunt elke zet ongedaan maken. Niet elk spel is te winnen.</p>
+</div></dialog>
+<script src="../shared/kit.js"></script>
+<script>
+{
+/* ---------- languages: every visible text lives here or in the two rules blocks ---------- */
+addText({
+en:{name:'Patience',title:'Patience card game',headline:'Ace to king, four times',intro:'Uncover the seven columns and build every suit from ace to king. Undo as much as you like.',
+ drawHow:'Cards per turn',begin:'Build each suit from ace to king.',moves:n=>n===1?'1 move':n+' moves',picked:c=>`You picked the ${nameOf(c)}. Tap where it should go, or tap it again for the best place.`,
+ nowhere:c=>`There is no place for the ${nameOf(c)} now.`,won:n=>`You did it, in ${n} moves.`,undo:'Undo',finish:'Finish',
+ deck:n=>`Deck, ${n} cards. Turn over`,refill:'Deck is empty. Use the turned cards again',col:n=>`column ${n}`,emptyCol:n=>`Column ${n}, empty`,found:'foundation',emptyFound:n=>`Foundation ${n}, empty`,waste:'turned pile'},
+nl:{name:'Patience',title:'Patience kaartspel',headline:'Vier keer van aas tot heer',intro:'Maak de zeven kolommen vrij en bouw elke soort op van aas tot heer. Zetten ongedaan maken mag zo vaak je wilt.',
+ drawHow:'Kaarten per keer',begin:'Bouw elke soort op van aas tot heer.',moves:n=>n===1?'1 zet':n+' zetten',picked:c=>`Je koos ${nameOf(c)}. Tik op de plaats waar de kaart heen moet, of tik er nog eens op voor de beste plaats.`,
+ nowhere:c=>`Er is nu geen plaats voor ${nameOf(c)}.`,won:n=>`Gelukt, in ${n} zetten.`,undo:'Ongedaan maken',finish:'Maak af',
+ deck:n=>`Stapel, ${n} kaarten. Draai om`,refill:'De stapel is leeg. Gebruik de gedraaide kaarten opnieuw',col:n=>`kolom ${n}`,emptyCol:n=>`Kolom ${n}, leeg`,found:'eindstapel',emptyFound:n=>`Eindstapel ${n}, leeg`,waste:'gedraaide kaarten'}});
+
+/* ---------- state ----------
+   G.piles holds every pile: stock, waste, f0 to f3 (foundations) and c0 to c6 (columns). The last card is on top.
+   G.up has the ids of the open cards in the columns, G.sel is the picked card and G.past the earlier positions. */
+let cfg=store.get('patience',{draw:1});
+const FOUND=[0,1,2,3].map(n=>'f'+n),COLS=[0,1,2,3,4,5,6].map(n=>'c'+n);
+const last=a=>a[a.length-1];
+const isUp=(k,c)=>k[0]==='c'?G.up.has(c.id):k!=='stock';
+const pileOf=c=>Object.keys(G.piles).find(k=>G.piles[k].includes(c));
+/* the cards that move along when you take this one, or null when it can't move */
+function runFrom(c){
+  const k=pileOf(c),a=G.piles[k],i=a.indexOf(c);
+  if(k==='stock'||!isUp(k,c)||k[0]!=='c'&&c!==last(a))return null;
+  return a.slice(i);
+}
+function fits(run,k){
+  const c=run[0],on=last(G.piles[k]);
+  if(k[0]==='f')return run.length===1&&(on?on.s===c.s&&c.r===on.r+1:c.r===1);
+  if(k[0]==='c')return on?red(on)!==red(c)&&on.r===c.r+1:c.r===13;
+  return false;
+}
+/* foundation first, then a column with cards, then an empty column. A king that already starts a column stays. */
+function bestPlace(run){
+  const from=pileOf(run[0]),bare=from[0]==='c'&&G.piles[from][0]===run[0];
+  return [...from[0]==='f'?[]:FOUND,...COLS.filter(k=>G.piles[k].length),...bare?[]:COLS.filter(k=>!G.piles[k].length)].find(k=>k!==from&&fits(run,k));
+}
+const canFinish=()=>!G.over&&!G.piles.stock.length&&!G.piles.waste.length&&COLS.every(k=>G.piles[k].every(c=>G.up.has(c.id)));
+
+/* ---------- moves ---------- */
+function remember(){G.past.push({piles:Object.fromEntries(Object.entries(G.piles).map(([k,a])=>[k,[...a]])),up:new Set(G.up)});G.moves++;G.sel=null}
+function move(run,k){
+  const from=pileOf(run[0]);
+  remember();
+  G.piles[from].splice(-run.length);G.piles[k].push(...run);
+  if(k[0]==='c')run.forEach(c=>G.up.add(c.id));
+  if(from[0]==='c'&&G.piles[from].length)G.up.add(last(G.piles[from]).id);
+  if(FOUND.every(f=>G.piles[f].length===13)){G.over=true;say('won',G.moves);sky()}else say('moves',G.moves);
+  render();
+}
+function turn(){
+  const {stock,waste}=G.piles;
+  if(!stock.length&&!waste.length)return;
+  remember();
+  if(stock.length)waste.push(...stock.splice(-G.draw).reverse());
+  else stock.push(...waste.splice(0).reverse());
+  say('moves',G.moves);render();
+}
+function undo(){
+  const p=G.past.pop();if(!p)return;
+  G.piles=p.piles;G.up=p.up;G.moves++;G.sel=null;say('moves',G.moves);render();
+}
+async function finish(){
+  const g=G;g.busy=true;
+  while(!g.over){const c=COLS.map(k=>last(g.piles[k])).find(c=>c&&FOUND.some(f=>fits([c],f)));if(!c)break;move([c],FOUND.find(f=>fits([c],f)));await wait(110)}
+  g.busy=false;
+}
+function pick(c){
+  const run=runFrom(c),to=pileOf(c);
+  if(G.sel){
+    const held=runFrom(G.sel);
+    if(G.sel!==c&&fits(held,to))return move(held,to);
+    if(G.sel===c){const k=bestPlace(run);if(k)return move(run,k);G.sel=null;say('nowhere',c);return render()}
+  }
+  G.sel=run?c:null;
+  if(run)say('picked',c);else say('moves',G.moves);
+  render();
+}
+
+/* ---------- render ---------- */
+const boxes={};
+function build(){
+  $('top').innerHTML=$('cols').innerHTML='';
+  const add=(k,at,col)=>{const d=document.createElement('div');d.className='slot';d.dataset.pile=k;if(col)d.style.gridColumn=col;d.innerHTML='<button type="button" class="spot"></button>';$(at).append(d);boxes[k]=d};
+  add('stock','top',1);add('waste','top',2);FOUND.forEach((k,i)=>add(k,'top',4+i));COLS.forEach(k=>add(k,'cols'));
+  boxes.waste.style.boxShadow=boxes.waste.style.background='none';boxes.waste.firstChild.hidden=true;
+}
+function fill(k,cards){
+  const box=boxes[k],want=cards.map(elOf);
+  box.querySelectorAll('.c[data-id]').forEach(e=>{if(!want.includes(e))e.remove()});
+  /* order in the page follows the pile, so tabbing does too */
+  want.forEach((e,i)=>{if(box.querySelectorAll('.c[data-id]')[i]!==e)box.append(e)});
+}
+function render(){
+  const g=G,before=places(),focus=document.activeElement,stockBox=boxes.stock.getBoundingClientRect(),w=stockBox.width;
+  const held=g.sel&&runFrom(g.sel),shown=[];
+  for(const k of ['waste',...FOUND,...COLS]){
+    const a=g.piles[k],cards=k==='waste'?a.slice(-Math.max(3,g.draw)):k[0]==='f'?a.slice(-2):a;
+    fill(k,cards);
+    let y=0;
+    /* long columns close up to stay on the screen */
+    const downs=cards.filter(c=>!isUp(k,c)).length,ups=cards.length-downs-1;
+    const room=Math.max(innerHeight-(boxes.c0.getBoundingClientRect().top+scrollY)-w*1.4-90,w*2.2),step=Math.max(w*.2,Math.min(w*.4,(room-downs*w*.16)/Math.max(ups,1)));
+    cards.forEach((c,i)=>{
+      const e=elOf(c),up=isUp(k,c),was=e.classList.contains('up'),run=up&&runFrom(c);
+      e.className='c'+(up?' up':'')+(held?.includes(c)?' look':held&&i===cards.length-1&&fits(held,k)?' can':'');
+      e.tabIndex=run||held&&i===cards.length-1?0:-1;
+      e.style.top=k[0]==='c'?y+'px':'';e.style.left=k==='waste'&&g.draw>1?i*w*.3+'px':'';
+      y+=up?step:w*.16;
+      e.style.zIndex=i;
+      e.setAttribute('aria-label',(up?nameOf(c):t('faceDown'))+', '+(k==='waste'?t('waste'):k[0]==='f'?t('found'):t('col',+k[1]+1)));
+      shown.push({e,z:i,id:c.id,flip:was!==up});
+    });
+    if(k[0]==='c')boxes[k].style.height=cards.length?y-step+w*1.4+'px':'';
+    const spot=boxes[k].firstChild;
+    spot.tabIndex=cards.length?-1:0;spot.classList.toggle('can',!!held&&!cards.length&&fits(held,k));
+    spot.setAttribute('aria-label',t(k[0]==='f'?'emptyFound':'emptyCol',+k[1]+1));if(k[0]==='f')spot.textContent='A';
+  }
+  const n=g.piles.stock.length;
+  boxes.stock.innerHTML=(n?`<button type="button" class="c" id="deckBtn"><span class="f back">${THEMES[theme].deck.back}</span></button>`:'<button type="button" class="spot" id="deckBtn">↻</button>')+`${n?`<span id="count" aria-hidden="true">${n}</span>`:''}`;
+  $('deckBtn').setAttribute('aria-label',n?t('deck',n):t('refill'));
+  shown.forEach(o=>{glide(o.e,before.get(o.id)||stockBox,o.z);if(o.flip)flipOver(o.e)});
+  const btn=(id,k,go,f)=>{const b=document.createElement('button');b.className='b'+(go?' go':'');b.id=id;b.dataset.t=k;b.textContent=t(k);b.onclick=f;return b};
+  $('acts').replaceChildren(...g.over?[btn('again','again',1,play),btn('change','change',0,home)]:[...canFinish()&&!g.busy?[btn('finBtn','finish',1,finish)]:[],...g.past.length&&!g.busy?[btn('undoBtn','undo',0,undo)]:[]]);
+  if(focus?.id&&!focus.isConnected)$(focus.id)?.focus();
+  else if(focus?.isConnected&&focus!==document.activeElement)focus.focus();
+}
+
+/* ---------- tapping and dragging ---------- */
+const live=()=>G&&!G.over&&!G.busy;
+let drag=null,justDragged=false;
+$('table').addEventListener('click',ev=>{
+  if(justDragged){justDragged=false;return}
+  if(!live())return;
+  if(ev.target.closest('#deckBtn'))return turn();
+  const e=ev.target.closest('.c[data-id]');if(e)return pick(e.card);
+  const k=ev.target.closest('[data-pile]')?.dataset.pile;
+  if(!G.sel)return;
+  const run=runFrom(G.sel);
+  if(k&&!G.piles[k].length&&fits(run,k))return move(run,k);
+  if(!ev.target.closest('button')||k){G.sel=null;say('moves',G.moves);render()}
+});
+$('table').addEventListener('pointerdown',ev=>{
+  justDragged=false;
+  const e=ev.target.closest('.c[data-id]');if(drag||!e||ev.button||!live())return;
+  const run=runFrom(e.card);if(run)drag={run,x:ev.clientX,y:ev.clientY,id:ev.pointerId,on:false};
+});
+addEventListener('pointermove',ev=>{
+  if(!drag||ev.pointerId!==drag.id)return;
+  const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+  if(!drag.on){
+    if(Math.hypot(dx,dy)<7)return;
+    drag.on=true;
+    if(G.sel){G.sel=null;render()}
+  }
+  drag.run.forEach((c,i)=>{const e=elOf(c);e.getAnimations().forEach(a=>a.cancel());e.classList.add('drag');e.style.zIndex=60+i;e.style.transform=`translate(${dx}px,${dy}px)`});
+});
+function drop(ev,cancelled){
+  if(!drag||ev.pointerId!==drag.id)return;
+  const {run,on}=drag;drag=null;if(!on)return;
+  justDragged=true;setTimeout(()=>justDragged=false,50);
+  const a=elOf(run[0]).getBoundingClientRect(),from=pileOf(run[0]);
+  /* the pile that the first card covers most */
+  const over=k=>{const b=boxes[k].getBoundingClientRect();return Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom+a.height*.4)-Math.max(a.top,b.top))};
+  const to=!cancelled&&G&&[...FOUND,...COLS].filter(k=>k!==from&&over(k)>0&&fits(run,k)).sort((x,y)=>over(y)-over(x))[0];
+  const old=new Map(run.map(c=>[c,elOf(c).getBoundingClientRect()]));
+  const home=()=>run.forEach(c=>{const e=elOf(c);e.classList.remove('drag');e.style.transform=''});
+  if(to){
+    /* render() measures the old places itself, so the cards must still be where the player let go */
+    move(run,to);home();
+  }else{home();render()}
+  run.forEach(c=>{const e=elOf(c);glide(e,old.get(c),[...e.parentNode.querySelectorAll('.c[data-id]')].indexOf(e))});
+}
+addEventListener('pointerup',ev=>drop(ev,false));addEventListener('pointercancel',ev=>drop(ev,true));
+addEventListener('keydown',ev=>{if(live()&&(ev.metaKey||ev.ctrlKey)&&!ev.shiftKey&&ev.key.toLowerCase()==='z'&&!document.querySelector('dialog[open]')){ev.preventDefault();undo()}});
+addEventListener('resize',()=>{if(G)render()});
+
+/* ---------- setup ---------- */
+function play(){
+  clearCards();build();
+  let id=0;const deck=[];for(let s=0;s<4;s++)for(let r=1;r<14;r++)deck.push({r,s,id:id++});
+  const stock=shuffle(deck),piles={stock,waste:[]};
+  FOUND.forEach(k=>piles[k]=[]);COLS.forEach((k,i)=>piles[k]=stock.splice(-(i+1)));
+  G={piles,up:new Set(COLS.map(k=>last(piles[k]).id)),sel:null,past:[],moves:0,draw:cfg.draw,over:false,busy:false};
+  showTable(true);say('begin');render();
+}
+function home(){G=null;showTable(false)}
+opts('fDraw','draw',[1,3].map(n=>[n,n]),cfg.draw);
+$('setup').onsubmit=e=>{e.preventDefault();cfg={draw:+new FormData(e.target).get('draw')};store.set('patience',cfg);play()};
+boot({name:'name',render,mood:()=>!G?'home':G.over?'won':'play'});
+$('newBtn').onclick=home;
+}
+</script>
+</body>
+</html>

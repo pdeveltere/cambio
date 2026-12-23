@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manille card game</title>
+<meta name="description" content="Play manille (manillen), the Belgian trick-taking game, in the browser. You and a computer partner against two computer opponents, with trumps, no trump and doubling.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Baloo+2:wght@700&family=Cinzel:wght@700&family=Figtree:wght@500;700&family=Jersey+10&family=Righteous&display=swap">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+#info{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:0;text-align:center}
+#info b{font-size:1.15em}
+#opps{--w:clamp(20px,4vh,32px);flex-wrap:nowrap}
+#opps .seat{flex:0 1 240px}
+#opps .hand{display:flex;justify-content:center;width:100%;min-height:calc(var(--w)*1.4)}
+#opps .hand .c{flex:none;margin-left:calc(var(--w)*-.55)}#opps .hand .c:first-child{margin-left:0}
+#opps .c{pointer-events:none}
+/* 24 swaying cards are too many moving layers: the browser stops painting some of them */
+#opps .f{animation:none!important}
+.who small{font-size:.8em;opacity:.85}
+.who{flex-wrap:wrap;justify-content:center;white-space:normal;text-align:center}
+#trick{display:grid;grid-template-columns:repeat(3,var(--w));grid-template-rows:repeat(2,calc(var(--w)*1.4));gap:6px;justify-content:center;--w:clamp(48px,9vh,82px)}
+#trick .slot:nth-child(1){grid-area:2/2}#trick .slot:nth-child(2){grid-area:1/1/3/2;align-self:center}
+#trick .slot:nth-child(3){grid-area:1/2}#trick .slot:nth-child(4){grid-area:1/3/3/4;align-self:center}
+#me{--w:clamp(60px,12vh,108px)!important}
+#me .seat{width:100%}
+#me .hand{display:flex;justify-content:center;width:100%;gap:0;min-height:calc(var(--w)*1.4)}
+#me .slot{flex:0 1 calc(var(--w) + 5px);box-shadow:none;background:none}
+#me .slot:last-child{flex-shrink:0;width:var(--w)}
+#me .c.can{transform:translateY(-6px)}
+@media(max-width:560px){.who svg{display:none}#opps{gap:2px}#opps .seat{padding-inline:2px}#opps .hand .c{margin-left:calc(var(--w)*-.78)}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+<main id="start">
+  <div>
+    <h1 data-t="headline"></h1>
+    <p data-t="intro"></p>
+    <form id="setup">
+      <fieldset id="fGoal"><legend data-t="goal"></legend></fieldset>
+      <fieldset id="fLvl"><legend data-t="level"></legend></fieldset>
+      <button class="b go" data-t="deal"></button>
+    </form>
+  </div>
+  <div class="fan" data-fan="TH AS KD QC" aria-hidden="true"></div>
+</main>
+<main id="table" hidden>
+  <p id="info"></p>
+  <div id="opps"></div>
+  <div id="trick"></div>
+  <div id="talk"><p id="say" aria-live="polite"></p><div id="acts"></div></div>
+  <div id="me"></div>
+</main>
+</div>
+<dialog id="rules" data-ta="rules"><div lang="en">
+<h2>How to play</h2>
+<p>You and your partner across the table play against the other two. Win tricks with valuable cards in them. The deck has 32 cards, 7 to ace, and everyone gets eight.</p>
+<h3>Card values</h3>
+<p>The ten, called the manille, is the highest card of every suit. After it come ace, king, queen, jack, 9, 8 and 7.</p>
+<div class="vals"><div><b>5</b>Ten</div><div><b>4</b>Ace</div><div><b>3</b>King</div><div><b>2</b>Queen</div><div><b>1</b>Jack</div><div><b>0</b>9, 8, 7</div></div>
+<h3>Trump</h3>
+<p>The dealer chooses a trump suit, or no trump, which doubles the score. The other side may then double, and the dealer’s side may double again. A deal never counts more than four times.</p>
+<h3>Playing a trick</h3>
+<p>The player to the dealer’s left leads the first trick. The winner of a trick leads the next.</p>
+<ul><li>Follow suit if you can.</li><li>If an opponent is winning the trick, play a higher card of the suit if you can.</li><li>If you can’t follow suit and an opponent is winning, trump if you can, higher than any trump already played.</li><li>If your partner is winning, you don’t have to beat the card or trump.</li><li>Don’t play a trump lower than the winning trump, unless you have nothing else to play or trump was led.</li></ul>
+<h3>Scoring</h3>
+<p>There are 60 points in a deal. The side with more than 30 scores what it has above 30, times the doubles. Win all eight tricks and the 30 becomes 60. At 30 each nobody scores, and the next deal counts double. The first side to reach the target wins the game.</p>
+<h3>Choices this version makes</h3>
+<p>The target is 61 or 101. The cards are dealt at random and not in packets. You may double as long as the deal counts less than four times. When your last card is the only one left, it plays itself.</p>
+<p>Rules follow <a href="https://www.pagat.com/manille/manillen.html">pagat.com</a> and <a href="https://nl.wikipedia.org/wiki/Manillen">Dutch Wikipedia</a>. Many cafés have rules of their own.</p>
+</div>
+<div lang="nl" hidden>
+<h2>Zo speel je</h2>
+<p>Jij en je maat aan de overkant spelen tegen de andere twee. Win slagen met waardevolle kaarten erin. Er zijn 32 kaarten, van 7 tot aas, en iedereen krijgt er acht.</p>
+<h3>Waarde van de kaarten</h3>
+<p>De tien, de manille, is de hoogste kaart van elke soort. Daarna komen aas, heer, vrouw, boer, 9, 8 en 7.</p>
+<div class="vals"><div><b>5</b>Tien</div><div><b>4</b>Aas</div><div><b>3</b>Heer</div><div><b>2</b>Vrouw</div><div><b>1</b>Boer</div><div><b>0</b>9, 8, 7</div></div>
+<h3>Troef</h3>
+<p>De deler kiest een troefsoort, of zonder troef, en dan telt de score dubbel. Daarna mag de tegenpartij kloppen (verdubbelen), en de partij van de deler mag tegenkloppen. Een spel telt nooit meer dan vier keer.</p>
+<h3>Een slag spelen</h3>
+<p>De speler links van de deler komt uit in de eerste slag. Wie een slag wint, komt uit in de volgende.</p>
+<ul><li>Volg als je kunt.</li><li>Ligt een tegenstander aan de winst, speel dan een hogere kaart van de soort als je kunt.</li><li>Kun je niet volgen en ligt een tegenstander aan de winst, koop dan met een troef als je kunt, hoger dan elke troef die al ligt.</li><li>Ligt je maat aan de winst, dan hoef je niet hoger te spelen of te kopen.</li><li>Speel geen troef die lager is dan de winnende troef, tenzij je niets anders kunt spelen of troef gevraagd is.</li></ul>
+<h3>Punten</h3>
+<p>In elk spel zitten 60 punten. De partij met meer dan 30 krijgt wat ze boven 30 heeft, maal de verdubbelingen. Win je alle acht slagen, dan wordt de 30 een 60. Bij 30 gelijk scoort niemand en telt het volgende spel dubbel. Wie het eerst het doel haalt, wint.</p>
+<h3>Keuzes in deze versie</h3>
+<p>Het doel is 61 of 101. De kaarten worden willekeurig gedeeld en niet in pakjes. Je mag kloppen zolang het spel minder dan vier keer telt. Je allerlaatste kaart wordt vanzelf gespeeld.</p>
+<p>De regels volgen <a href="https://www.pagat.com/manille/manillen.html">pagat.com</a> (Engels) en <a href="https://nl.wikipedia.org/wiki/Manillen">Wikipedia</a>. Veel cafés hebben eigen regels.</p>
+</div></dialog>
+<script src="../shared/kit.js"></script>
+<script>
+{
+/* ---------- languages: every visible text lives here or in the two rules blocks ---------- */
+const NONE=4; /* no trump */
+const MARK='♠♥♣♦';
+const suitText=s=>s===NONE?t('noTrump'):`${MARK[s]} ${SN[lang][s]}`;
+addText({
+en:{name:'Manille',title:'Manille card game',headline:'The ten beats the ace',intro:'You and your partner against the rest of the table. Choose trumps, win the tricks that matter and get past 30 of the 60 points.',
+ goal:'Play to',partner:'partner',dealer:'Dealer',noTrump:'no trump',
+ us:'We',them:'They',tricks:(a,b)=>`This deal: ${a}–${b}`,trump:s=>`Trump: ${suitText(s)}`,times:n=>`Counts ×${n}`,
+ trump0:'♠ Spades',trump1:'♥ Hearts',trump2:'♣ Clubs',trump3:'♦ Diamonds',trump4:'No trump, ×2',
+ choose:'You deal. Choose trumps from your eight cards.',choosing:p=>`${bot(p)} deals and chooses trumps.`,chose:(p,s)=>`${p?bot(p)+' chooses':'You choose'} ${suitText(s)}.`,
+ mayDouble:(p,s)=>`${bot(p)} chose ${suitText(s)}. Do you want to double?`,mayRedouble:p=>`${bot(p)} doubles. Do you want to double again?`,
+ double:'Double',pass:'No, play',doubles:p=>`${p?bot(p)+' doubles':'You double'}. This deal counts more.`,redoubles:p=>`${p?bot(p)+' doubles':'You double'} again. This deal counts four times.`,
+ lead:'You lead. Play any card.',turn:'Your turn. Play one of the raised cards.',thinking:p=>`${bot(p)} is thinking.`,
+ mustFollow:s=>`You have to follow suit: play ${SN.en[s]}.`,mustBeat:'An opponent is winning. You have to play a higher card.',mustTrump:'You can’t follow suit, so you have to trump.',mustOver:'You have to play a higher trump.',noUnder:'You can’t play a trump lower than the winning one.',
+ wins:(p,n)=>`${p?bot(p)+' wins':'You win'} the trick, worth ${n}.`,
+ tie:'30 each. Nobody scores, and the next deal counts double.',
+ dealt:(us,a,gain,all)=>`${us?'You win':'They win'} the deal ${a}–${60-a}${all?', with every trick':''}. That gives ${us?'you':'them'} ${gain}.`,
+ result:(us,a,b)=>`${us?`You and ${bot(2)} win`:`${bot(1)} and ${bot(3)} win`} the game, ${a}–${b}.`,next:'Next deal',
+ mine:'your hand',inTrick:p=>p?`played by ${bot(p)}`:'played by you',cardsLeft:(p,n)=>`${bot(p)}, ${n} cards`},
+nl:{name:'Manillen',title:'Manillen kaartspel',headline:'De tien klopt het aas',intro:'Jij en je maat tegen de rest van de tafel. Kies troef, win de slagen die tellen en haal meer dan 30 van de 60 punten.',
+ goal:'Speel tot',partner:'maat',dealer:'Deler',noTrump:'zonder troef',
+ us:'Wij',them:'Zij',tricks:(a,b)=>`Dit spel: ${a}–${b}`,trump:s=>s===NONE?'Zonder troef':`Troef: ${suitText(s)}`,times:n=>`Telt ×${n}`,
+ trump0:'♠ Schoppen',trump1:'♥ Harten',trump2:'♣ Klaveren',trump3:'♦ Ruiten',trump4:'Zonder troef, ×2',
+ choose:'Jij deelt. Kies troef op basis van je acht kaarten.',choosing:p=>`${bot(p)} deelt en kiest troef.`,chose:(p,s)=>`${p?bot(p)+' kiest':'Je kiest'} ${suitText(s)}.`,
+ mayDouble:(p,s)=>`${bot(p)} koos ${suitText(s)}. Wil je kloppen?`,mayRedouble:p=>`${bot(p)} klopt. Wil je tegenkloppen?`,
+ double:'Klop',pass:'Nee, speel',doubles:p=>`${p?bot(p)+' klopt':'Je klopt'}. Dit spel telt meer.`,redoubles:p=>`${p?bot(p)+' klopt':'Je klopt'} tegen. Dit spel telt vier keer.`,
+ lead:'Jij komt uit. Speel een kaart naar keuze.',turn:'Jij bent aan de beurt. Speel een van de verhoogde kaarten.',thinking:p=>`${bot(p)} denkt na.`,
+ mustFollow:s=>`Je moet volgen: speel ${SN.nl[s]}.`,mustBeat:'Een tegenstander ligt aan de winst. Je moet een hogere kaart spelen.',mustTrump:'Je kunt niet volgen, dus je moet kopen met een troef.',mustOver:'Je moet een hogere troef spelen.',noUnder:'Je mag geen troef spelen die lager is dan de winnende.',
+ wins:(p,n)=>`${p?bot(p)+' wint':'Je wint'} de slag, goed voor ${n}.`,
+ tie:'30 gelijk. Niemand scoort en het volgende spel telt dubbel.',
+ dealt:(us,a,gain,all)=>`${us?'Jullie winnen':'Zij winnen'} dit spel met ${a}–${60-a}${all?', met alle slagen':''}. Dat geeft ${us?'jullie':'hun'} ${gain}.`,
+ result:(us,a,b)=>`${us?`Jij en ${bot(2)} winnen`:`${bot(1)} en ${bot(3)} winnen`} de partij met ${a}–${b}.`,next:'Volgend spel',
+ mine:'jouw hand',inTrick:p=>p?`gespeeld door ${bot(p)}`:'gespeeld door jou',cardsLeft:(p,n)=>`${bot(p)}, ${n} kaarten`}});
+
+/* ---------- rules ----------
+   Players 0 to 3 sit clockwise. Player 2 is your partner; a player's side is p%2. A trick is a list of {p,c}. */
+const POW={7:0,8:1,9:2,11:3,12:4,13:5,1:6,10:7}, PTS={10:5,1:4,13:3,12:2,11:1};
+const pts=c=>PTS[c.r]||0;
+const force=(c,led,tr)=>c.s===tr?100+POW[c.r]:c.s===led?POW[c.r]:-1;
+const winner=(trick,tr)=>trick.reduce((a,b)=>force(b.c,trick[0].c.s,tr)>force(a.c,trick[0].c.s,tr)?b:a);
+/* the cards this player may play, and the text key for why the others are not allowed */
+function allowed(hand,trick,p,tr){
+  if(!trick.length)return {ok:hand};
+  const led=trick[0].c.s,w=winner(trick,tr),mate=w.p%2===p%2,best=force(w.c,led,tr),beats=c=>force(c,led,tr)>best;
+  const suit=hand.filter(c=>c.s===led);
+  if(suit.length){
+    const up=mate?[]:suit.filter(beats);
+    return up.length?{ok:up,why:'mustBeat'}:{ok:suit,why:'mustFollow'};
+  }
+  if(!mate){
+    const up=hand.filter(beats);if(up.length)return {ok:up,why:w.c.s===tr?'mustOver':'mustTrump'};
+  }
+  const rest=hand.filter(c=>c.s!==tr||beats(c));
+  return rest.length?{ok:rest,why:'noUnder'}:{ok:hand};
+}
+
+/* ---------- computer players ----------
+   They know their own hand, the cards played, and which suits a player no longer has. They deal the unseen cards at
+   random many times, play each deal out with simple rules, and take the choice that does best on average. */
+const LV=[{deals:3,slip:.25},{deals:4,slip:.08},{deals:50,slip:0}];
+/* a plain sensible card, used while playing a deal out */
+function simple(hand,trick,p,tr){
+  const {ok}=allowed(hand,trick,p,tr);if(ok.length===1)return ok[0];
+  const cost=c=>pts(c)*8+POW[c.r]+(c.s===tr)*20,low=a=>a.reduce((x,y)=>cost(y)<cost(x)?y:x);
+  if(!trick.length){const tens=ok.filter(c=>c.r===10);return tens.length&&Math.random()<.7?pickOne(tens):Math.random()<.5?low(ok):pickOne(ok)}
+  const led=trick[0].c.s,w=winner(trick,tr),best=force(w.c,led,tr);
+  const fat=a=>a.reduce((x,y)=>pts(y)-(y.s===tr)*6>pts(x)-(x.s===tr)*6?y:x);
+  const wins=ok.filter(c=>force(c,led,tr)>best);
+  if(w.p%2===p%2&&(trick.length===3||POW[w.c.r]>5||w.c.s===tr))return fat(ok);
+  if(wins.length)return trick.length===3?fat(wins):wins.reduce((x,y)=>force(y,led,tr)>force(x,led,tr)?y:x);
+  return low(ok);
+}
+/* plays a deal to the end and gives the points for side 0 */
+function playOut(hands,trick,p,tr,sum){
+  for(;;){
+    if(trick.length===4){const w=winner(trick,tr).p;if(w%2===0)sum+=trick.reduce((s,x)=>s+pts(x.c),0);trick=[];p=w}
+    if(!hands[p].length)return sum;
+    const c=simple(hands[p],trick,p,tr);
+    hands[p]=hands[p].filter(x=>x!==c);trick=[...trick,{p,c}];p=(p+1)%4;
+  }
+}
+/* the hands as player b could imagine them: only uses what b has seen */
+function imagine(b){
+  const seen=new Set([...G.hands[b],...G.played]),unseen=G.all.filter(c=>!seen.has(c)),others=[0,1,2,3].filter(p=>p!==b);
+  for(let go=0;;go++){
+    const room=others.map(p=>G.hands[p].length),hands=[[],[],[],[]];hands[b]=[...G.hands[b]];
+    const can=c=>others.map((p,i)=>i).filter(i=>room[i]&&(go>30||!G.out[others[i]].has(c.s)));
+    /* cards with the fewest possible owners first */
+    const cards=shuffle(unseen).sort((x,y)=>others.filter(p=>!G.out[p].has(x.s)).length-others.filter(p=>!G.out[p].has(y.s)).length);
+    if(cards.every(c=>{const o=can(c);if(!o.length)return false;
+      /* a player with more empty places is more likely to hold the card */
+      let n=rnd(o.reduce((s,i)=>s+room[i],0));const i=o.find(i=>(n-=room[i])<0);room[i]--;hands[others[i]].push(c);return true}))return hands;
+  }
+}
+function botCard(b){
+  const {ok}=allowed(G.hands[b],G.trick,b,G.trump),L=LV[cfg.lvl];
+  if(ok.length===1)return ok[0];
+  if(Math.random()<L.slip)return pickOne(ok);
+  const sum=ok.map(()=>0),side=b%2?-1:1;
+  for(let n=0;n<L.deals;n++){
+    const world=imagine(b);
+    ok.forEach((c,i)=>{const h=world.map(x=>[...x]);h[b]=h[b].filter(x=>x!==c);sum[i]+=side*playOut(h,[...G.trick,{p:b,c}],(b+1)%4,G.trump,0)});
+  }
+  return ok[sum.indexOf(Math.max(...sum))];
+}
+/* how far above 30 player b's side should end with this trump, on average */
+function hope(b,tr){
+  const n=LV[cfg.lvl].deals*2+10;let s=0;
+  for(let i=0;i<n;i++)s+=playOut(imagine(b),[],(G.dealer+1)%4,tr,0)-30;
+  return s/n*(b%2?-1:1);
+}
+function botTrump(b){
+  const h=[0,1,2,3,NONE].map(tr=>hope(b,tr)*(tr===NONE?2:1));
+  return h.indexOf(Math.max(...h));
+}
+const botDoubles=b=>hope(b,G.trump)>6;
+
+/* ---------- state ----------
+   M is the whole game: the score, the target and who deals. G is one deal: hands, the trick on the table, all cards
+   played, and out, the suits each player has shown they don't have. */
+let M=null,cfg=store.get('manille',{goal:61,lvl:1});
+const inHand=()=>[...G.hands[0]].sort((a,b)=>a.s-b.s||POW[a.r]-POW[b.r]);
+
+/* ---------- render ---------- */
+const seatEls=[];
+function build(){
+  $('opps').innerHTML=$('me').innerHTML='';$('trick').innerHTML='<div class="slot"></div>'.repeat(4);
+  for(let p=0;p<4;p++){const s=document.createElement('section');s.className='seat';s.innerHTML='<div class="who"></div><div class="hand"></div>';$(p?'opps':'me').append(s);seatEls[p]=s}
+}
+function render(){
+  const g=G,before=places(),focus=document.activeElement,a=g.asks[g.asks.length-1];
+  /* no trick yet while the dealer chooses, and on a phone the trump buttons need the room */
+  $('trick').hidden=g.trump==null;
+  const box=$('say').getBoundingClientRect(),start={left:box.left+box.width/2,top:box.top,width:40};
+  const legal=a?.play?allowed(g.hands[0],g.trick,0,g.trump).ok:[],shown=[];
+  const info=[`<span>${t('us')} <b>${M.score[0]}</b> – <b>${M.score[1]}</b> ${t('them')}</span>`];
+  if(g.trump!=null)info.push(`<span><b>${t('trump',g.trump)}</b></span>`);
+  if(g.mult>1)info.push(`<span>${t('times',g.mult)}</span>`);
+  if(g.played.length)info.push(`<span>${t('tricks',...g.pts)}</span>`);
+  $('info').innerHTML=info.join('');
+  seatEls.forEach((s,p)=>{
+    const [who,hand]=s.children;
+    s.classList.toggle('on',!g.over&&g.turn===p);
+    s.setAttribute('aria-label',p?t('cardsLeft',p,g.hands[p].length):t('you'));
+    const h=(p?face(BOTS[p-1]):'')+`<span>${p?bot(p):t('you')}${p===2?` <small>(${t('partner')})</small>`:''}</span>`+(g.dealer===p?`<i>${t('dealer')}</i>`:'');
+    if(who.dataset.h!==h){who.innerHTML=h;who.dataset.h=h}
+    if(p){put(hand,g.hands[p]);g.hands[p].forEach(c=>shown.push({c,up:false}));return}
+    const mine=inHand();
+    while(hand.children.length>mine.length)hand.lastChild.remove();
+    while(hand.children.length<mine.length){const d=document.createElement('div');d.className='slot';hand.append(d)}
+    mine.forEach((c,i)=>{put(hand.children[i],[c]);shown.push({c,up:true,mine:true})});
+  });
+  [...$('trick').children].forEach((slot,p)=>{const x=g.trick.find(x=>x.p===p);put(slot,x?[x.c]:[]);if(x)shown.push({c:x.c,up:true,by:p})});
+  shown.forEach(({c,up,mine,by})=>{
+    const e=elOf(c),was=e.classList.contains('up');
+    e.className='c'+(up?' up':'')+(legal.includes(c)?' can':'')+(g.win===c?' look':'');
+    e.tabIndex=mine?0:-1;
+    if(!up)e.setAttribute('aria-hidden','true');else e.removeAttribute('aria-hidden');
+    e.setAttribute('aria-label',up?`${nameOf(c)}, ${mine?t('mine'):t('inTrick',by)}`:t('faceDown'));
+    glide(e,before.get(c.id)||start);
+    if(was!==up)flipOver(e);
+  });
+  if(focus&&focus.isConnected&&focus!==document.activeElement)focus.focus();
+}
+$('me').addEventListener('click',ev=>{
+  const c=ev.target.closest('.c')?.card,a=G?.asks[G.asks.length-1];if(!c||!a?.play)return;
+  const {ok,why}=allowed(G.hands[0],G.trick,0,G.trump);
+  if(ok.includes(c))answer({c});else say(why,G.trick[0].c.s);
+});
+
+/* ---------- a game ---------- */
+async function play(){
+  M={score:[0,0],goal:cfg.goal,dealer:rnd(4),plat:false};
+  build();showTable(true);
+  while(Math.max(...M.score)<M.goal){
+    await deal();
+    if(Math.max(...M.score)<M.goal)await ask({msg:G.msg,btns:[['next','next',1]]});
+    M.dealer=(M.dealer+1)%4;
+  }
+  const us=M.score[0]>M.score[1];
+  G.over=true;G.won=us;G.asks=[];
+  await ask({msg:['result',us,...M.score],btns:[['again','again',1],['change','change']]}).then(r=>{if(r.v==='again')play();else home()});
+}
+async function deal(){
+  clearCards();
+  let id=0;const all=[];for(let s=0;s<4;s++)for(const r of [7,8,9,10,11,12,13,1])all.push({r,s,id:id++});
+  const mixed=shuffle(all);
+  const g=G={all,hands:[0,1,2,3].map(p=>mixed.slice(p*8,p*8+8)),trick:[],played:[],out:[0,1,2,3].map(()=>new Set),pts:[0,0],took:[0,0],dealer:M.dealer,turn:M.dealer,trump:null,mult:M.plat?2:1,win:null,asks:[],over:false};
+  M.plat=false;acts();sky();
+  await chooseTrump();
+  g.turn=(g.dealer+1)%4;
+  for(let n=0;n<8;n++){
+    for(let k=0;k<4;k++){
+      const p=g.turn;let c;
+      if(p){say('thinking',p);render();await wait(750);c=botCard(p)}
+      else if(g.hands[0].length===1){render();await wait(600);c=g.hands[0][0]}
+      else c=(await ask({msg:[g.trick.length?'turn':'lead'],play:true})).c;
+      if(g.trick.length&&c.s!==g.trick[0].c.s)g.out[p].add(g.trick[0].c.s);
+      g.hands[p]=g.hands[p].filter(x=>x!==c);g.trick.push({p,c});g.played.push(c);g.turn=(p+1)%4;
+      render();
+    }
+    const w=winner(g.trick,g.trump),sum=g.trick.reduce((s,x)=>s+pts(x.c),0);
+    g.turn=w.p;g.win=w.c;g.pts[w.p%2]+=sum;g.took[w.p%2]++;
+    say('wins',w.p,sum);render();await wait(1700);
+    g.trick=[];g.win=null;render();
+  }
+  g.turn=-1;
+  if(g.pts[0]===30){M.plat=true;say('tie')}
+  else{
+    const s=g.pts[0]>30?0:1,every=g.took[s]===8,gain=(every?60:g.pts[s]-30)*g.mult;
+    M.score[s]+=gain;say('dealt',!s,g.pts[s],gain,every);
+  }
+  render();
+}
+async function chooseTrump(){
+  const g=G,d=g.dealer;
+  if(d){say('choosing',d);render();await wait(1300);g.trump=botTrump(d)}
+  else g.trump=(await ask({msg:['choose'],btns:[0,1,2,3,NONE].map(s=>['trump'+s,s])})).v;
+  if(g.trump===NONE)g.mult*=2;
+  say('chose',d,g.trump);render();await wait(1500);
+  const offer=async(p,...m)=>g.mult<4&&(p?botDoubles(p):(await ask({msg:m,btns:[['pass','no',1],['double','yes']]})).v==='yes');
+  let by=null;
+  for(const p of [(d+1)%4,(d+3)%4])if(by==null&&await offer(p,'mayDouble',d,g.trump))by=p;
+  if(by==null)return;
+  g.mult*=2;say('doubles',by);render();await wait(1500);
+  /* when you are on the dealer's side, the answer is yours */
+  const back=d%2?d:0;
+  if(await offer(back,'mayRedouble',by)){g.mult*=2;say('redoubles',back);render();await wait(1500)}
+}
+function home(){G=null;showTable(false)}
+
+/* ---------- setup ---------- */
+opts('fGoal','goal',[61,101].map(n=>[n,n]),cfg.goal);
+opts('fLvl','lvl',[0,1,2].map(n=>[n,'','lvl'+n]),cfg.lvl);
+$('setup').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);cfg={goal:+d.get('goal'),lvl:+d.get('lvl')};store.set('manille',cfg);play()};
+boot({name:'name',render,mood:()=>!G?'home':G.over?(G.won?'won':'last'):'play'});
+$('newBtn').onclick=home;
+}
+</script>
+</body>
+</html>

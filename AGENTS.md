@@ -1,28 +1,56 @@
-# Cambio
+# Card games
 
-Browser card game: one human against one to five computer players. The game is in `index.html` (CSS, markup and script).
-Card pictures for picture decks are in `decks/`. There is no build step, dependency list or test suite. Google Fonts is
-the only external resource.
+A collection of card games for the browser, in English and Dutch: Cambio, Manille and Patience, played against computer
+players or alone. There is no build step, dependency list or test suite. Google Fonts is the only external resource. The
+repo is still called `cambio`, after the first game.
 
 ## Git
 
 - No pull requests in this repo. Work in a worktree branch, then land it on `main` directly.
 
-## Layout of the script
+## Layout
 
-Sections in `index.html` are marked with `/* ---------- name ---------- */` comments: languages, themes, state, render,
-moves, human turn, computer players, round, background and card effects, setup.
+| File                 | What it holds                                                                          |
+|----------------------|----------------------------------------------------------------------------------------|
+| `index.html`         | Home page: search, filter by kind, and one tile per game                               |
+| `shared/games.js`    | The catalogue: `GAMES` and `KINDS`                                                     |
+| `shared/kit.js`      | What games share: settings, languages, themes, decks, card elements, questions, header |
+| `shared/style.css`   | Shared layout and the table looks                                                      |
+| `games/<id>.html`    | One game: its own styles, markup, rules text and script                                |
+| `decks/`             | Card pictures for the picture decks                                                    |
 
-- `G` is the current round, or `null` on the start screen.
-- `store` keeps settings in `localStorage` with a `cambio-` prefix: `cfg` (setup choices), `lang` and
-  `theme`.
-- There are five themes, `balatro` (default), `classic`, `neon`, `sky` and `critters`, and two languages, English and
-  Dutch.
-- Player 0 is the human. The others are computer players, named in `BOTS`.
-- A card is `{r, s, id, know}`: `r` 0 is the joker and 1 to 13 are ace to king, odd suits are red, and `know` is the set
-  of players who have seen it. `val()` gives its points and `power()` its power.
-- A player's `cards` can contain `null` where a card was stuck. Use `slots(p)` to get only the real cards.
+Pages must also work when opened from disk, so the scripts are plain scripts, not modules. Everything in `kit.js` is
+visible to the game script. A game puts its own script in a `{ }` block, so its names can't clash.
+
+What the kit gives a game:
+
+- `G` is the current round, or `null` on the start screen. It needs `asks: []` when the game uses `ask()`.
+- `store` keeps settings in `localStorage` with a `cambio-` prefix: `lang`, `theme`, and one key per game (`cfg` is
+  Cambio's, for historical reasons). Don't rename the prefix, or players lose their settings.
+- A card is `{r, s, id}`: `r` 0 is the joker and 1 to 13 are ace to king, `s` is spades, hearts, clubs, diamonds, and odd
+  suits are red. `elOf(card)` gives its element.
 - `ask()` waits for the human's choice, and `answer()` resolves it. Questions stack in `G.asks`.
+- `places()` before a render and `glide()` after it make cards travel to their new place.
+- `boot()` runs last. It adds the header and the settings dialog, and takes the game's `render`, `redraw` and `mood`.
+
+Player 0 is the human. The others are computer players, named in `BOTS`.
+
+## Adding a game
+
+1. Add an entry to `GAMES` in `shared/games.js`, and a kind to `KINDS` if none fits.
+2. Make `games/<id>.html`. Copy the skeleton (start screen, table, rules dialog) from the closest game: `patience` for one
+   player, `manille` for tricks, `cambio` for hidden cards and reactions.
+3. Add the texts with `addText()` and write the rules dialog in both languages, with a "Choices this version makes" part.
+4. Name the game in `README.md` and in the description in `index.html`.
+
+## The games
+
+- Cambio follows [cambiocardgame.com](https://cambiocardgame.com/). Its cards also have `know`, the set of players who have
+  seen them. `val()` gives a card's points and `power()` its power. `cards` can contain `null` where a card was stuck: use
+  `slots(p)` to get only the real cards.
+- Manille follows [pagat.com](https://www.pagat.com/manille/manillen.html). `allowed()` decides which cards may be played.
+  Computer players deal the unseen cards at random (`imagine()`) and play those deals out.
+- Patience is Klondike, turning one or three cards. `G.piles` holds every pile.
 
 ## Themes and decks
 
@@ -30,7 +58,7 @@ moves, human turn, computer players, round, background and card effects, setup.
 languages, a `deck` and a `table` (the look around the cards).
 
 `balatro` and `classic` are picture decks from `decks/`. `neon`, `sky` and `critters` are our own designs, drawn as SVG in
-the script with `drawnDeck()`.
+`shared/kit.js` with `drawnDeck()`.
 
 To add a picture deck:
 
@@ -49,22 +77,23 @@ corner letters bigger, changed the colours, and added the word "Joker". Its corn
 
 ## Rules to keep
 
-- Computer players may only use what they have seen. Decide with `est()` or check `know` first; never read an unseen
-  card's rank or value.
-- When a card is seen, record it with `know()`. Showing it to the human also needs `G.show`.
+- Computer players may only use what they have seen. In Cambio, decide with `est()` or check `know` first. In Manille, go
+  through `imagine()`; never read another player's `G.hands`, except its length.
+- In Cambio, when a card is seen, record it with `know()`. Showing it to the human also needs `G.show`.
 - In async code, use `wait()` for pauses. It pauses while the rules or settings are open, and never resolves once
   the round is replaced, so an old round can't act on a new one. In a `setTimeout`, compare `G` with the saved round
   before rendering.
-- Add every visible text and `aria-label` in both English and Dutch, in `TEXT` or the two rules blocks. Read it with
+- Add every visible text and `aria-label` in both English and Dutch, with `addText()` or in the two rules blocks. Read it with
   `t(key)`. Pass message keys and values to `say()`, not finished text, so a language change can rewrite the message.
-- The game follows [cambiocardgame.com](https://cambiocardgame.com/). When game behavior changes, update both
-  language blocks in the `#rules` dialog too, including "Choices this version makes".
+- When game behavior changes, update both language blocks in that game's `#rules` dialog too, including "Choices this
+  version makes".
+- Keep the number of moving cards low: with about 30 swaying at once, Chrome stops painting some.
 - Keep it accessible: `aria-label` on cards, the `aria-live` message line, keyboard focus kept across renders, and no
   movement when `prefers-reduced-motion` is set.
 
 ## Checking a change
 
-Open `index.html` in a browser and play a full round. For changes to turns, sticking or powers, also try different
+Open the game in a browser and play a full round. A change in `shared/` touches every game, so play them all. For changes to turns, sticking or powers in Cambio, also try different
 numbers of opponents and difficulty levels. For visual or text changes, check every theme and both languages. Check the
 console for errors.
 
