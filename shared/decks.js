@@ -22,7 +22,19 @@ en:{
   ['2026','Dbojan77 publishes a version with English corner letters (CC0), the one shown here.']]},
  astronomia:{about:'A deck from London about the night sky. Each suit is a season, and the cards show planets, comets, the sun, the moon and constellations. Neptune is missing, because nobody had found it yet. The suit marks, corner letters, crown jokers and back are modern additions by Mardeg (CC0).',past:[
   ['1829','The deck is printed in London, with illustrations by Henry Corbould.'],
-  ['1831','Francis Graham Moon publishes it again.']]}},
+  ['1831','Francis Graham Moon publishes it again.']]},
+ solis:{about:'A deck of animals, designed and etched by the printmaker Virgil Solis of Nuremberg. Peacocks are spades, parrots are hearts, monkeys are clubs and lions are diamonds. The queens and kings ride horses. The pictures come from The World of Playing Cards.',past:[
+  ['1514','Virgil Solis is born. His workshop in Nuremberg goes on to make about 2,000 prints.'],
+  ['Around 1545','Solis makes this deck of 52 cards. He signs the four aces with his initials, VS.'],
+  ['1562','Solis dies. No coloured copy of the deck is known.'],
+  ['Today','The British Museum has a set, made up of originals and copies from the same period.']]},
+ muller:{about:'A transformation deck: the suit signs are part of the picture, as hats, faces, lamps or flowers. The number cards show scenes from everyday life. The court cards wear what may be theatre costumes. The pictures come from The World of Playing Cards.',past:[
+  ['1809','H.F. Müller publishes the deck in Vienna. His name is on the three of clubs and the king of diamonds.'],
+  ['Around 1818','Müller publishes a second transformation deck, called Beatrice.']]},
+ matarelli:{about:'An Italian transformation deck by the caricaturist Adolfo Matarelli, first called Album. The suit signs are hidden in street scenes, often with a moral or political hint. The pictures come from The World of Playing Cards.',past:[
+  ['1832','Adolfo Matarelli is born. He later draws for the satirical magazine Il Lampione, founded by Carlo Collodi, the writer of Pinocchio.'],
+  ['Around 1860','The printer G. Payer publishes the deck in Florence, in versions with 52 and 40 cards.'],
+  ['1982','Vito Arienti publishes an uncoloured facsimile in Italy, called Carte Comiche.']]}},
 nl:{
  balatro:{about:'De kaarten uit de videogame Balatro, met de achterkant van het Red Deck. De plaatjes komen van de Balatro Wiki.',past:[
   ['2021','Een anonieme ontwikkelaar, bekend als LocalThunk, begint solo aan het spel. De naam is een Latijns woord voor nar of potsenmaker.'],
@@ -43,7 +55,19 @@ nl:{
   ['2026','Dbojan77 publiceert een versie met Engelse hoekletters (CC0). Die zie je hier.']]},
  astronomia:{about:'Een kaartspel uit Londen over de sterrenhemel. Elke kleur is een seizoen, en de kaarten tonen planeten, kometen, de zon, de maan en sterrenbeelden. Neptunus ontbreekt, want die was nog niet ontdekt. De kleurtekens, hoekletters, kroonjokers en achterkant zijn moderne toevoegingen van Mardeg (CC0).',past:[
   ['1829','Het spel wordt gedrukt in Londen, met tekeningen van Henry Corbould.'],
-  ['1831','Francis Graham Moon geeft het opnieuw uit.']]}}};
+  ['1831','Francis Graham Moon geeft het opnieuw uit.']]},
+ solis:{about:'Een kaartspel vol dieren, ontworpen en geëtst door de prentmaker Virgil Solis uit Neurenberg. Pauwen zijn schoppen, papegaaien zijn harten, apen zijn klaveren en leeuwen zijn ruiten. De vrouwen en heren zitten te paard. De plaatjes komen van The World of Playing Cards.',past:[
+  ['1514','Virgil Solis wordt geboren. Zijn atelier in Neurenberg maakt later ongeveer 2.000 prenten.'],
+  ['Rond 1545','Solis maakt dit spel van 52 kaarten. Hij tekent de vier azen met zijn initialen, VS.'],
+  ['1562','Solis sterft. Er is geen ingekleurd exemplaar van het spel bekend.'],
+  ['Vandaag','Het British Museum heeft een set, met originelen en kopieën uit dezelfde periode.']]},
+ muller:{about:'Een transformatiespel: de kleurtekens zijn deel van de tekening, als hoed, gezicht, lamp of bloem. De cijferkaarten tonen taferelen uit het dagelijkse leven. De plaatjes dragen misschien theaterkostuums. De afbeeldingen komen van The World of Playing Cards.',past:[
+  ['1809','H.F. Müller geeft het spel uit in Wenen. Zijn naam staat op klaveren 3 en ruiten heer.'],
+  ['Rond 1818','Müller geeft een tweede transformatiespel uit, met de naam Beatrice.']]},
+ matarelli:{about:'Een Italiaans transformatiespel van de karikaturist Adolfo Matarelli, dat eerst Album heette. De kleurtekens zitten verstopt in straattaferelen, vaak met een morele of politieke knipoog. De plaatjes komen van The World of Playing Cards.',past:[
+  ['1832','Adolfo Matarelli wordt geboren. Hij tekent later voor het satirische tijdschrift Il Lampione, opgericht door Carlo Collodi, de schrijver van Pinokkio.'],
+  ['Rond 1860','Drukker G. Payer geeft het spel uit in Florence, in versies met 52 en 40 kaarten.'],
+  ['1982','Vito Arienti geeft in Italië een facsimile zonder kleur uit, met de naam Carte Comiche.']]}}};
 addText({
 en:{viewDecks:'View the card decks',viewDeck:'View this deck',pickDeck:'Choose a deck',prevCard:'Previous',nextCard:'Next',extras:'Jokers and back',
  jokerOf:c=>c.s?'red joker':'black joker',back:'back of the cards',

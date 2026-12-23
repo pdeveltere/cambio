@@ -64,8 +64,9 @@ Player 0 is the human. The others are computer players, named in `BOTS`.
 `THEMES` lists every theme, and the theme list in the settings dialog is built from it. A theme has a name in both
 languages, a `deck` and a `table` (the look around the cards).
 
-Every theme is a picture deck from `decks/`: `balatro` (default), `classic`, `cloisters`, `atlas` and `astronomia`. Use real,
-published decks that are in the public domain or CC0. Don't design cards ourselves.
+Every theme is a picture deck from `decks/`: `balatro` (default), `classic`, `cloisters`, `atlas`, `astronomia`,
+`solis`, `muller` and `matarelli`. Use real, published decks that are in the public domain or CC0. Don't design cards
+ourselves.
 
 The deck page (`#decks`) shows all cards of one deck and its history. The address picks the deck, for example
 `index.html#deck=classic`, and `viewed` holds it while the page is open. The page borrows that deck's table look without
@@ -96,6 +97,15 @@ plain parchment background, and [Astronomia Deck](https://opengameart.org/conten
 `decks/atlas` is Dmitry Fomin's Atlasnye deck in the
 [version with English letters](https://commons.wikimedia.org/wiki/File:Atlasnye_playing_cards_deck_2_modified-eng.svg) by
 Dbojan77 (CC0), with white added at the sides to get the 5:7 shape.
+
+`decks/solis`, `decks/muller` and `decks/matarelli` are scans from The World of Playing Cards:
+[Virgil Solis](https://www.wopc.co.uk/germany/virgil-solis),
+[H.F. Müller](https://www.wopc.co.uk/transformation/hfmuller) and
+[Matarelli](https://www.wopc.co.uk/italy/adolfo-matarelli-transformation). The designs are old enough to be in the public
+domain, but the site itself says "all rights reserved". The Matarelli scans show a modern facsimile. We put each scan on a
+plain background with a corner letter and suit, because old cards have none and hands overlap. Pictures wider than high
+are turned. Solis has animal suits: peacocks are spades, parrots hearts, monkeys clubs, lions diamonds. These decks never
+had jokers, so they use the ones from `classic`. Müller has its own back; the other two use the `classic` back, recoloured.
 
 ## Rules to keep
 
