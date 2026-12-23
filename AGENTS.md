@@ -137,8 +137,12 @@ had jokers, so they use Dmitry Fomin's
 
 ## Checking a change
 
+Don't test the card decks in a browser with Claude in Chrome: it burns too many tokens. Check a deck with cheap means, such
+as counting its files, `node --check` on the scripts and at most one contact sheet of the cards. Say in the report that the
+deck was not checked in a browser. The steps below are for changes to the games.
+
 Open the game in a browser and play a full round. A change in `shared/` touches every game, so play them all. For changes to turns, sticking or powers in Cambio, also try different
-numbers of opponents and difficulty levels. For visual or text changes, check every theme and both languages. Check the
+numbers of opponents and difficulty levels. For visual or text changes to a game, check both languages. Check the
 console for errors.
 
 ## Docs
