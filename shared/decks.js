@@ -11,8 +11,7 @@ en:{
   ['Around 1480','Card makers in Rouen, France, start to export cards to England. The English pattern grows out of theirs.'],
   ['1850s','The joker probably starts in the United States, as an extra trump for the game of euchre.'],
   ['19th century','Goodall & Son rework the old Rouen figures. Cards also get corner letters, rounded corners and pictures that read both ways up.'],
-  ['2018','Adrian Kennard publishes his deck in the public domain (CC0).'],
-  ['December 2026','The deck joins this game, with bigger corner letters and other colours. The jokers are the jester from Dmitry Fomin’s Atlas deck (CC0), recoloured to match.']]}},
+  ['2018','Adrian Kennard publishes his deck in the public domain (CC0).']]}},
 nl:{
  balatro:{about:'De kaarten uit de videogame Balatro, met de achterkant van het Red Deck. De plaatjes komen van de Balatro Wiki.',past:[
   ['2021','Een anonieme ontwikkelaar, bekend als LocalThunk, begint solo aan het spel. De naam is een Latijns woord voor nar of potsenmaker.'],
@@ -22,8 +21,7 @@ nl:{
   ['Rond 1480','Kaartenmakers in het Franse Rouen beginnen kaarten uit te voeren naar Engeland. Daaruit groeit het Engelse patroon.'],
   ['Jaren 1850','De joker ontstaat waarschijnlijk in de Verenigde Staten, als extra troef voor het spel euchre.'],
   ['19e eeuw','Goodall & Son bewerken de oude figuren uit Rouen. Kaarten krijgen ook letters in de hoeken, ronde hoeken en plaatjes zonder onder- of bovenkant.'],
-  ['2018','Adrian Kennard geeft zijn kaarten vrij in het publieke domein (CC0).'],
-  ['December 2026','De kaarten komen in dit spel, met grotere hoekletters en andere kleuren. De jokers zijn de nar uit het Atlas-kaartspel van Dmitry Fomin (CC0), in aangepaste kleuren.']]}}};
+  ['2018','Adrian Kennard geeft zijn kaarten vrij in het publieke domein (CC0).']]}}};
 addText({
 en:{viewDecks:'View the card decks',viewDeck:'View this deck',pickDeck:'Choose a deck',prevCard:'Previous',nextCard:'Next',extras:'Jokers and back',
  jokerOf:c=>c.s?'red joker':'black joker',back:'back of the cards',

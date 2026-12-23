@@ -78,7 +78,8 @@ To add a picture deck:
    [me.uk/cards](https://www.me.uk/cards/makeadeck.cgi) already use these names.
 2. Add one line to `THEMES`: `name:{name:{en:'…',nl:'…'},table:'felt',deck:fileDeck('<folder>')}`. For pictures other than
    SVG, pass the extension: `fileDeck('<folder>','webp')`.
-3. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme.
+3. Add its history to `STORY` in English and Dutch. The deck page needs it for every theme. Only tell the
+   history of the deck itself: never mention when it was added to this game or what we changed.
 
 To add a table look, add a `[data-table=<name>]` block at the end of the style sheet. Every look except `arcade` starts from
 the felt block, so a new block only holds what differs. `--r` is the corner radius as a share of the card width.
