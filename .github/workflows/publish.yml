@@ -13,11 +13,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  package:
+  # One job, because waiting for a second runner takes longer than the work itself.
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       # Only the games themselves go online, not the docs or notes.
@@ -26,18 +32,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-
-  # A separate job: right after the upload, in the same job, the deploy step could not find the package yet.
-  deploy:
-    needs: package
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
+      # Right after the upload, the deploy step sometimes can't find the package yet. Then wait a moment and try again.
       - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          reporting_interval: 1000
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 5
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          reporting_interval: 1000
