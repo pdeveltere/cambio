@@ -45,7 +45,9 @@ To add a table look, copy the `[data-table=neon]` block in the style sheet and g
 
 `decks/balatro` is the card art from the game Balatro, taken from the [Balatro Wiki](https://balatrowiki.org/), with
 the red deck back. `decks/classic` is Adrian Kennard's deck from that site, in the public domain (CC0). We made the
-corner letters bigger, changed the colours, and added the word "Joker". Its corner letters are J, Q and K in Dutch too.
+corner letters bigger and changed the colours. Its corner letters are J, Q and K in Dutch too. Its two jokers are the
+jester from Dmitry Fomin's [Atlas deck](https://commons.wikimedia.org/wiki/File:Atlas_deck_joker_red.svg) (CC0), recoloured
+to match, with our own "Joker" letters.
 
 ## Rules to keep
 
